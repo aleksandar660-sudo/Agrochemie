@@ -4,6 +4,12 @@ Razvoj sklopa za progresivno punjenje kanistera od 5, 10 i 20 L. Revizija **R07*
 
 **Koncept za konstruktorski pregled.** Pre proizvodnje treba potvrditi komponente, kolizije, sigurnosne funkcije i ponašanje na uzorcima.
 
+## R07.5 • Preuzimanje
+
+[Kompletan paket za drugi računar](https://github.com/aleksandar660-sudo/Agrochemie/raw/refs/heads/main/R07_FINAL/DC001_R07_Kompletan_paket.zip) · [Prijem i testovi](R07_FINAL/DC001_R07_Prijem.pdf) · [Crteži](R07_FINAL/DC001_R07_Crtezi.pdf) · [Proračun](R07_FINAL/IZVESTAJ.md) · [Generator za tri sklopa](R07_FINAL/Inventor/SKLOP.md)
+
+Raspakuj ZIP i pokreni START.cmd. Za nastavak sa Git istorijom koristi klon.
+
 ## Pokretanje na Windowsu
 
 Kloniraj repozitorijum jednom. U PowerShell-u iz željenog radnog direktorijuma pokreni sledeće naredbe.

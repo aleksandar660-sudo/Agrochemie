@@ -8,27 +8,20 @@ Pokreni START.cmd iz korena projekta ili otvori [pregled R07](R07_FINAL/DC001_R0
 
 Za nastavak u Codexu otvori ovaj korenski folder i predaj [START_CODEX.md](START_CODEX.md). Kompletan tehnički zadatak je [01_ZADATAK_R07.md](R07_FINAL/01_ZADATAK_R07.md). Sve putanje su relativne.
 
-## Stanje pri predaji
+## R07.5 • Stanje pri predaji
 
-**Prvo otvori [DC001_R07.stp](R07_FINAL/STEP/DC001_R07.stp) u Inventoru kao sklop, u mm.** Neutralni AP214 koncept ima 352 pojave i 70 definicija. [Uputstvo za STEP](R07_FINAL/STEP/README_STEP.md) opisuje zasebne DC01, NC i PG, otvor 12 mm na svih šest mesta i izvore. [Pilot iLogic](R07_FINAL/Inventor/README.md) priprema parametarske delove podizača. Izvršavanje u Inventoru i izrada celog nativnog modela tek slede.
+**Koncept za biro.** [Paket](R07_FINAL/DC001_R07_Kompletan_paket.zip) se preuzima sa main. U raspakovanom folderu nema ugnježdene arhive. [Prvo čitanje](R07_FINAL/00_PROCITAJ_PRVO.md) sadrži spisak obnova. Glavni izlazi su [prijem](R07_FINAL/DC001_R07_Prijem.pdf), [crteži](R07_FINAL/DC001_R07_Crtezi.pdf), [osnovni STEP](R07_FINAL/STEP/DC001_R07.stp), [BOM](R07_FINAL/03_BOM_R07.csv), [izveštaj](R07_FINAL/IZVESTAJ.md) i [generator](R07_FINAL/Inventor/SKLOP.md). U Inventoru nije izvršen.
 
-**Merodavan je STEP za probne detalje.** U HTML skici dovod je 30° od vertikale, u STEP-u 22,23° sa nepromenjenim centrom spoja radi prolaza kanala ispod gornje zaptivke. Donja papuča je probno 20 mm zbog bočnih M8, skica prikazuje 12 mm. Na d = 510 u STEP-u ostaje 37 mm vertikalne razlike prema vrhu ambalaže. To nije izmeren prostorni zazor.
+Aleksandre, za sledeću odluku pregledaj [varijantu A sa paralelnim bokovima](R07_FINAL/Varijante/REF_Bokovi.stp), dopunsko vođenje Ø6, graničnik h10, Z03 i nezavisno hvatanje tereta. Prvo rešiti prodor pri prekoračenju h13, silu pri zastoju i ponašanje pri kosom kontaktu. Proveriti namenske uzorke ambalaže i stvarni izlaz U03. Ne izdavati za proizvodnju.
 
-**Pre izbora motora proveri masu.** [Procena iz zapremina](R07_FINAL/STEP/PG_PROVERA.md) daje oko 78,21 kg samo za pokretne delove PG pri pretpostavci gustine čelika. Sa starom procenom NC i DC zajedno je oko 130 kg umesto polaznih 105 kg. Ponoviti prema stvarnim materijalima i komponentama. [Poređenje varijanti](R07_FINAL/ODLUKE.md) obuhvata rizik izvijanja Ø6 pri zaglavljenom blokeru. Ispitati efektivnu dužinu, vođenje i ograničenje sile pre proizvodnje.
+**Prompt za nastavak** • Pročitaj AGENTS.md, HANDOFF.md, START_CODEX.md i zadatak R07. Kreni od 05_Testovi_R07.csv i stvarnih ograničenja iz IZVESTAJ.md. U zasebnom projektu Inventor 2026 pokreni pravilo iz Inventor/SKLOP.md, proveri T-A i veze na sklopu, sačuvaj dokaze i obnavljaj isporuke po etapama. Ostavi jednu ravnu ploču.
 
-- **R07** sadrži interaktivni prikaz, probni proračun i zadatak. Provereno je 4.689 kombinacija položaja i tri namerno neuspešna primera. Rezultati su u [PROVERE.md](R07_FINAL/PROVERE.md). Geometrijski prikaz koristi prethodne CAD elemente i pojednostavljene omotače novih delova. Otvoreni zadaci su potvrda celine u Inventoru, provere stvarnih delova i prototip.
-- **PG** ima jednu ravnu ploču iznad kompletnog pogona. Grba ranije označena A1 je odbačena. Transporter ostaje na 800. P = 1.590, K = 390 i E = 220 su vrednosti za probu. Greda ide ispred ploče. Dva nova zadnja sedla povezuju je sa osovinama preko ivice. Ostaje nominalno 10 mm po dubini između kraka i ivice, 20 mm vertikalne rezerve iznad sabijenog meha. Proveriti vijke, ukrućenja, položaj kućišta i odstupanja.
-- **NC** zadržava G01 i dva CPC segmenta. Šest nezavisnih X položaja zaključava se pomoću Zimmer stega. Otvoren lastin rep vodi glavu po Z. Nema gornjeg osigurača. Pri udaru cilj je prekid snopa do +2 i vođenje do +50. Za trenutno stanje bez glave potrebno je zasebno potvrditi prisustvo.
-- **DC** zadržava R03, šipku Ø6, O-ring 2-118 i konus. Proveriti stvarnu visinu dna, slobodan presek grla, sile i zaptivanje. Minimum je 6 bar vazduha, proizvod do 3 bar. Za 10 L cilj je 300 kom/h sa šest mesta. Aktuelna granica sklopa je kosi Tri-Clamp priključak. Creva, nosač merača i konačni ram slede kasnije.
+## Poreklo i revizije
 
-## Izvori i otvoreni poslovi
-
-1. [R05](R05_Priprema/Zajednicki_zadatak/01_ZADATAK_ZA_CODEX.md) definiše DC, NC i pravila Inventora. Pogon je dopunjen kroz P04. Staru uvodnu napomenu o čekanju PG zanemari.
-2. [R06](R06_Integracija/Zadatak/) sadrži registre 02–05, izvorne komponente i [P04](R06_Integracija/Zadatak/IZVORI/06_PG_P04/). Plan ima 60 testova. Osvežiti kriterijume vezane za A1 prema R07. Status svakog testa mora imati dokaz.
-3. [R04](R04_Greda/Za_pregled/) sadrži raniji STEP nosača, crteže i dokumentaciju. [R03](R03/) čuva donji sklop. Pregledi i arhive starijih revizija opisuju tadašnje stanje.
-4. Uporediti konstrukcije gornje glave, spoja N06 i spuštenog sedla, premeriti stvarne komponente i izračunati novu masu. Izraditi izvorni probni model i komplet isporuka iz R07. Na ovom računaru standardna instalacija Inventora 2026 nije pronađena. Izbor za proizvodnju i potpisivanje ostaju za mašinski biro.
-
-Za narednu primopredaju zabeležiti izmenu, dokaz provere, naziv izlaza i prepreke. Poslednja objavljena izmena vidi se u Git istoriji main.
+- a688835 • R03 donji ventil, R04 delovi i geometrija, R05 smernice, R06 registri, loads.py i P04, osnovni STEP R07 i pilot PG.
+- 804bc80 • uvoz i prostorne probe. b7a7ce4 • novi bilans. b24953c • iLogic i samostalni HTML. 23a809b • crteži, paralelni bokovi i matrica.
+- R07.5 • grupisani BOM, prijemni PDF, uputstvo i ZIP. Tačan sadržaj je u R07_FINAL/Sadrzaj.txt. ZIP sadrži odabrane tehničke izvore, sa uklonjenim komercijalnim referencama u kopijama zadataka i loads.py. Ranije revizije i katalozi sa kontaktima nisu deo paketa. Za sve istorijske putanje koristiti repozitorijum. Spoljna SHA-256 suma uz ZIP, unutrašnja po fajlu.
+- Osnovni STEP na d500 h12 sadrži 352 pojave. HTML je shema, sada sa U03 na 22,23° od vertikale i donjom papučom 20. Važe nove provere iz CAD.md i IZVESTAJ.md, ispred istorijskih napomena iz STEP i ODLUKE.md.
 
 ## R07.1 · Nezavisna geometrija
 
