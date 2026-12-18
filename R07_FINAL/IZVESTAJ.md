@@ -1,0 +1,68 @@
+# DC-001 • R07.2 | Odluke za mašinski biro
+
+**KONCEPT – NIJE ZA IZRADU.** Osnova je STEP a688835, d = 500, h = 12, z = 0, raster 300. [Geometrijski dokazi](CAD.md) i [proračun](racun.py) pripadaju istom modelu. Iz R07_FINAL pokrenuti python -B racun.py uz NumPy i priloženi R06 IZVORI/02_R04/loads.py. Decimalna tačka u CSV, mere mm. Nema upravljanja mašinom.
+
+**Zadržati ravnu ploču P1590, K390, E220, glavu A, odvojenu N06 i S1 za digitalnu probu.** Prednost dati h10, produžiti gornju ivicu N08 za 0,5 i ispitati dodatno vođenje Ø6. Ne naručivati pogon ni odobriti rad. Blokiraju izvijanje pri zastoju, neograničen hod cilindra, nepoznato otpuštanje pri kosom udaru, zaštita od pada i nepotvrđeni spojevi.
+
+## PG • Masa i pogon
+
+| Pokretni elementi | kg | Osnova |
+|---|---:|---|
+| PG | 78,210 | Dve osovine 31,671. Dva Z03 bez M8 22,469. Ostatak čine jaram, prihvati, vijci, klipnjača i spojnica. |
+| NC | 25,353 | Greda sa završecima, letva, šine, optika, šest nosača i pribor iz STEP. |
+| DC × 6 | 16,975 | Po 2,829 bez tečnosti. |
+| Zbir geometrije | 120,538 | [352 pojave](BOM.csv), filtrirati pokretno = 1. |
+| Korigovani suvi zbir | 120,450 | Po kolicima 65 g prema loads.py i HK 61 g umesto gustine punog omotača. |
+| REF u radu | **126,450** | Po 0,50 kg sadržaja na Y215 Z1180 i ukupno 3 kg za nedefinisan pribor, deo meha i unutrašnje pokretne delove na jarmu. |
+
+Tečnost je probna rezerva. Sam prstenasti kanal Ø29/6 kroz 408 mm prima 0,258 L. Potvrditi račvu, gustinu i zadržanu količinu. Za suv i pun slučaj težišta su u [bilansu](Bilans.csv). Na d500 puna stanica sa kolicima 4,361 kg ima CG (198,98 / 206,10 / 1315,26), izvadljivi deo sa sadržajem 3,329 kg (200,05 / 214,46 / 1311,89). Levo pomerene ose 120/320/520/1020/1220/1420 spuštaju zajednički X sa 949,79 na 912,54. Za preostale visine dodati 500 − d na Z. Nema dvostrukog računanja 105 kg ili priključaka. Jedna budžetska sila od 120 N predstavlja zbir otpora. Za lokalnu proveru svih 120 raspoređeno je po 20 N naniže na U03, nezavisne bočne probe su dodatni lokalni slučajevi. Izmeriti komponente reakcija i trenje.
+
+Na 3 m/s² izlazi 1739,82 N, sa 1,5 ukupno **2609,73 N**. Do nominalnih 2750 N ostaje 140,27 N, odnosno 7,30 kg dodatne mase uz isti otpor. Na +5 kg ostaje 44,20 N. Za 105 kg kontrola daje 1465,05 N i 2,59 Nm. [iMotion IMT50 16×10](https://www.imotion.com.tr/en/imt-050/) navodi C 10700 N, C0 17200 N, do 500 mm/s i 10 m/s². Zahtev je 520 mm, 300 mm/s i 1800 o/min. Proveriti istovremenost granica, montiranje, termiku i kritičnu brzinu. Ilustrativan vek vretena uz stalnih 1740 N, bez udara, 10⁶(C/F)³ obrtaja daje oko 2325 km. Nije vek mašine.
+
+[Motor po fazama](Motor.csv) koristi η vretena 0,90, remena 0,96, obrnuti tok energije pri spuštanju, 1:1, J motora 4,04 kg cm² i dopunskih 2 kg cm² REF za rotirajuće delove. Translacija je u sili, njena ekvivalentna inercija je 3,20 kg cm². Za dva brza puna hoda bez pauze RMS je 2,16 Nm, vrh 4,34 Nm, uz faktor 1,5 samo na aksijalnu silu oko 5,95 Nm. Na radijusu 30 mm razlika zatezanja do 198 N pri tom momentu. Ukupno radijalno opterećenje zavisi od prednapona, prepusta i zupčenja. Potvrditi ramena, širinu, trajnost i zatezač. Osovine Z13 u snimku naležu na donju stranu ploče bez aksijalne rezerve. Predvideti skraćenje i proveriti osiguranje.
+
+[EMMT-AS-100-S-HS-RMB 5255529](https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_GB/5255529.pdf) 5,1 Nm nominalno, 13,7 Nm vršno, 2700 o/min, kočnica držanja 11 Nm. Statički idealni moment tereta je 1,97 Nm. [CMMT-AS-C5-11A-P3-MP-S1 8143167](https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_US/8143167.pdf) ima 5 A i 15 A do 2 s prema 3,5/13,7 A motora. I = T/1,67 samo je približna vrednost. Potvrditi par, krive, mrežu 3×400 V i disipaciju za pravi ciklus. Pad 500 mm oslobađa oko 620 J, kinetička energija pri punoj brzini sa rotacijom 16,4 J.
+
+| Kvar | Posledica i uslov naredne provere |
+|---|---|
+| Gubitak energije ili kočnice | Teret oko 1240 N može pasti. Proveriti nezavisno hvatanje na strani tereta i nadzor stanja pre otpuštanja. |
+| Prekid remena | Motorna kočnica je odvojena. Ispitati prostor ispod oba Z04 od Z767,5 do 1210, npr. Z1000–1150 oko stubova, za nezavisne hvatače. Proveriti pogodnost šupljih WH, prihvat u konstrukciji i stvarni zaustavni put. |
+| Prekid enkodera ili zahvat pri usponu | Snop može ostati slobodan. Potreban nezavisan nadzor kretanja i sile, blokada ponovnog starta i potvrda doseda. Pragovi nisu potvrđeni. |
+| Servis | Projektovati dva mehanička oslonca ispod Z08 na servisnoj koti, proveriti svaki i za punu težinu uz faktor i udar. Izolovati sve izvore energije i zaostali pritisak. Nema odobrenja za pristup ispod tereta. |
+
+Samo za procenu reda veličine, zaustavljanje već pokrenute translacije sa 0,30 m/s na 10 mm traži srednju silu 1809 N uz težinu, bez kašnjenja i rotacije. Ovo ne dimenzioniše zaštitu. Za izolaciju videti [HSE L22, odeljak 19](https://www.hse.gov.uk/pubns/priced/l22.pdf). Neophodna je zasebna procena rizika.
+
+## Vođenje i nosivost
+
+Globalno X od leve krajnje ploče, Y od stubova prema transporteru, Z od poda. NC je pomeren za (0,145,1837−d), DC za (Xi,220,1782−d+z). Lokalni R03 datum zatvorenog vrha je 450 niže. D01 i D02 dodatno idu za −h. N06 je u sistemu lica NC sa Z na N05. Jaram P−872,5−d. Gornji prihvat 1837−d+K. Osovine L = 2709,5 + K − P + 40 + 38 = 1587,5. Tuli 9,91 kg/m daje 31,46 kg za par, razlika prema zapremini oko 0,21 kg. Dodatak 780 mm daje 7,73 kg. Centri KS50-PP su 1260 i 1510. Nominalni radijalni razmak 0,025 u STEP, brisač 0,15, prolaz ploče 3. Potvrditi h6/H7, prednapon, paralelnost i materijal. Od vrha jarma do kućišta najmanje 442,5, a Z11 prema nosu IMT samo 10,5 na d−10. M16×1,5 dužine 32 ulazi 20 kroz spojnicu i 12 u blok. Kompenzacija i stvarni zahvat nisu modelovani.
+
+[Nosivost](Nosaci.csv) koristi E193 GPa i G74 GPa iz loads.py, idealne oslonce, integraciju momenata po X u koracima po 1 mm i po 100 tačaka za raspodeljene mase. Torzija je sprečena na oba sedla. Proverena ravnoteža sila preko zbira reakcija i momenata. Za raster 300 progib 0,039 naspram 0,380 mm na krajevima. Raster 200 daje 0,071 i uvijanje 0,00527°. Za asimetriju reakcije 418/281 N. Momenat do 81,74 Nm prema osi WH daje idealni par sila 327 N na razmaku 250. Za slobodni prepust do 727 mm procena ugiba WH usled momenta 0,417. Uslovni zahtev za 10000 km uz bazu 100 km i kubni zakon je C ≥ 1,52 kN pri 327 N. Potvrditi bazu veka, smer, faktor udara i katalog KS50-PP. Euler Ø50/29,7 za celu dužinu daje 203 kN pri K=1, uz 65% sile pogona oko 1,13 kN. Jaram kao dve konzole 600, pravougaoni profil 76×80×4 bez radijusa, oko 0,29 mm pri polovini podizne sile.
+
+Za krak S1 M = reakcija × 37,5 + torzija grede. Idealno uklještenje daje do 0,58 mm i nagib 0,00298 rad, još oko 1,54 na vrhu. Dva puna kraka iz modela 12,518 kg sa usnama. S2 je vareni zatvoreni profil iz [poređenja](ODLUKE.md), procena uštede u ravnom delu oko 5 kg uz manju krutost. Za moment 81,74 Nm redovi M8 na 34 mm daju oko 1,20 kN po vijku u paru bez poluge. Proveriti stezanje i osiguranje vratila, pritisak i izvijanje zida G01. Čak i 418 N preko dve trake 2×98 daje prosečno 1,07 MPa bez prednapona i lokalnog savijanja. Bez bušenja grede. Z03 gornji vijci ulaze nominalno 60, donji 15. Zahvat navoja, pristup sa +Y i demontažu proveriti sa alatom. Meh zauzima 80–600, rezerva 20 prema pretpostavljenih 60. Jednodelni se ne skida preko gornjeg prihvata Ø50 bez rastavljanja veze. Razmotriti deljivi perivi meh i proveriti spoj.
+
+## NC i DC • Kretanje i servis
+
+G01 sa čelima 1900. G05 na 60–940 i 960–1840, M4 na 80…920 i 980…1820, 22 po segmentu. N01 obuhvata X−54 do X+31. Sa 3 mm do G04 probne ose [115,908] i [1015,1808], po tri mesta u rastućem poretku, međusobno najmanje 100 REF za mehaniku. Za svako mesto uzeti presek tog intervala sa [prethodni + razmak, sledeći − razmak]. Uz alat 80 isključiti |X−350| i |X−1550| ispod 92. Raster 240 i 200 tada imaju kritične spoljne položaje. Ambalaža traži razmak iz poluširina plus rezerva, 300 uz dve širine 300 daje nulu. Uvesti indeksnu crtu na N01 i proveriti nulu prema osi cevi.
+
+X01 M3 raster 15×28, X02 13×30 pomeren −40. M3×10 preko 7 daje 3 pre obaranja. Sklopiti pre N04. Pri bočnoj probi po 20 N duž X i Y i dodatnih 20 naniže, CPC Fz 75,87 N i Mx do 6,85 Nm, My do oko 4,19 i Mz 0,23 Nm. Par vijaka preko 28 prima oko 122 N po vijku od Mx. Prema loads.py sa C0=6015 N i 75,5/30,4/30,4 Nm zbir relativnih iskorišćenja oko 0,25. [Zimmer HK1200MW](https://www.zimmer-group.com/swk-datasheet/CPC-MR-WMRU-W-12-MR-WN-HK1200MW-EN.pdf) 150 N prema 20 daje 7,5 pre zagađenja. Potvrditi stvarne staze, dubinu, podmazivanje, pristup odozgo i zaključavanje. Zimmer ne vodi Z.
+
+Lastin rep nema gornje osiguranje. Pri zbirnoj grešci bokova ±0,10 normalni prostor je 0,090–0,290, pre deformacije. Zahvat 95−z do izlaska. Na +50 ostaje 45. Za kosi dodir 10 N na kraku 450 i paru kontaktnih sila na 45 nastaje oko 100 N po kontaktu. Već uz μ0,15 trenje može dodati 30 N pre uticaja nagiba bokova. Sopstvena težina pune DC je oko 32,66 N. Dokazati klizanje i povratak na uzorku. Pri ubrzanju nadole ostaje 22,67 N na N05 pre reakcija nagore i ubrzanja ventila, za praznu 19,27 N. Oduzeti Fz nagore i nepovoljni član oko 0,266 kg × relativno ubrzanje. Ni primer 20 N nagore nije prihvatljiv za praznu glavu bez dodatne analize.
+
+Za servis rasterećene i odvojene glave podići u modelu za 620. Na d−10 zatvoren vrh dostiže 1962, iznad NC maksimuma 1926, vrh cilindra 2717. Potrebni su još prostor ruke i opreme. U03 ima Ymin 126,63 prema vrhu gornjih vijaka Y93. Cev ima Ymin 204 prema N04 do 196. Vratiti po istoj osi. Na stolu rastaviti U08, proveriti ivice i slobodan prolaz Ø6 kroz Ø6,2, izvući nadole najmanje 654 plus prostor hvata. Osigurati D04 protiv pomeranja bez blokiranja servisa. Servisni redosled ostaje za potvrdu na stvarnim delovima.
+
+[Stabilnost](Stabilnost.csv) je kritična. D04 je na Z858, U06 na 1469. Raspon centara 611 daje Euler 324,60 N za zglobne krajeve, odnosno samo 0,67 potiska pri 6 bar. Na 620 mm pada na 315 N. Dodatna srednja vođica sa deljenjem na 305,5 daje idealno 1298 N po polju. Proveriti ispiranje, zarobljavanje, tolerancije, maksimalni pritisak i ekscentričnost. Alternativa je dokazana granica sile ispod 216 N za faktor 1,5 na 611. Proveriti otvaranje u najtežem stanju. Trenutni Ø6 bez dopune ne prihvatiti za zaglavljen bloker.
+
+D01/D02 M4×0,7 ima pilot Ø4,98/5, dubine 2,5/3,5. Preklop 5, rezerva 0,5 do punog navoja, 3 do kraja cilindričnog bušenja. Dno posle vrha burgije oko 2,01. Zahvat umanjuju fazeta i izlaz. Proveriti 6g/6H, otpornost na odvrtanje i zaribavanje. Konus R03, kanal širine 2,15 i dubine 2,10 uz presek 2,62 daju nominalnu razliku 19,85% preseka. To nije dokaz zapremine, deformacije ni zaptivanja. Potvrditi AISI 316, elastomer i sredstva za pranje. Za efektivni prečnik 25,63–30 i 3 bar proizvod daje 155–212 N. Povlačenje 414,69 ostavlja najmanje 202,6 pre težine, trenja, povratnog pritiska i prstena. Na 10 L/min svaka desetinka sekunde kašnjenja daje oko 16,7 ml. Izmeriti p(t), protok i kapanje nakon gašenja, kompenzaciju odrediti iz integrala protoka do potpunog zatvaranja.
+
+[Četiri koncepta](Varijante_glave.csv) koriste isti omotač, h10/12 i s11/13. Za B se računski menja samo masa mosta za prsten Ø42/32×50, za odvojivu papuču rezervisano 12 g spoja u ukupnom priboru. Integralna koristi gustinu tela. Razlike su manje od neizvesnosti mase. Prednost A zbog pristupa U08 sa strane i zamene N06 bez dorade mokrog dela. B traži vađenje kasete odozgo i proveru odvoda i alata uz U03. Integralna smanjuje broj spojnica ali posle varenja treba obraditi i kontrolisati ceo U02. Obezbediti pad ka odvodu, izbeći slepe džepove i pristupiti varu pre konačne obrade.
+
+## Zaustavljanje, ambalaža i takt
+
+[Senzori](Senzori.csv) za snop Ø1 i odstupanje ±0,25 pokazuju da na +2 postojeći N08 ne pokriva uvek ceo presek. Produženje za 0,5 daje 0,25 margine na oba kritična stanja 0 i +2. Na +50 donja ivica je na 109,5 prema snopu 117. Za z95 i više snop je ponovo slobodan. [Simulacija blokada](Blokade.csv) odvaja prisustvo, dosed, optiku, protok i nadzor zahvata. Zahteva svesnu potvrdu nakon oporavka. Nije sigurnosni program.
+
+[Udar](Udar.csv) pri 300 mm/s i 100 ms daje 47 mm, ostaje 3. Za probnu rezervu 5 i 100 ms gornja računska granica je 289,9 mm/s, pri 110 ms 275,7. Na kraju hoda samo kočenje troši 15 prema 10 raspoloživih. Ograničiti brzinu unapred prema manjem raspoloživom putu, uključiti odziv i tolerancije, validirati merenjem. Bez dozvole za fizičku probu.
+
+[Formati](Formati.csv) su iste kontrolne granice za tri neizmerena uzorka. H460 pri d510 h12 dodiruje traku. Na H450 d500 h12 uz dno 15 i grešku 5 ostaje nula. Visina 420 ostavlja 112 pri d0, do donje papuče 37 pri d510. Za Ø48 ostaje 8 radijalno. Uz greške 2 centriranja, 1 ekscentriciteta, 0,6 kraka, 0,42 osovine i 0,05 torzije, nagib 1° troši više od raspoloživog. Ne dodavati nagib dvaput ako je već sadržan u merenom otklonu. Potvrditi i ručke, tacnu i prolaz po Y.
+
+[Ciklus](Ciklus.csv) uzima prizmatičan sud do 350 i uračunava potisnutu zapreminu Ø32. Korak je 1 s. Početno punjenje bez urona, zatim cilj 25 mm, zajedničko izdizanje. Pri 9,9 umesto 10 L/min trećoj glavi za 10 L treba 60,61 s. Ranija završava zasebno, izmena tek po završetku svih. Uz 12 s van punjenja 5/10/20 L daju 514/300/164 kom/h nominalno. Primer za 10 L je 6,5 transport + 0,8 tacna + 2,2 spuštanje sa usporenjem + 60 punjenje sa usponom + 0,3 zatvaranje + 1,2 izvlačenje + 1 pozicioniranje. Nema vremenske rezerve. Na 9,9 kapacitet pada na oko 297,5. Visinu prema zapremini, nivo, penu, odstupanja i signale potvrditi na proizvodu.
+

@@ -33,3 +33,7 @@ Za narednu primopredaju zabeležiti izmenu, dokaz provere, naziv izlaza i prepre
 ## R07.1 · Nezavisna geometrija
 
 [CAD provere](R07_FINAL/CAD.md) obuhvataju uvoz, BOM, parove i dve izvedene konfiguracije. Pregledati graničnik h, N01 na krajevima i prostor za alat pre bilo kakvog zaključavanja.
+
+## R07.2 · Opterećenje i upravljanje
+
+[Izveštaj](R07_FINAL/IZVESTAJ.md) zamenjuje procene 105 i 129,98 kg. Radni REF 126,45 kg, sa faktorom 2609,73 N. Ø6 na 611 mm ne prolazi zastoj. Proveriti dodatno vođenje, h10, N08 +0,5, kosi udar i nezavisno hvatanje tereta.
