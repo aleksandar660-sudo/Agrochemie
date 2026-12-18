@@ -1,0 +1,244 @@
+﻿Oznaka;Vrednost;Jedinica;Poreklo i status
+G_Duzina;1900;mm;R06 • Potvrđeno
+G_Lsine;880;mm;R06 • Potvrđeno
+G_Xsina1;60;mm;R06 • Referenca
+G_Xsina2;960;mm;R06 • Referenca
+G_Medjusina;20;mm;R06 • Izračunato
+G_Ysina;10;mm;R06 • Referenca
+G_Zsina;0;mm;R06 • Referenca
+G_XstopL;50;mm;R06 • Referenca
+G_XstopS;950;mm;R06 • Referenca
+G_XstopD;1850;mm;R06 • Referenca
+X_DC01;200;mm;R06 • Referenca
+X_Korak;300;mm;R06 • Referenca
+X_CPC_Pomak;50;mm;R06 • Referenca
+X_CPC_Centar;0;mm;R06 • Referenca
+X_Razmak;40;mm;R06 • Referenca
+X_HK_Centar;-40;mm;R06 • Izračunato
+X_Visina;14;mm;R06 • Referenca
+Y_ploce;24;mm;R06 • Izračunato
+X_CPC_Px;15;mm;R06 • Referenca
+X_CPC_Pz;28;mm;R06 • Referenca
+X_HK_Px;13;mm;R06 • Referenca
+X_HK_Pz;30;mm;R06 • Referenca
+X_CPC_Lmodel;44,4;mm;R06 • Referenca
+X_CPC_Lkat;44,7;mm;R06 • Referenca
+X_HK_Lkat;19;mm;R06 • Referenca
+X_Medjutela;8,15;mm;R06 • Izračunato
+Pl_Debljina;7;mm;R06 • Probno
+Y_Lice;31;mm;R06 • Uslovni proračun
+Y_cev;75;mm;R06 • Probno
+Y_Prostor;28;mm;R06 • Uslovni proračun
+V01_Navoj;M3;oznaka;R06 • Referenca
+V02_Navoj;M3;oznaka;R06 • Referenca
+V01_Dubina;3,5;mm;R06 • Referenca
+V02_Dubina;3,5;mm;R06 • Referenca
+V01_Duzina;10;mm;R06 • Probno
+V02_Duzina;10;mm;R06 • Probno
+V01_Zahvat;3;mm;R06 • Uslovni proračun
+V02_Zahvat;3;mm;R06 • Uslovni proračun
+V03_Spoj;;oznaka;R06 • Zadatak za izbor
+Z_oslonac;-55;mm;R06 • Zadatak za izbor
+H_rad;450;mm;R06 • Probno
+z_glave;0;mm;R06 • Potvrđeno
+h_blokera;12;mm;R07 REF
+Z_vrh;-517;mm;R07 REF
+Z_signal;2;mm;R06 • Cilj za proveru
+Z_vodjeno;50;mm;R06 • Cilj za proveru
+Z_posleSignala;48;mm;R06 • Uslovni proračun
+LR_Ugao;59.20677;deg;R07 REF
+LR_Sirina;33;mm;R07 REF
+LR_Dubina;9.9;mm;R07 REF
+LR_ZazorBok;0.190026;mm;R07 REF
+LR_ZazorDno;0.4;mm;R07 REF
+LR_Umetak;;mm;R06 • Otvoreno
+LR_ZfDonji;0;mm;R07 REF
+LR_Lf;95;mm;R07 REF
+LR_ZmDonji;0;mm;R07 REF
+LR_Lm;95;mm;R07 REF
+LR_Zahvat;95;mm;R07 REF
+LR_Spoj;odvojena;izbor;R07 REF
+Opt_D;1;mm;R07 REF
+Opt_Visina;56;mm;R07 REF
+Opt_Z;62;mm;R07 REF
+Opt_Y;113;mm;R07 REF
+Z_servis;620;mm;R07 REF
+Z_brzina;300;mm/s;R06 • Probno
+Z_odziv;;s;R06 • Otvoreno
+Z_kocenje;;mm;R06 • Otvoreno
+Z_rezerva;;mm;R06 • Otvoreno
+Z_potrebno;;mm;R06 • Uslovni proračun
+Cev_D;32;mm;R06 • Potvrđeno
+Cev_Zid;1,5;mm;R06 • Potvrđeno
+Cev_Di;29;mm;R06 • Izračunato
+Sed_VrhOdDna;42;mm;R06 • Geometrija R03
+Sed_Dgrla;22;mm;R06 • Geometrija R03
+Sed_Ddzepa;28,10;mm;R06 • Geometrija R03
+Sed_Dramena;25;mm;R06 • Geometrija R03
+Vod_D;28;mm;R06 • Geometrija R03
+Vod_Otvor;6,20;mm;R06 • Geometrija R03
+Vod_Visina;6;mm;R06 • Geometrija R03
+Vod_Zazor;0,20;mm;R06 • Izračunato
+Vod_ZazorSpolja;0,10;mm;R06 • Izračunato
+Vod_Razmak;8,50;mm;R06 • Geometrija R03
+Bl_D;30;mm;R06 • Geometrija R03
+Bl_VisinaB;14,50;mm;R06 • Geometrija R03
+Bl_DCentra;5,00;mm;R06 • Geometrija R03
+Bl_DubCentra;3,50;mm;R06 • Geometrija R03
+Bl_NavojDo;9,00;mm;R06 • Geometrija R03
+Bl_BusenjeDo;11,50;mm;R06 • Geometrija R03
+Bl_DPred;3,30;mm;R06 • Geometrija R03
+Bl_VrhUgao;118;deg;R06 • Pretpostavka
+Bl_LNavoja;5,50;mm;R06 • Izračunato
+Bl_LBusenja;8,00;mm;R06 • Izračunato
+Bl_VrhDo;12,49142;mm;R06 • Uslovni proračun
+Bl_Dno;2,00858;mm;R06 • Uslovni proračun
+Os_D;6,00;mm;R06 • Potvrđeno
+Os_DCentra;4,98;mm;R06 • Geometrija R03
+Os_LCentra;2,50;mm;R06 • Geometrija R03
+Os_OdRamena;8,50;mm;R06 • Geometrija R03
+Os_DNavoja;4;mm;R06 • Geometrija R03
+Os_Korak;0,70;mm;R06 • Geometrija R03
+Os_Fazeta;0,30;mm;R06 • Probno
+Os_Smer;desni;smer;R06 • Probno
+Os_Klasa;6g;klasa;R06 • Probno
+Bl_Klasa;6H;klasa;R06 • Probno
+Os_LZaNavoj;6;mm;R06 • Izračunato
+Os_Zazor;0,02;mm;R06 • Izračunato
+Os_Izlaz;1;mm;R06 • Izračunato
+Os_Zahvat;5;mm;R06 • Izračunato
+Os_Rezerva;0,50;mm;R06 • Izračunato
+Kon_Ugao;45;deg;R06 • Geometrija R03
+Or_Oznaka;O-ring 2-118;oznaka;R06 • Potvrđeno
+Or_Di;21,89;mm;R06 • Geometrija R03
+Or_Presek;2,62;mm;R06 • Geometrija R03
+Kan_D;25,63;mm;R06 • Geometrija R03
+Kan_Sirina;2,15;mm;R06 • Geometrija R03
+Kan_Dubina;2,10;mm;R06 • Geometrija R03
+Kan_Bok;60;deg;R06 • Geometrija R03
+Kan_Rulaz;0,20;mm;R06 • Geometrija R03
+Kan_Rdno;0,40;mm;R06 • Geometrija R03
+Or_Sabijanje;19,85;%;R06 • Uslovni proračun
+Gl_Resenje;A REF;izbor;R07 REF
+Cev_GornjiOdmak;0;mm;R07 REF
+Cev_Duzina;408;mm;R07 REF
+Os_GornjiOdmak;210;mm;R07 REF
+Os_Duzina;654;mm;R07 REF
+Gl_UgaoDovoda;67.7665;deg;R07 REF
+Gl_TC;DIN 32676 A DN40;oznaka;R06 • Kandidat
+Gl_TCObod;50,5;mm;R06 • Kandidat
+Gl_TCD;41;mm;R06 • Kandidat
+Gl_TCZid;1,5;mm;R06 • Kandidat
+Gl_TCDi;38;mm;R06 • Uslovni proračun
+Gl_Rcreva;;mm;R06 • Otvoreno
+Gl_Vodjica;;mm;R06 • Otvoreno
+Gl_Zaptivka;;izbor;R06 • Otvoreno
+Gl_Spoj;;izbor;R06 • Otvoreno
+Gl_HodStop;;mm;R06 • Otvoreno
+P_Model;ADVC-32-20-I-P-A 188207;oznaka;R06 • Kandidat
+P_Klip;32;mm;R06 • Kandidat
+P_Klipnjaca;12;mm;R06 • Kandidat
+P_Hod;20;mm;R06 • Kandidat
+P_Navoj;M6;oznaka;R06 • Kandidat
+P_Raster;32,5;mm;R06 • Kandidat
+P_Prikljucak;G1/8;oznaka;R06 • Kandidat
+P_Senzori;;izbor;R06 • Otvoreno
+s_zatv;1;mm;R06 • Probno
+h_probaA;10;mm;R06 • Probno
+h_probaB;12;mm;R06 • Probno
+s_klipa;13;mm;R07 REF
+P_VazduhMin;6;bar;R06 • Potvrđeno
+P_VazduhMax;;bar;R06 • Otvoreno
+P_ProizvodMax;3;bar;R06 • Potvrđeno
+P_Povlacenje;415;N;R06 • Kandidat
+P_Potisak;483;N;R06 • Kandidat
+Os_RasponRef;611;mm;R07 REF
+Os_E;193;GPa;R06 • Pretpostavka
+Os_SilaRef;324.6;N;R07 REF
+Amb_Visina;420;mm;R06 • Referenca
+Amb_Sirina;300;mm;R06 • Potvrđeno
+Amb_Grlo;48;mm;R06 • Referenca
+Amb_Rezerva;8;mm;R06 • Uslovni proračun
+Cik_N;6;kom;R06 • Potvrđeno
+Cik_V5;5;L;R06 • Potvrđeno
+Cik_V10;10;L;R06 • Potvrđeno
+Cik_V20;20;L;R06 • Potvrđeno
+Cik_Cilj10;300;kom/h;R06 • Potvrđeno
+Cik_T10;72;s;R06 • Izračunato
+Cik_Rezim;Konstantan protok ON/OFF;izbor;R06 • Potvrđeno
+Cik_Sporo;0;%;R06 • Potvrđeno
+Cik_Vtransport;300;mm/s;R06 • Ilustracija
+Cik_Atransport;600;mm/s²;R06 • Ilustracija
+Cik_Pomeraj;1800;mm;R06 • Uslovni proračun
+Cik_Tizmena;6,5;s;R06 • Uslovni proračun
+Cik_Tostalo;5,5;s;R06 • Pretpostavka
+Cik_Tpom;12;s;R06 • Uslovni proračun
+Cik_Tpun10;60;s;R06 • Uslovni proračun
+Cik_Qglava;10;L/min;R06 • Uslovni proračun
+Cik_Qsve;60;L/min;R06 • Uslovni proračun
+Cik_Qprosek;50;L/min;R06 • Uslovni proračun
+Cik_Tpun20;120;s;R06 • Uslovni proračun
+Cik_T20;132;s;R06 • Uslovni proračun
+Cik_Kap20;163,6;kom/h;R06 • Uslovni proračun
+Cik_T5;42;s;R06 • Ilustracija
+Cik_Kap5;514,3;kom/h;R06 • Ilustracija
+Cik_Dozadato;;L;R06 • Otvoreno
+Cik_Doticanje;;L;R06 • Otvoreno
+Cik_Signal;;L;R06 • Uslovni proračun
+PG_Baza;Ravna ploča;referenca;R07 REF
+PG_PrihvatNC;Dva zadnja sedla;referenca;R06 • Probno
+PG_Var;R07;izbor;R07 REF
+PG_Traka;800;mm;R06 • Potvrđeno
+PG_Zploca;1590;mm;R07 REF
+PG_Tploca;20;mm;R06 • Probno
+PG_Zdno;80;mm;R06 • Probno
+PG_Hbok;1490;mm;R07 REF
+PG_Hod;500;mm;R06 • Potvrđeno
+PG_Vmax;300;mm/s;R06 • Potvrđeno
+PG_Rez;10;mm;R06 • Probno
+PG_S;520;mm;R06 • Uslovni proračun
+PG_d;500;mm;R07 REF
+PG_Zservis;1837;mm;R07 REF
+PG_Xmin;800;mm;R06 • Potvrđeno
+PG_Xrazmak;1200;mm;R06 • Probno
+PG_Xcentar;950;mm;R06 • Uslovni proračun
+PG_XL;350;mm;R06 • Uslovni proračun
+PG_XD;1550;mm;R06 • Uslovni proračun
+PG_Izbacaj;220;mm;R06 • Probno
+PG_Ystub;-145;mm;R06 • Uslovni proračun
+PG_Dze;50;mm;R06 • Kandidat
+PG_Dzi;29,7;mm;R06 • Kandidat
+PG_Mmetar;9,91;kg/m;R06 • Kandidat
+PG_Ygraz;60;mm;R06 • Uslovni proračun
+PG_Ykuc;60;mm;R06 • Probno
+PG_Yamb;150;mm;R06 • Probno
+PG_Yraz;10;mm;R06 • Uslovni proračun
+PG_Lstub;1587.5;mm;R07 REF
+PG_Mstub;31.46425;kg;R07 REF
+PG_Mpok;126.44954;kg;R07 REF
+PG_Ubrzanje;3000;mm/s²;R06 • Probno
+PG_Otpor;120;N;R06 • Probno
+PG_Faktor;1,5;1;R06 • Probno
+PG_F;1739.82;N;R07 REF
+PG_Fproba;2609.73;N;R07 REF
+PG_Korak;10;mm/obrt;R06 • Probno
+PG_Prenos;1;1;R06 • Probno
+PG_Nvr;1800;o/min;R06 • Uslovni proračun
+PG_Nmotor;1800;o/min;R06 • Uslovni proračun
+PG_Eta;0,9;1;R06 • Probno
+PG_Mvr;3.077;Nm;R07 REF
+PG_PogonNapon;3 × 400;V;R06 • Probno
+PG_ZstopProba;15;mm;R06 • Uslovni proračun
+PG_Tbrzo;1,767;s;R06 • Uslovni proračun
+P;1590;mm;R07 REF
+K;390;mm;R07 REF
+E;220;mm;R07 REF
+Z01;1587.5;mm;R07 REF
+Zjaram_d500;217.5;mm;R07 REF
+Zsina_d500;1337;mm;R07 REF
+N05_d500;1282;mm;R07 REF
+KS_dole;1260;mm;R07 REF
+KS_gore;1510;mm;R07 REF
+alat_R40_L;55;mm;R07 REF
+N08_dodatak;0.5;mm;R07 REF
+Z_max_DC_dminus10;2717;mm;R07 REF

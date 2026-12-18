@@ -41,3 +41,7 @@ Za narednu primopredaju zabeležiti izmenu, dokaz provere, naziv izlaza i prepre
 ## R07.3 · Inventor i pregled
 
 [Generator](R07_FINAL/Inventor/SKLOP.md) ima proverene ulaze, bez izvršenja u Inventoru. Samostalni HTML prošao html_test.py u Edge 159.0.4402.55 van mreže. Provereni d −10/0/250/500/510, z 0/2/50/130/620, h 0/10/12, izbor X, E, granična upozorenja, rotacija i presek. Snimci u R07_FINAL/Slike. Slika koristi uprošćena tela.
+
+## R07.4 · Prijem
+
+[Šest listova](R07_FINAL/DC001_R07_Crtezi.pdf), [60 testova](R07_FINAL/05_Testovi_R07.csv) i [provera celog hoda](R07_FINAL/CAD.md). Prošlo 10, nije prošlo 11 uključujući negativne probe, nije izvršeno u celosti 39. Aleksandar treba da pregleda predlog paralelnih bokova, vođenje Ø6, ograničavanje h i uslove zaštite.
