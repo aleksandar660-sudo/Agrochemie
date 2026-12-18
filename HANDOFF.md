@@ -29,3 +29,7 @@ Za nastavak u Codexu otvori ovaj korenski folder i predaj [START_CODEX.md](START
 4. Uporediti konstrukcije gornje glave, spoja N06 i spuštenog sedla, premeriti stvarne komponente i izračunati novu masu. Izraditi izvorni probni model i komplet isporuka iz R07. Na ovom računaru standardna instalacija Inventora 2026 nije pronađena. Izbor za proizvodnju i potpisivanje ostaju za mašinski biro.
 
 Za narednu primopredaju zabeležiti izmenu, dokaz provere, naziv izlaza i prepreke. Poslednja objavljena izmena vidi se u Git istoriji main.
+
+## R07.1 · Nezavisna geometrija
+
+[CAD provere](R07_FINAL/CAD.md) obuhvataju uvoz, BOM, parove i dve izvedene konfiguracije. Pregledati graničnik h, N01 na krajevima i prostor za alat pre bilo kakvog zaključavanja.
