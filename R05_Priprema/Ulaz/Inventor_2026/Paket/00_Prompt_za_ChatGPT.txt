@@ -1,0 +1,45 @@
+Na osnovu kompletnog razgovora u kome razvijamo sklop, pripremi samostalan ZIP paket za Codex. Tvoj zadatak je da preneseš konstruktorske odluke i definišeš šta Codex mora da napravi i kako ćemo proveriti rezultat. Sada ne menjaj konstrukciju i ne započinji novu reviziju modela.
+
+Cilj je da mašinski biro Omni Projekta može da otvori sklop u Autodesk Inventoru, promeni ključnu meru i dobije ažurirane delove, sklop, sastavnicu i povezane crteže. Inventor 2026 je radna pretpostavka. Stvarnu verziju i lokalne šablone treba proveriti pri pokretanju.
+
+1. Utvrdi obuhvat iz našeg razgovora
+
+Primeni moje poslednje izričite odluke za svaku celinu. Razdvoji potvrđene zahteve, predloge, pretpostavke, odbačene varijante i otvorena pitanja. Ako postoji konflikt između razgovora i starijeg crteža, navedi ga i objasni koji podatak koristiš. Ne vraćaj odbačene varijante. Ne proširuj obuhvat na druge sklopove. Postavi mi samo pitanja bez čijih odgovora ne možeš pouzdano opisati ključne spojeve ili funkciju. Sve ostalo ostavi jasno označeno kao otvoreno i nastavi pripremu.
+
+Ako je predmet nosač jedne dozirne glave DC-001 R05, primeni poslednju odluku o našem gnezdu sa vertikalnim lastinim repom otvorenim nagore. Glava naleže sopstvenom težinom. Horizontalno zaključavanje kolica ne sme zadržavati glavu po Z. Posle odvajanja dovoda mora biti moguće potpuno vađenje nagore bez otpuštanja nosača. Posebno proveriti kosi udar, uticaj creva, zastavicu i snop. Pomak od 2 mm do detekcije i 50 mm slobodnog vođenog izdizanja su ciljevi za proveru na prototipu. Ne postavljaj graničnik na 50 mm. Ako je predmet neki drugi sklop, primeni njegove dogovorene uslove.
+
+2. Pripremi sadržaj paketa koji Codex može da koristi bez ovog razgovora
+
+- 00_PROCITAJ.md sa redosledom čitanja, predmetom, revizijom i granicama zadatka.
+- 01_ZADATAK_ZA_CODEX.md sa funkcijom, sekvencom rada, koordinatnim sistemom, referentnim ravnima, konstrukcijom, vezama sa susednim sklopovima, načinom montaže i servisiranja. Za svaku poziciju opiši funkciju i zahtevanu geometriju.
+- 02_PARAMETRI.csv sa jedinstvenim imenima parametara, vrednostima, jedinicama, formulama, zavisnim delovima, izvorom i statusom. Navedi raspone samo ako su poznati. Razlikuj upravljačke mere od izvedenih.
+- 03_BOM.csv sa pozicijom, oznakom, nazivom, količinom, revizijom, vrstom dela, materijalom, obradom ili proizvođačem i kataloškim brojem, prema dostupnim podacima. Razdvoji delove za izradu, kupovne komponente i referentne modele.
+- 04_SPOJEVI.md sa tabelom parova delova, bazama, načinom povezivanja, dozvoljenim kretanjem, hodovima, zazorima, dosedima, tolerancijama, osiguranjima, zavarima i pristupom alatu gde je primenljivo.
+- 05_TESTOVI.md sa konkretnim testovima za ovaj sklop, početnim stanjem, postupkom, očekivanim rezultatom i kriterijumom prolaza. Navedi šta se proverava u CAD-u, šta proračunom i šta na fizičkom prototipu.
+- IZVORI/ sa dostupnim neizmenjenim originalima, skicama, katalozima, CAD modelima i dokumentacijom. Dodaj spisak izvora i objasni čemu svaki služi. Ako fajl nedostaje, navedi tačan naziv i uticaj na rad. Ne pozivaj se na slike ili poruke koje Codex neće dobiti.
+
+3. U projektnom zadatku traži od Codexa sledeću realizaciju
+
+Za delove koje izrađujemo koristi izvorne Inventor IPT modele sa imenovanim parametrima, uređenim stablom operacija i potpuno definisanim funkcionalnim skicama. Zahtevaj da se ključne mere menjaju kroz Parameters ili Edit Feature. Fiksiranje svih tačaka ili snimanje uvezenog STEP tela kao IPT ne dokazuje parametarsku izmenjivost. Navedi tačno koje mere treba povezati između delova i koje moraju ostati nezavisne.
+
+Sklop izraditi u IAM formatu sa realnim vezama, bazama i potrebnim stepenima slobode. Proveriti radne, krajnje i servisne položaje i putanju između njih. Kupovne delove koristiti iz proverenih kataloških modela kada su dostupni. Aproksimacije jasno označiti sa REF i opisati ograničenja.
+
+Za svaki navoj evidentirati oznaku, korak, smer, klasu, dužinu ili dubinu, početnu ravan, predbušenje, izlaz alata i stvarni zahvat koliko je definisano. Koristiti izvorni Thread za osovinu i Tapped Hole za odgovarajući otvor. Oznaku na crtežu izvesti iz modela preko Hole and Thread. Ručno upisan tekst M4 ili nacrtana spirala sami po sebi ne zadovoljavaju proveru. Razdvojiti prividni presek cilindara u navojnom paru od stvarnih kolizija. Ne isključivati ceo par delova iz kontrole.
+
+Zahtevaj povezane IDW ili Inventor DWG crteže pojedinačnih delova za izradu i sklopni crtež sa pozicijama i sastavnicom. Uključi potrebne preseke, detalje, funkcionalne i proizvodne kote, baze, tolerancije, hrapavosti, materijale, obrade i oznake zavara prema potvrđenim podacima. Traži i neutralne STEP i PDF izvoze, DXF gde je potreban za izradu, kao i pregled u samostalnom HTML fajlu za proveru bez Inventora, sa rotacijom, presekom i prikazom glavnih položaja kada su relevantni.
+
+4. Definiši rad kada Inventor nije dostupan
+
+Codex treba da isporuči čitljiv izvorni kod za Inventor API ili iLogic, ulazne podatke, zavisnosti i kratko uputstvo za lokalno generisanje delova, sklopa, dokumentacije i izvoza. Pokretanje treba da pravi odvojeni izlazni folder, sačuva originale, proveri verziju, šablone i tabele navoja i upiše jasan dnevnik. Ako lokalni uslovi ne dozvoljavaju izvršenje, zahtevaj sve nezavisno ostvarive geometrijske provere i jasno izdvoj šta čeka Inventor. Ne predstavljaj skriptu kao gotov IPT, IAM ili IDW.
+
+Ako je priložen primer R03, koristi ga kao primer načina rada. To je pilot za osovinu i bloker. Njegov iLogic kod još nije izvršen u Inventoru, spoljni profil blokera ima fiksirane tačke, a 6g i 6H su probne klase. Ne prenositi njegove mere, klase ili ograničenja na druge delove bez osnova.
+
+5. Zadaj proveru rezultata
+
+Izaberi najmanje jednu stvarnu ključnu meru ovog sklopa i napiši konkretan test sa početnom i probnom vrednošću. Navedi šta se tačno menja, šta ostaje isto i kako se proveravaju zavisni delovi, sklop, veze i oznake na crtežima. Ako se menja količina ili šifra, proveriti i sastavnicu. Vratiti početnu meru, snimiti, zatvoriti i ponovo otvoriti sklop bez izgubljenih referenci. Proveriti i nezavisno kretanje delova, dostupnost za montažu, kolizije, nedostajuće komponente i revizije.
+
+Traži izveštaj sa dokazom za svaki test i statusom PROŠAO, NIJE PROŠAO ili NIJE IZVRŠEN. Nalazi iz geometrijskog proračuna, HTML prikaza, Inventora i fizičkog testa moraju biti jasno odvojeni. Dokumentaciju sa otvorenim proizvodnim merama ili neizvršenim bitnim proverama označiti KONCEPT – NIJE ZA IZRADU.
+
+6. Završetak tvog zadatka
+
+Proveri da se ZIP otvara, da su svi navedeni prilozi zaista unutra i da se oznake, jedinice, revizije i mere slažu između dokumenata. Isporuči mi ZIP i jednu kratku poruku za Codex koju mogu odmah da kopiram uz ZIP. Nemoj mi vratiti samo generički šablon. Popuni dokumente konkretnim podacima iz ovog razgovora.

@@ -1,0 +1,171 @@
+﻿deo_A,deo_B,B_minus_A_X_mm,B_minus_A_Y_mm,B_minus_A_Z_mm,broj_parova,primer_A,primer_B,presek_X_mm,presek_Y_mm,presek_Z_mm,nalaz,uzoraka,pogodaka,primer_tacke_X_mm,primer_tacke_Y_mm,primer_tacke_Z_mm,opis_provere_R04
+01_BLOKER,02_Osovina_D6,0.0,0.0,0.0,6,DC01_01_BLOKER,DC01_02_Osovina_D6,6.0,6.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+01_BLOKER,03_SEDISTE,0.0,0.0,0.0,6,DC01_01_BLOKER,DC01_03_SEDISTE,30.0,30.0,1.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+01_BLOKER,05_O_RING_2118,0.0,0.0,0.0,6,DC01_01_BLOKER,DC01_05_O_RING_2118,27.13,27.13,2.62,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,03_SEDISTE,0.0,0.0,0.0,6,DC01_02_Osovina_D6,DC01_03_SEDISTE,6.0,6.0,39.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,04_VODJICA,0.0,0.0,0.0,6,DC01_02_Osovina_D6,DC01_04_VODJICA,6.0,6.0,6.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,N02_Zadnja_polutka,0.0,-54.0,505.0,6,DC01_02_Osovina_D6,DC01_N02_Zadnja_polutka,6.0,2.7,30.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,N03_Prednja_polutka,0.0,-54.0,505.0,6,DC01_02_Osovina_D6,DC01_N03_Prednja_polutka,6.0,2.7,30.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U01_Cev_32x1p5,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U01_Cev_32x1p5,6.0,6.0,513.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U02_T_komad_32,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U02_T_komad_32,6.0,6.0,60.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U04_Kuciste,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U04_Kuciste,6.0,6.0,15.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U05_Zaptivka_REF,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U05_Zaptivka_REF,6.0,6.0,5.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U06_Vodjica_REF,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U06_Vodjica_REF,6.0,6.0,5.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U07_Nosac_cilindra,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U07_Nosac_cilindra,6.0,6.0,28.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U08_Caura_REF,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U08_Caura_REF,6.0,6.0,6.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U09_Navrtka_SW17,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U09_Navrtka_SW17,6.0,6.0,11.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+02_Osovina_D6,U10_Spojnica_REF,0.0,0.0,505.0,6,DC01_02_Osovina_D6,DC01_U10_Spojnica_REF,6.0,6.0,12.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+03_SEDISTE,04_VODJICA,0.0,0.0,0.0,6,DC01_03_SEDISTE,DC01_04_VODJICA,28.0,28.0,6.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+03_SEDISTE,U01_Cev_32x1p5,0.0,0.0,505.0,6,DC01_03_SEDISTE,DC01_U01_Cev_32x1p5,32.0,32.0,0.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+12WN-SU-ZU-block,G05_Rail_CPC_880,-815.0,0.0,0.0,1,DC06_MR12WN,G05_Sina_2,44.7,5.2,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+12WN-SU-ZU-block,G05_Rail_CPC_880,-785.0,0.0,0.0,1,DC03_MR12WN,G05_Sina_1,44.7,5.2,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+12WN-SU-ZU-block,G05_Rail_CPC_880,-505.0,0.0,0.0,1,DC05_MR12WN,G05_Sina_2,44.7,5.2,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+12WN-SU-ZU-block,G05_Rail_CPC_880,-475.0,0.0,0.0,1,DC02_MR12WN,G05_Sina_1,44.7,5.2,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+12WN-SU-ZU-block,G05_Rail_CPC_880,-195.0,0.0,0.0,1,DC04_MR12WN,G05_Sina_2,44.7,5.2,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+12WN-SU-ZU-block,G05_Rail_CPC_880,-165.0,0.0,0.0,1,DC01_MR12WN,G05_Sina_1,44.7,5.2,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+12WN-SU-ZU-block,N01_Plate,-50.0,-10.0,0.0,6,DC01_MR12WN,DC01_N01_Plate,44.7,0.0,39.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+12WN-SU-ZU-block,V_M3x10_Screw,-57.5,21.0,-14.0,6,DC01_MR12WN,DC01_CPC_M3_3,5.5,3.0,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+12WN-SU-ZU-block,V_M3x10_Screw,-57.5,21.0,14.0,6,DC01_MR12WN,DC01_CPC_M3_2,5.5,3.0,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+12WN-SU-ZU-block,V_M3x10_Screw,-42.5,21.0,-14.0,6,DC01_MR12WN,DC01_CPC_M3_4,5.5,3.0,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+12WN-SU-ZU-block,V_M3x10_Screw,-42.5,21.0,14.0,6,DC01_MR12WN,DC01_CPC_M3_1,5.5,3.0,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+12WN-SU-ZU-block,V_M4x10_Screw,-75.0,4.0,0.0,1,DC06_MR12WN,G05_2_M4_19,0.85,4.7,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+12WN-SU-ZU-block,V_M4x10_Screw,-65.0,4.0,0.0,1,DC01_MR12WN,G05_1_M4_03,7.0,4.7,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+12WN-SU-ZU-block,V_M4x10_Screw,-55.0,4.0,0.0,2,DC02_MR12WN,G05_1_M4_11,7.0,4.7,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+12WN-SU-ZU-block,V_M4x10_Screw,-45.0,4.0,0.0,2,DC03_MR12WN,G05_1_M4_19,7.0,4.7,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+12WN-SU-ZU-block,V_M4x10_Screw,-35.0,4.0,0.0,1,DC06_MR12WN,G05_2_M4_20,7.0,4.7,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+12WN-SU-ZU-block,V_M4x10_Screw,-25.0,4.0,0.0,1,DC01_MR12WN,G05_1_M4_04,0.85,4.7,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+G01_Greda,G02_EndPlate,0.0,0.0,0.0,1,G01_RHS_100x60x2,G02_1,0.0,60.0,100.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G01_Greda,G02_EndPlate,1890.0,0.0,0.0,1,G01_RHS_100x60x2,G02_2,0.0,60.0,100.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G01_Greda,G03_Letva,0.0,0.0,0.0,1,G01_RHS_100x60x2,G03_Letva,1840.0,0.0,40.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G03_Letva,G04_Stop,50.0,0.0,0.0,1,G03_Letva,G04_Granicnik_1,16.0,0.0,28.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G03_Letva,G04_Stop,950.0,0.0,0.0,1,G03_Letva,G04_Granicnik_2,16.0,0.0,28.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G03_Letva,G04_Stop,1850.0,0.0,0.0,1,G03_Letva,G04_Granicnik_3,16.0,0.0,28.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G03_Letva,G05_Rail_CPC_880,60.0,10.0,0.0,1,G03_Letva,G05_Sina_1,880.0,0.0,24.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G03_Letva,G05_Rail_CPC_880,960.0,10.0,0.0,1,G03_Letva,G05_Sina_2,880.0,0.0,24.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+G03_Letva,V_M4x10_Screw,80.0,14.0,0.0,1,G03_Letva,G05_1_M4_01,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,120.0,14.0,0.0,1,G03_Letva,G05_1_M4_02,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,160.0,14.0,0.0,1,G03_Letva,G05_1_M4_03,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,200.0,14.0,0.0,1,G03_Letva,G05_1_M4_04,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,240.0,14.0,0.0,1,G03_Letva,G05_1_M4_05,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,280.0,14.0,0.0,1,G03_Letva,G05_1_M4_06,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,320.0,14.0,0.0,1,G03_Letva,G05_1_M4_07,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,360.0,14.0,0.0,1,G03_Letva,G05_1_M4_08,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,400.0,14.0,0.0,1,G03_Letva,G05_1_M4_09,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,440.0,14.0,0.0,1,G03_Letva,G05_1_M4_10,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,480.0,14.0,0.0,1,G03_Letva,G05_1_M4_11,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,520.0,14.0,0.0,1,G03_Letva,G05_1_M4_12,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,560.0,14.0,0.0,1,G03_Letva,G05_1_M4_13,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,600.0,14.0,0.0,1,G03_Letva,G05_1_M4_14,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,640.0,14.0,0.0,1,G03_Letva,G05_1_M4_15,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,680.0,14.0,0.0,1,G03_Letva,G05_1_M4_16,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,720.0,14.0,0.0,1,G03_Letva,G05_1_M4_17,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,760.0,14.0,0.0,1,G03_Letva,G05_1_M4_18,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,800.0,14.0,0.0,1,G03_Letva,G05_1_M4_19,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,840.0,14.0,0.0,1,G03_Letva,G05_1_M4_20,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,880.0,14.0,0.0,1,G03_Letva,G05_1_M4_21,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,920.0,14.0,0.0,1,G03_Letva,G05_1_M4_22,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,980.0,14.0,0.0,1,G03_Letva,G05_2_M4_01,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1020.0,14.0,0.0,1,G03_Letva,G05_2_M4_02,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1060.0,14.0,0.0,1,G03_Letva,G05_2_M4_03,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1100.0,14.0,0.0,1,G03_Letva,G05_2_M4_04,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1140.0,14.0,0.0,1,G03_Letva,G05_2_M4_05,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1180.0,14.0,0.0,1,G03_Letva,G05_2_M4_06,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1220.0,14.0,0.0,1,G03_Letva,G05_2_M4_07,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1260.0,14.0,0.0,1,G03_Letva,G05_2_M4_08,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1300.0,14.0,0.0,1,G03_Letva,G05_2_M4_09,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1340.0,14.0,0.0,1,G03_Letva,G05_2_M4_10,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1380.0,14.0,0.0,1,G03_Letva,G05_2_M4_11,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1420.0,14.0,0.0,1,G03_Letva,G05_2_M4_12,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1460.0,14.0,0.0,1,G03_Letva,G05_2_M4_13,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1500.0,14.0,0.0,1,G03_Letva,G05_2_M4_14,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1540.0,14.0,0.0,1,G03_Letva,G05_2_M4_15,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1580.0,14.0,0.0,1,G03_Letva,G05_2_M4_16,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1620.0,14.0,0.0,1,G03_Letva,G05_2_M4_17,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1660.0,14.0,0.0,1,G03_Letva,G05_2_M4_18,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1700.0,14.0,0.0,1,G03_Letva,G05_2_M4_19,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1740.0,14.0,0.0,1,G03_Letva,G05_2_M4_20,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1780.0,14.0,0.0,1,G03_Letva,G05_2_M4_21,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M4x10_Screw,1820.0,14.0,0.0,1,G03_Letva,G05_2_M4_22,7.0,6.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M5x35_Screw,50.0,37.0,-8.0,1,G03_Letva,G04_1_M5_1,8.5,8.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M5x35_Screw,50.0,37.0,8.0,1,G03_Letva,G04_1_M5_2,8.5,8.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M5x35_Screw,950.0,37.0,-8.0,1,G03_Letva,G04_2_M5_1,8.5,8.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M5x35_Screw,950.0,37.0,8.0,1,G03_Letva,G04_2_M5_2,8.5,8.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M5x35_Screw,1850.0,37.0,-8.0,1,G03_Letva,G04_3_M5_1,8.5,8.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G03_Letva,V_M5x35_Screw,1850.0,37.0,8.0,1,G03_Letva,G04_3_M5_2,8.5,8.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G04_Stop,V_M5x35_Screw,0.0,37.0,-8.0,3,G04_Granicnik_1,G04_1_M5_1,8.5,27.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G04_Stop,V_M5x35_Screw,0.0,37.0,8.0,3,G04_Granicnik_1,G04_1_M5_2,8.5,27.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,HK1200MW_CPC_MR12W_REF,75.0,0.0,0.0,1,G05_Sina_1,DC01_HK1200MW_REF,19.0,4.5,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+G05_Rail_CPC_880,HK1200MW_CPC_MR12W_REF,105.0,0.0,0.0,1,G05_Sina_2,DC04_HK1200MW_REF,19.0,4.5,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+G05_Rail_CPC_880,HK1200MW_CPC_MR12W_REF,385.0,0.0,0.0,1,G05_Sina_1,DC02_HK1200MW_REF,19.0,4.5,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+G05_Rail_CPC_880,HK1200MW_CPC_MR12W_REF,415.0,0.0,0.0,1,G05_Sina_2,DC05_HK1200MW_REF,19.0,4.5,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+G05_Rail_CPC_880,HK1200MW_CPC_MR12W_REF,695.0,0.0,0.0,1,G05_Sina_1,DC03_HK1200MW_REF,19.0,4.5,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+G05_Rail_CPC_880,HK1200MW_CPC_MR12W_REF,725.0,0.0,0.0,1,G05_Sina_2,DC06_HK1200MW_REF,19.0,4.5,24.0,VENDOR_REVIEW,0,0,,,,"Funkcionalni spoj sa šinom. Potvrditi profil, klizanje i radni zazor."
+G05_Rail_CPC_880,V_M4x10_Screw,20.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_01,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,60.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_02,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,100.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_03,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,140.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_04,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,180.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_05,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,220.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_06,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,260.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_07,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,300.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_08,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,340.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_09,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,380.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_10,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,420.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_11,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,460.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_12,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,500.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_13,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,540.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_14,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,580.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_15,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,620.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_16,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,660.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_17,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,700.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_18,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,740.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_19,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,780.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_20,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,820.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_21,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+G05_Rail_CPC_880,V_M4x10_Screw,860.0,4.0,0.0,2,G05_Sina_1,G05_1_M4_22,7.0,8.0,7.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+HK1200MW_CPC_MR12W_REF,N01_Plate,40.0,-10.0,0.0,6,DC01_HK1200MW_REF,DC01_N01_Plate,19.0,2.65,39.0,VENDOR_REVIEW,0,0,,,,Proveriti zazor ručice stege i ivice ploče u oba krajnja položaja ručice.
+HK1200MW_CPC_MR12W_REF,V_M3x10_Screw,-6.5,21.0,-15.0,6,DC01_HK1200MW_REF,DC01_HK_M3_3,5.5,5.65,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+HK1200MW_CPC_MR12W_REF,V_M3x10_Screw,-6.5,21.0,15.0,6,DC01_HK1200MW_REF,DC01_HK_M3_2,5.5,5.65,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+HK1200MW_CPC_MR12W_REF,V_M3x10_Screw,6.5,21.0,-15.0,6,DC01_HK1200MW_REF,DC01_HK_M3_4,5.5,5.65,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+HK1200MW_CPC_MR12W_REF,V_M3x10_Screw,6.5,21.0,15.0,6,DC01_HK1200MW_REF,DC01_HK_M3_1,5.5,5.65,5.5,VENDOR_REVIEW,0,0,,,,Proveriti raster M3 i dubinu navoja. U R04 je predviđen zahvat 3 mm.
+HK1200MW_CPC_MR12W_REF,V_M4x10_Screw,-5.0,4.0,0.0,2,DC02_HK1200MW_REF,G05_1_M4_10,7.0,4.0,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+HK1200MW_CPC_MR12W_REF,V_M4x10_Screw,5.0,4.0,0.0,2,DC03_HK1200MW_REF,G05_1_M4_18,7.0,4.0,7.0,VENDOR_REVIEW,0,0,,,,Proveriti visinu glave M4 u upuštenju i prolaz pokretnog dela iznad nje.
+N01_Plate,N02_Zadnja_polutka,0.0,0.0,0.0,6,DC01_N01_Plate,DC01_N02_Zadnja_polutka,62.0,0.0,30.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+N01_Plate,V_M3x10_Screw,-46.5,31.0,-15.0,6,DC01_N01_Plate,DC01_HK_M3_3,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M3x10_Screw,-46.5,31.0,15.0,6,DC01_N01_Plate,DC01_HK_M3_2,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M3x10_Screw,-33.5,31.0,-15.0,6,DC01_N01_Plate,DC01_HK_M3_4,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M3x10_Screw,-33.5,31.0,15.0,6,DC01_N01_Plate,DC01_HK_M3_1,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M3x10_Screw,-7.5,31.0,-14.0,6,DC01_N01_Plate,DC01_CPC_M3_3,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M3x10_Screw,-7.5,31.0,14.0,6,DC01_N01_Plate,DC01_CPC_M3_2,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M3x10_Screw,7.5,31.0,-14.0,6,DC01_N01_Plate,DC01_CPC_M3_4,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M3x10_Screw,7.5,31.0,14.0,6,DC01_N01_Plate,DC01_CPC_M3_1,5.5,7.0,5.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M5x16_Screw,-23.5,24.0,-40.0,6,DC01_N01_Plate,DC01_Zad_M5_1,8.5,7.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N01_Plate,V_M5x16_Screw,23.5,24.0,-40.0,6,DC01_N01_Plate,DC01_Zad_M5_2,8.5,7.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N02_Zadnja_polutka,U01_Cev_32x1p5,0.0,54.0,0.0,6,DC01_N02_Zadnja_polutka,DC01_U01_Cev_32x1p5,32.0,15.7,30.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N02_Zadnja_polutka,V_M5x16_Screw,-23.5,24.0,-40.0,6,DC01_N02_Zadnja_polutka,DC01_Zad_M5_1,8.5,9.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N02_Zadnja_polutka,V_M5x16_Screw,23.5,24.0,-40.0,6,DC01_N02_Zadnja_polutka,DC01_Zad_M5_2,8.5,9.0,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N02_Zadnja_polutka,V_M5x35_Screw,-23.5,77.0,-40.0,6,DC01_N02_Zadnja_polutka,DC01_Pre_M5_1,8.5,11.7,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N02_Zadnja_polutka,V_M5x35_Screw,23.5,77.0,-40.0,6,DC01_N02_Zadnja_polutka,DC01_Pre_M5_2,8.5,11.7,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N03_Prednja_polutka,U01_Cev_32x1p5,0.0,54.0,0.0,6,DC01_N03_Prednja_polutka,DC01_U01_Cev_32x1p5,32.0,15.7,30.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N03_Prednja_polutka,V_M5x35_Screw,-23.5,77.0,-40.0,6,DC01_N03_Prednja_polutka,DC01_Pre_M5_1,8.5,22.7,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+N03_Prednja_polutka,V_M5x35_Screw,23.5,77.0,-40.0,6,DC01_N03_Prednja_polutka,DC01_Pre_M5_2,8.5,22.7,8.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U01_Cev_32x1p5,U02_T_komad_32,0.0,0.0,0.0,6,DC01_U01_Cev_32x1p5,DC01_U02_T_komad_32,32.0,32.0,0.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+U02_T_komad_32,U03_Privod_REF,0.0,0.0,0.0,6,DC01_U02_T_komad_32,DC01_U03_Privod_REF,32.0,0.0,50.5,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+U02_T_komad_32,U04_Kuciste,0.0,0.0,0.0,6,DC01_U02_T_komad_32,DC01_U04_Kuciste,32.0,34.0,0.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+U04_Kuciste,U05_Zaptivka_REF,0.0,0.0,0.0,6,DC01_U04_Kuciste,DC01_U05_Zaptivka_REF,12.0,12.0,5.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U04_Kuciste,U06_Vodjica_REF,0.0,0.0,0.0,6,DC01_U04_Kuciste,DC01_U06_Vodjica_REF,12.0,12.0,5.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U04_Kuciste,U07_Nosac_cilindra,0.0,0.0,0.0,6,DC01_U04_Kuciste,DC01_U07_Nosac_cilindra,36.0,36.0,8.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U05_Zaptivka_REF,U06_Vodjica_REF,0.0,0.0,0.0,6,DC01_U05_Zaptivka_REF,DC01_U06_Vodjica_REF,12.0,12.0,0.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+U05_Zaptivka_REF,U07_Nosac_cilindra,0.0,0.0,0.0,6,DC01_U05_Zaptivka_REF,DC01_U07_Nosac_cilindra,12.0,12.0,3.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U06_Vodjica_REF,U07_Nosac_cilindra,0.0,0.0,0.0,6,DC01_U06_Vodjica_REF,DC01_U07_Nosac_cilindra,12.0,12.0,5.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U07_Nosac_cilindra,U08_Caura_REF,0.0,0.0,0.0,6,DC01_U07_Nosac_cilindra,DC01_U08_Caura_REF,10.0,10.0,6.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U07_Nosac_cilindra,U09_Navrtka_SW17,0.0,0.0,0.0,6,DC01_U07_Nosac_cilindra,DC01_U09_Navrtka_SW17,17.0,19.62991,11.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U07_Nosac_cilindra,U10_Spojnica_REF,0.0,0.0,0.0,6,DC01_U07_Nosac_cilindra,DC01_U10_Spojnica_REF,18.0,18.0,24.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U07_Nosac_cilindra,U11_Klipnjaca_REF,0.0,0.0,0.0,6,DC01_U07_Nosac_cilindra,DC01_U11_Klipnjaca_REF,12.0,12.0,32.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U07_Nosac_cilindra,U12_Cilindar_REF,0.0,0.0,0.0,6,DC01_U07_Nosac_cilindra,DC01_U12_Cilindar_REF,46.0,46.0,10.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U08_Caura_REF,U09_Navrtka_SW17,0.0,0.0,0.0,6,DC01_U08_Caura_REF,DC01_U09_Navrtka_SW17,10.0,10.0,6.5,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U08_Caura_REF,U10_Spojnica_REF,0.0,0.0,0.0,6,DC01_U08_Caura_REF,DC01_U10_Spojnica_REF,10.0,10.0,6.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U09_Navrtka_SW17,U10_Spojnica_REF,0.0,0.0,0.0,6,DC01_U09_Navrtka_SW17,DC01_U10_Spojnica_REF,17.0,18.0,8.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U10_Spojnica_REF,U11_Klipnjaca_REF,0.0,0.0,0.0,6,DC01_U10_Spojnica_REF,DC01_U11_Klipnjaca_REF,12.0,12.0,9.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U11_Klipnjaca_REF,U12_Cilindar_REF,0.0,0.0,0.0,6,DC01_U11_Klipnjaca_REF,DC01_U12_Cilindar_REF,12.0,12.0,24.0,NO_SAMPLE_HIT,8192,0,,,,U uzorku nema zajedničkih tačaka. Potrebna je CAD provera.
+U12_Cilindar_REF,U13_Pneumatika_REF,0.0,0.0,0.0,6,DC01_U12_Cilindar_REF,DC01_U13_Pneumatika_REF,12.0,12.0,0.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.
+U12_Cilindar_REF,U14_Pneumatika_REF,0.0,0.0,0.0,6,DC01_U12_Cilindar_REF,DC01_U14_Pneumatika_REF,12.0,12.0,0.0,CONTACT_BOX,0,0,,,,Gabariti se dodiruju u jednoj ravni ili na ivici.

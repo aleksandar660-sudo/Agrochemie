@@ -1,0 +1,373 @@
+﻿' OMNI PROJEKT | DC-001 | R03 | pilot za Inventor 2026
+' Samo za probu. Ne menja otvoreni model, sablone ni postojeca dokumenta.
+' Inventor API koristi cm. Sve kote u pomocnim funkcijama su u mm.
+' Samo za probu usvojeni su desni navoj i klase 6g / 6H.
+Class ThisRule
+Private logName As String = ""
+Private phase As String = "Pokretanje"
+Private Const pilotTitle As String = "DC-001  /  R03  /  NIJE ZA IZRADU"
+
+Sub Main()
+    Dim app As Inventor.Application = ThisApplication
+    Dim output As String = ""
+    Try
+        Dim ver As String = CStr(app.SoftwareVersion.DisplayVersion)
+        If app.SoftwareVersion.Major < 29 Then
+            Throw New System.Exception("Potreban je API za rupe iz Inventora 2025 ili novijeg.")
+        End If
+        Using dialog As New System.Windows.Forms.FolderBrowserDialog()
+            dialog.Description = "Inventor " & ver & ". Izaberi radni folder. Proba se cuva u novom podfolderu."
+            If dialog.ShowDialog() <> System.Windows.Forms.DialogResult.OK Then Return
+            output = System.IO.Path.Combine(dialog.SelectedPath, "DC001_TEST_" & Now.ToString("yyyyMMdd_HHmmss") & "_" & System.Guid.NewGuid().ToString("N").Substring(0,5))
+        End Using
+        If System.IO.Directory.Exists(output) Then Throw New System.Exception("Izlaz vec postoji.")
+        System.IO.Directory.CreateDirectory(output)
+        logName = System.IO.Path.Combine(output, "PROVERA.txt")
+        WriteLog(pilotTitle & vbCrLf & app.SoftwareVersion.DisplayName & "  |  " & app.SoftwareVersion.BuildIdentifier)
+        If Not ver.Contains("2026") Then WriteLog("PAZNJA - ciljna verzija je 2026. Proveriti kompatibilnost fajlova sa biroom.")
+        SetStep("Novi dokumenti delova")
+        Dim shaft As Inventor.PartDocument = NewPiece(app)
+        Dim plug As Inventor.PartDocument = NewPiece(app)
+        Dim male As Inventor.StandardThreadInfo = Nothing
+        Dim female As Inventor.HoleTapInfo = Nothing
+        SetStep("Provera ISO tabele navoja")
+        ThreadPair(app, shaft, plug, male, female)
+        MakeShaft(app, shaft, male)
+        ProbeEdit(shaft,True)
+        CheckPart(shaft, 1410.038675)
+        SetStep("Snimanje osovine")
+        shaft.SaveAs(System.IO.Path.Combine(output,"02_OSOVINA_DETALJ_TEST.ipt"), False)
+        MakePlug(app, plug, female)
+        ProbeEdit(plug,False)
+        CheckPart(plug, 4975.217253)
+        SetStep("Snimanje blokera")
+        plug.SaveAs(System.IO.Path.Combine(output,"01_BLOKER_TEST.ipt"), False)
+        SetStep("Povezan probni crtez")
+        Dim msg As String = MakeSheet(app, plug, shaft, output)
+        WriteLog(msg)
+        WriteLog("Sledi rucna kontrola crteza i izmena posle ponovnog otvaranja. Pogledati uputstvo.")
+        System.Windows.Forms.MessageBox.Show(msg & vbCrLf & "Proveri PROVERA.txt i crtez." & vbCrLf & output, pilotTitle)
+    Catch ex As System.Exception
+        Dim report As String = "PREKINUTO - " & phase & vbCrLf & ex.Message
+        Try
+            If logName <> "" Then WriteLog(report & vbCrLf & ex.ToString())
+        Catch logError As System.Exception
+            report = report & vbCrLf & logError.Message
+        End Try
+        System.Windows.Forms.MessageBox.Show(report & vbCrLf & "Delimican rezultat. Ne pustati u izradu." & vbCrLf & output, pilotTitle)
+    End Try
+End Sub
+
+Sub WriteLog(ByVal entry As String)
+    System.IO.File.AppendAllText(logName, entry & System.Environment.NewLine, System.Text.Encoding.UTF8)
+End Sub
+
+Sub SetStep(ByVal labelText As String)
+    phase = labelText
+    WriteLog(">> " & labelText)
+End Sub
+
+Function NewPiece(ByVal app As Inventor.Application) As Inventor.PartDocument
+    Dim doc As Inventor.PartDocument = CType(app.Documents.Add(Inventor.DocumentTypeEnum.kPartDocumentObject, "", True), Inventor.PartDocument)
+    doc.UnitsOfMeasure.LengthUnits = Inventor.UnitsTypeEnum.kMillimeterLengthUnits
+    If doc.ComponentDefinition.SurfaceBodies.Count <> 0 Then Throw New System.Exception("Potreban je prazan deo.")
+    Return doc
+End Function
+
+Sub ThreadPair(ByVal app As Inventor.Application, ByVal shaft As Inventor.PartDocument, ByVal plug As Inventor.PartDocument, ByRef male As Inventor.StandardThreadInfo, ByRef female As Inventor.HoleTapInfo)
+    Dim tables As Inventor.ThreadTableQuery = app.GeneralOptions.ThreadTableQuery
+    Dim available As New System.Collections.Generic.List(Of String)
+    available.Add("ISO Metric profile")
+    Try
+        For Each localName As String In tables.GetAvailableThreadTypes()
+            Dim ident As String = localName
+            Try
+                ident = ident & " " & tables.GetThreadTypeIdentifier(localName)
+            Catch idErr As System.Exception
+                WriteLog("Provera lokalnog naziva " & localName & " - " & idErr.Message)
+            End Try
+            If ident.ToUpperInvariant().Contains("ISO") AndAlso Not available.Contains(localName) Then available.Add(localName)
+        Next
+    Catch tableErr As System.Exception
+        WriteLog("Citanje spiska - " & tableErr.Message)
+    End Try
+    For Each tableName As String In available
+        For Each spec As String In New String() {"M4x0.7","M4x0,7","M4x0.70"}
+            Try
+                male = shaft.ComponentDefinition.Features.ThreadFeatures.CreateStandardThreadInfo(False, True, tableName, spec, "6g")
+                ' Izraz se vezuje posle kreiranja rupe. Pocetni zahvat unutrasnjeg navoja od dna centriranja je 0,55 cm.
+                female = plug.ComponentDefinition.Features.HoleFeatures.CreateTapInfo(True, tableName, spec, "6H", False, 0.55)
+                If Not male.Metric OrElse Not female.Metric Then Continue For
+                If Math.Abs(CDbl(male.Pitch)-0.7)>0.00001 OrElse Math.Abs(CDbl(female.Pitch)-0.7)>0.00001 Then Continue For
+                If Math.Abs(CDbl(female.TapDrillDiameter)-3.3)>0.00001 Then Continue For
+                WriteLog("Tabela " & tableName & " / " & male.ThreadDesignation & " 6g / " & female.ThreadDesignation & " 6H / desni, probne klase")
+                Return
+            Catch lookupErr As System.Exception
+                WriteLog("Tabela " & tableName & " / " & spec & " - " & lookupErr.Message)
+            End Try
+        Next
+    Next
+    Throw New System.Exception("Nema odgovarajuce ISO kombinacije M4x0.7, 6g/6H, burgija 3.30. Proveri lokalni Design Data. Nije upisana tekstualna zamena.")
+End Sub
+
+Sub AddMM(ByVal cd As Inventor.PartComponentDefinition, ByVal key As String, ByVal mm As Double)
+    cd.Parameters.UserParameters.AddByValue(key, mm / 10.0, Inventor.UnitsTypeEnum.kMillimeterLengthUnits)
+End Sub
+
+Function PlaneZ(ByVal cd As Inventor.PartComponentDefinition, ByVal expr As Double) As Inventor.WorkPlane
+    Dim wp As Inventor.WorkPlane = cd.WorkPlanes.AddByPlaneAndOffset(cd.WorkPlanes.Item(3), expr)
+    wp.Visible = False
+    Return wp
+End Function
+
+Sub Pin(ByVal sk As Inventor.PlanarSketch, ByVal pt As Inventor.SketchPoint)
+    If pt.ConstraintStatus <> Inventor.ConstraintStatusEnum.kFullyConstrainedConstraintStatus Then sk.GeometricConstraints.AddGround(pt)
+End Sub
+
+Sub Boss(ByVal app As Inventor.Application, ByVal cd As Inventor.PartComponentDefinition, ByVal basePlane As Inventor.WorkPlane, ByVal diameterName As String, ByVal lengthExpr As String, ByVal direction As Inventor.PartFeatureExtentDirectionEnum, ByVal featureLabel As String)
+    Dim tg As Inventor.TransientGeometry = app.TransientGeometry
+    Dim sk As Inventor.PlanarSketch = cd.Sketches.Add(basePlane, False)
+    Dim rad As Double = cd.Parameters.UserParameters.Item(diameterName).Value / 2.0
+    Dim centerPt As Inventor.Point2d = sk.ModelToSketchSpace(tg.CreatePoint(0,0,basePlane.Plane.RootPoint.Z))
+    Dim circ As Inventor.SketchCircle = sk.SketchCircles.AddByCenterRadius(centerPt,rad)
+    Pin(sk,circ.CenterSketchPoint)
+    Dim diamDim As Inventor.DiameterDimConstraint = sk.DimensionConstraints.AddDiameter(circ,tg.CreatePoint(rad*1.8,rad*1.5),False)
+    diamDim.Parameter.Expression = diameterName
+    Dim exts As Inventor.ExtrudeFeatures = cd.Features.ExtrudeFeatures
+    Dim defn As Inventor.ExtrudeDefinition = exts.CreateExtrudeDefinition(sk.Profiles.AddForSolid(),Inventor.PartFeatureOperationEnum.kJoinOperation)
+    defn.SetDistanceExtent(lengthExpr,direction)
+    Dim bossFeature As Inventor.ExtrudeFeature = exts.Add(defn)
+    bossFeature.Name = featureLabel
+    sk.Visible = False
+End Sub
+
+Function FindCylinder(ByVal cd As Inventor.PartComponentDefinition, ByVal dmm As Double) As Inventor.Face
+    For Each fc As Inventor.Face In cd.SurfaceBodies.Item(1).Faces
+        If fc.SurfaceType = Inventor.SurfaceTypeEnum.kCylinderSurface Then
+            Dim cyl As Inventor.Cylinder = CType(fc.Geometry,Inventor.Cylinder)
+            If Math.Abs(cyl.Radius*20.0-dmm)<0.0001 Then Return fc
+        End If
+    Next
+    Throw New System.Exception("Nedostaje cilindar precnika " & dmm.ToString() & " mm.")
+End Function
+
+Function FindRing(ByVal fc As Inventor.Face, ByVal zmm As Double) As Inventor.Edge
+    For Each ed As Inventor.Edge In fc.Edges
+        If ed.GeometryType = Inventor.CurveTypeEnum.kCircleCurve Then
+            Dim ring As Inventor.Circle = CType(ed.Geometry,Inventor.Circle)
+            If Math.Abs(ring.Center.Z*10.0-zmm)<0.0001 Then Return ed
+        End If
+    Next
+    Throw New System.Exception("Nema kruzne ivice na Z = " & zmm.ToString() & " mm.")
+End Function
+
+Sub MakeShaft(ByVal app As Inventor.Application, ByVal doc As Inventor.PartDocument, ByVal info As Inventor.StandardThreadInfo)
+    SetStep("Osovina - tri precnika, rame je na Z = 4,5 mm")
+    Dim cd As Inventor.PartComponentDefinition = doc.ComponentDefinition
+    AddMM(cd, "Os_D", 6.0)
+    AddMM(cd, "Os_DuzinaDetalja", 45.5)
+    AddMM(cd, "Os_DCentra", 4.98)
+    AddMM(cd, "Os_LCentra", 2.5)
+    AddMM(cd, "Os_OdRamena", 8.5)
+    AddMM(cd, "Os_DNavoja", 4.0)
+    AddMM(cd, "Os_Fazeta", 0.3)
+    Dim b As Inventor.WorkPlane = PlaneZ(cd,0.45)
+    Boss(app,cd,b,"Os_D","Os_DuzinaDetalja",Inventor.PartFeatureExtentDirectionEnum.kPositiveExtentDirection,"Telo - skraceni prikaz R03")
+    Boss(app,cd,b,"Os_DCentra","Os_LCentra",Inventor.PartFeatureExtentDirectionEnum.kNegativeExtentDirection,"Centriranje")
+    Dim stepPlane As Inventor.WorkPlane = cd.WorkPlanes.AddByPlaneAndOffset(b,"-Os_LCentra")
+    stepPlane.Visible = False
+    Boss(app,cd,stepPlane,"Os_DNavoja","Os_OdRamena - Os_LCentra",Inventor.PartFeatureExtentDirectionEnum.kNegativeExtentDirection,"Kraj za navoj")
+    SetStep("Osovina - fazeta")
+    Dim edges As Inventor.EdgeCollection = app.TransientObjects.CreateEdgeCollection()
+    edges.Add(FindRing(FindCylinder(cd,4.0),-4.0))
+    Dim cham As Inventor.ChamferFeature = cd.Features.ChamferFeatures.AddUsingDistance(edges,"Os_Fazeta",False)
+    cham.Name = "Ulazna fazeta"
+    SetStep("Osovina - spoljni Thread")
+    Dim target As Inventor.Face = FindCylinder(cd,4.0)
+    Dim th As Inventor.ThreadFeature = cd.Features.ThreadFeatures.Add(target,FindRing(target,-3.7),info,False,True)
+    th.DisplayInModel = True
+    th.Name = "Spoljni navoj"
+    Dim current As Inventor.StandardThreadInfo = CType(th.ThreadInfo,Inventor.StandardThreadInfo)
+    If current.Internal OrElse Not current.RightHanded OrElse Math.Abs(CDbl(current.Pitch)-0.7)>0.00001 Then Throw New System.Exception("Provera spoljnog navoja nije prosla.")
+    WriteLog("Spoljni navoj iz modela " & current.ThreadDesignation & " / " & current.[Class])
+End Sub
+
+Function RadialPoint(ByVal app As Inventor.Application, ByVal sk As Inventor.PlanarSketch, ByVal radiusMM As Double, ByVal zMM As Double) As Inventor.Point2d
+    Return sk.ModelToSketchSpace(app.TransientGeometry.CreatePoint(radiusMM/10.0,0,zMM/10.0))
+End Function
+
+Sub OuterProfile(ByVal app As Inventor.Application, ByVal cd As Inventor.PartComponentDefinition)
+    ' Aksijalni presek R03. Parovi su poluprecnik i Z. Tacke su fiksirane u ovoj probi.
+    ' Cetiri luka imaju i srednju tacku na luku. Nema poligonalne aproksimacije.
+    Dim sk As Inventor.PlanarSketch = cd.Sketches.Add(cd.WorkPlanes.Item(2),False)
+    sk.Name = "R03 - spoljni profil sa kanalom"
+    Dim rr As Double() = {0.0,14.0,15.0,15.0,13.8200887641,13.4854822425,13.1268520537,12.4576390107,10.2025125083,10.3818276028,11.7202536887,11.8099112359,9.0,5.0,5.0,0.0}
+    Dim zz As Double() = {-10.0,-10.0,-9.0,-7.0,-5.8200887641,-5.9097463113,-7.2481723973,-7.4274874917,-5.1723609893,-4.5031479463,-4.1445177574,-3.809911236,-1.0,3.5,4.5,4.5}
+    Dim pts(rr.Length-1) As Inventor.SketchPoint
+    For i As Integer = 0 To rr.Length-1
+        pts(i) = sk.SketchPoints.Add(RadialPoint(app,sk,rr(i),zz(i)),False)
+        Pin(sk,pts(i))
+    Next
+    For i As Integer = 0 To rr.Length-2
+        Dim middle As Inventor.Point2d = Nothing
+        Select Case i
+            Case 4
+                middle = RadialPoint(app,sk,13.6269035988,-5.768324955)
+            Case 6
+                middle = RadialPoint(app,sk,12.8440093412,-7.5310151097)
+            Case 8
+                middle = RadialPoint(app,sk,10.0989848903,-4.7859906588)
+            Case 10
+                middle = RadialPoint(app,sk,11.861675045,-4.0030964012)
+        End Select
+        If middle Is Nothing Then
+            sk.SketchLines.AddByTwoPoints(pts(i),pts(i+1))
+        Else
+            Dim arc As Inventor.SketchArc = sk.SketchArcs.AddByThreePoints(pts(i),middle,pts(i+1))
+            If arc.ConstraintStatus <> Inventor.ConstraintStatusEnum.kFullyConstrainedConstraintStatus Then
+                Dim radPos As Inventor.Point2d = RadialPoint(app,sk,rr(i)+1.0,zz(i)+0.8)
+                sk.DimensionConstraints.AddRadius(arc,radPos,False)
+            End If
+        End If
+    Next
+    Dim axis As Inventor.SketchLine = sk.SketchLines.AddByTwoPoints(pts(rr.Length-1),pts(0))
+    Dim rev As Inventor.RevolveFeature = cd.Features.RevolveFeatures.AddFull(sk.Profiles.AddForSolid(),axis,Inventor.PartFeatureOperationEnum.kJoinOperation)
+    rev.Name = "Spoljni oblik i kanal - R03"
+    sk.Visible = False
+End Sub
+
+Function HoleSeat(ByVal app As Inventor.Application,ByVal cd As Inventor.PartComponentDefinition, ByVal wp As Inventor.WorkPlane) As Inventor.SketchHolePlacementDefinition
+    Dim sk As Inventor.PlanarSketch = cd.Sketches.Add(wp,False)
+    Dim pt As Inventor.SketchPoint = sk.SketchPoints.Add(sk.ModelToSketchSpace(app.TransientGeometry.CreatePoint(0,0,wp.Plane.RootPoint.Z)),True)
+    Pin(sk,pt)
+    Dim coll As Inventor.ObjectCollection = app.TransientObjects.CreateObjectCollection()
+    coll.Add(pt)
+    Return cd.Features.HoleFeatures.CreateSketchPlacementDefinition(coll)
+End Function
+
+Sub MakePlug(ByVal app As Inventor.Application, ByVal doc As Inventor.PartDocument, ByVal info As Inventor.HoleTapInfo)
+    SetStep("Bloker - rotacija preseka R03")
+    Dim cd As Inventor.PartComponentDefinition = doc.ComponentDefinition
+    OuterProfile(app,cd)
+    ' Promena vazi samo za ovaj novi probni dokument.
+    doc.ModelingSettings.TappedHoleDiameter = Inventor.ModelDiameterFromThreadEnum.kThreadTapDrillDiameter
+    AddMM(cd,"Bl_DCentra",5.0)
+    AddMM(cd,"Bl_DubCentra",3.5)
+    AddMM(cd,"Bl_NavojDo",9.0)
+    AddMM(cd,"Bl_BusenjeDo",11.5)
+    SetStep("Bloker - ravan centriranja i slepa rupa")
+    Dim holes As Inventor.HoleFeatures = cd.Features.HoleFeatures
+    Dim faceB As Inventor.WorkPlane = PlaneZ(cd,0.45)
+    Dim down As Inventor.PartFeatureExtentDirectionEnum = Inventor.PartFeatureExtentDirectionEnum.kNegativeExtentDirection
+    Dim guide As Inventor.HoleFeature = holes.AddDrilledByDistanceExtent2(HoleSeat(app,cd,faceB),"Bl_DCentra","Bl_DubCentra",down,Inventor.HoleDrillPointTypeEnum.kFlatDrillPointType)
+    guide.Name = "Centrirajuci otvor"
+    Dim root As Inventor.WorkPlane = cd.WorkPlanes.AddByPlaneAndOffset(faceB,"-Bl_DubCentra")
+    root.Visible = False
+    SetStep("Bloker - Tapped Hole od dna centriranja")
+    Dim tapFeature As Inventor.HoleFeature = holes.AddDrilledByDistanceExtent2(HoleSeat(app,cd,root),info,"Bl_BusenjeDo - Bl_DubCentra",down,Inventor.HoleDrillPointTypeEnum.kAngledDrillPointType,"118 deg")
+    tapFeature.Name = "Slepi unutrasnji navoj"
+    If Not tapFeature.Tapped Then Throw New System.Exception("Rupa nema modelsku definiciju navoja.")
+    Dim tapData As Inventor.HoleTapInfo = CType(tapFeature.TapInfo,Inventor.HoleTapInfo)
+    tapData.ThreadDepth.Expression = "Bl_NavojDo - Bl_DubCentra"
+    If Not doc.Update2(False) Then Throw New System.Exception("Neuspesno osvezavanje blokera.")
+    tapData = CType(tapFeature.TapInfo,Inventor.HoleTapInfo)
+    If Not tapData.Internal OrElse Not tapData.RightHanded OrElse Math.Abs(CDbl(tapData.Pitch)-0.7)>0.00001 Then Throw New System.Exception("Provera unutrasnjeg navoja nije prosla.")
+    If Math.Abs(CDbl(tapData.ThreadDepth.Value)*10.0 - 5.5)>0.0001 Then Throw New System.Exception("Pogresna pocetna duzina navoja u blokeru.")
+    Dim bore As Inventor.Face = FindCylinder(cd,3.3)
+    FindRing(bore,1.0)
+    FindRing(bore,-7.0)
+    WriteLog("Unutrasnji navoj iz modela " & tapData.ThreadDesignation & " / " & tapData.[Class] & ". Duzina od dna centriranja " & (tapData.ThreadDepth.Value*10.0).ToString() & " mm.")
+    WriteLog("Prikaz pilot-rupe prema burgiji 3,30 mm. STEP R03 prikazuje nazivni precnik 4 mm u zoni navoja.")
+End Sub
+
+Sub ProbeEdit(ByVal doc As Inventor.PartDocument, ByVal isShaft As Boolean)
+    Dim cd As Inventor.PartComponentDefinition = doc.ComponentDefinition
+    Dim key As String = If(isShaft, "Os_DuzinaDetalja", "Bl_DubCentra")
+    SetStep("Privremena izmena i povratak na R03 - " & key)
+    Dim up As Inventor.UserParameter = cd.Parameters.UserParameters.Item(key)
+    Dim prior As String = up.Expression
+    Try
+        up.Value = CDbl(up.Value) + If(isShaft, 0.1, 0.01)
+        If Not doc.Update2(False) Then Throw New System.Exception("Nije prosla promena parametra.")
+        If isShaft Then
+            FindRing(FindCylinder(cd,6.0),51.0)
+            FindRing(FindCylinder(cd,4.0),-3.7)
+            If cd.Features.ThreadFeatures.Count<>1 Then Throw New System.Exception("Proveriti spoljni navoj.")
+        Else
+            Dim tap As Inventor.HoleTapInfo = CType(cd.Features.HoleFeatures.Item(2).TapInfo,Inventor.HoleTapInfo)
+            If Math.Abs(CDbl(tap.ThreadDepth.Value)*10.0-5.4)>0.0001 Then Throw New System.Exception("Proveriti izraz za duzinu navoja.")
+            Dim bore As Inventor.Face = FindCylinder(cd,3.3)
+            FindRing(bore,0.9)
+            FindRing(bore,-7.0)
+        End If
+    Finally
+        up.Expression = prior
+        If Not doc.Update2(False) Then Throw New System.Exception("Nije uspeo povratak na R03.")
+    End Try
+    WriteLog("Izmena i vracanje parametra su prosli.")
+End Sub
+
+Sub CheckPart(ByVal doc As Inventor.PartDocument, ByVal expected As Double)
+    SetStep("Kontrola tela - " & doc.DisplayName)
+    If Not doc.Update2(False) Then Throw New System.Exception("Neuspesno osvezavanje modela.")
+    Dim cd As Inventor.PartComponentDefinition = doc.ComponentDefinition
+    If cd.SurfaceBodies.Count<>1 OrElse Not cd.SurfaceBodies.Item(1).IsSolid Then Throw New System.Exception("Ocekuje se jedno zatvoreno telo.")
+    Dim volumeMM As Double = cd.SurfaceBodies.Item(1).Volume(0.000001)*1000.0
+    WriteLog("Zapremina u mm^3: " & volumeMM.ToString("F5") & " / referenca: " & expected.ToString("F5"))
+    If Math.Abs(volumeMM-expected)>0.1 Then Throw New System.Exception("Zapremina odstupa od probnog modela za vise od 0,1 mm^3. Proveriti presek i postavke.")
+    doc.Activate()
+    ThisApplication.ActiveView.Fit()
+End Sub
+
+Function NoteOnThread(ByVal sh As Inventor.Sheet, ByVal viewObj As Inventor.DrawingView, ByVal pos As Inventor.Point2d, ByVal label As String) As Boolean
+    For Each crv As Inventor.DrawingCurve In viewObj.DrawingCurves()
+        If crv.EdgeType <> Inventor.DrawingEdgeTypeEnum.kThreadEdge Then Continue For
+        Dim note As Inventor.HoleThreadNote = Nothing
+        Try
+            note = sh.DrawingNotes.HoleThreadNotes.Add(pos,crv,False)
+        Catch errNote As System.Exception
+            WriteLog(label & " - preskocena ivica: " & errNote.Message)
+        End Try
+        If note Is Nothing Then Continue For
+        Dim annotation As String = note.Text.Text
+        WriteLog(label & " - oznaka iz modela: " & annotation)
+        Dim clean As String = annotation.ToUpperInvariant().Replace(" ","").Replace(",",".")
+        Return note.Attached AndAlso clean.Contains("M4") AndAlso clean.Contains("0.7")
+    Next
+    WriteLog(label & " - nije nadjena dostupna ivica navoja za automatsku oznaku.")
+    Return False
+End Function
+
+Function MakeSheet(ByVal app As Inventor.Application, ByVal plug As Inventor.PartDocument, ByVal shaft As Inventor.PartDocument, ByVal output As String) As String
+    Dim dt As Inventor.DocumentTypeEnum = Inventor.DocumentTypeEnum.kDrawingDocumentObject
+    Dim tpl As String = app.FileManager.GetTemplateFile(dt,Inventor.SystemOfMeasureEnum.kMetricSystemOfMeasure,Inventor.DraftingStandardEnum.kISO_DraftingStandard)
+    If String.IsNullOrEmpty(tpl) OrElse Not System.IO.File.Exists(tpl) Then Throw New System.Exception("Nije pronadjen metricki ISO sablon crteza.")
+    Dim doc As Inventor.DrawingDocument = CType(app.Documents.Add(dt,tpl,True),Inventor.DrawingDocument)
+    Dim sh As Inventor.Sheet = doc.ActiveSheet
+    Dim tg As Inventor.TransientGeometry = app.TransientGeometry
+    Dim w As Double = sh.Width
+    Dim h As Double = sh.Height
+    Dim sc As Double = Math.Min(Math.Min(0.35*w/5.4,0.26*h/3.0),3.0)
+    Dim style As Inventor.DrawingViewStyleEnum = Inventor.DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle
+    sh.DrawingNotes.GeneralNotes.AddFitted(tg.CreatePoint2d(w*0.09,h*0.91),pilotTitle)
+    sh.DrawingNotes.GeneralNotes.AddFitted(tg.CreatePoint2d(w*0.09,h*0.85),"01   BLOKER")
+    sh.DrawingNotes.GeneralNotes.AddFitted(tg.CreatePoint2d(w*0.53,h*0.85),"02   OSOVINA  /  DETALJ")
+    Dim vb1 As Inventor.DrawingView = sh.DrawingViews.AddBaseView(plug,tg.CreatePoint2d(w*0.25,h*0.63),sc,Inventor.ViewOrientationTypeEnum.kFrontViewOrientation,style)
+    Dim vs1 As Inventor.DrawingView = sh.DrawingViews.AddBaseView(shaft,tg.CreatePoint2d(w*0.71,h*0.63),sc,Inventor.ViewOrientationTypeEnum.kRightViewOrientation,style)
+    vb1.DisplayThreadFeatures = True
+    vs1.DisplayThreadFeatures = True
+    If Not doc.Update2(False) Then Throw New System.Exception("Ne mogu da osvezim poglede.")
+    Dim okB As Boolean = NoteOnThread(sh,vb1,tg.CreatePoint2d(w*0.12,h*0.40),"Bloker")
+    Dim okS As Boolean = NoteOnThread(sh,vs1,tg.CreatePoint2d(w*0.57,h*0.40),"Osovina")
+    Dim msg As String = "Obe oznake su vezane za model i sadrze M4 i korak. Proveri prikaz i azuriranje."
+    If Not okB OrElse Not okS Then
+        msg = "NEPOTPUNO - proveri Hole and Thread za oba pogleda i podesavanja stila."
+        sh.DrawingNotes.GeneralNotes.AddFitted(tg.CreatePoint2d(w*0.09,h*0.31),"PROVERITI OZNAKE NAVOJA")
+    End If
+    If Not doc.Update2(False) Then Throw New System.Exception("Ne mogu da osvezim oznake.")
+    Dim suffix As String = If(doc.IsInventorDWG, ".dwg", ".idw")
+    doc.SaveAs(System.IO.Path.Combine(output,"DC001_R03_PROBA" & suffix),False)
+    app.ActiveView.Fit()
+    Return msg
+End Function
+End Class

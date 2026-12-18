@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DC-001 | Ciklus i protok</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f4;color:#142f42;font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1130px;padding:24px;margin:auto}header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin:0 0 20px}small{color:#52697a;font-size:11px;font-weight:700;letter-spacing:1.5px}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;line-height:1.15;margin:4px 0}button,input,select{font:inherit;color:#143447;background:white;border:1px solid #bdced7;border-radius:7px;padding:8px 9px;max-width:100%}button{cursor:pointer;font-size:13px;font-weight:600}button:hover{border-color:#02847d}
+.layout{display:grid;grid-template-columns:315px 1fr;gap:18px;align-items:start}form,section{background:#fff;border:1px solid #d7e1e6;border-radius:14px;padding:20px;min-width:0}h2{font-size:18px;margin:0 0 12px;letter-spacing:-.3px}h3{font-size:14px;margin:18px 0 6px}label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;font-size:13px}input[type=number],select{width:89px;text-align:right;padding:6px 8px}input:invalid{border-color:#b24735}input:focus,select:focus,button:focus-visible{outline:2px solid #46beb4;outline-offset:1px}.wide{display:block}.wide select{width:100%;display:block;text-align:left;margin-top:7px}hr{border:0;border-top:1px solid #dbe5ea;margin:18px 0 14px}p,footer{font-size:13px;color:#456174;margin:9px 0 0}footer{padding-top:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.card{padding:14px;background:#edf3f6;border-radius:10px}.card:last-child{background:#e3f5ef;color:#075548}.card span{font-size:13px}.card strong{display:block;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.6px}.chart{overflow:hidden;display:flex;height:30px;border-radius:6px;background:#eee;gap:0}.chart i{display:block}.keys{display:flex;gap:8px 15px;flex-wrap:wrap;margin:8px 0 0;font-size:12px}.keys b:before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:5px}.note,#error{padding:11px 13px;background:#fff5df;border-radius:8px;color:#804411;font-size:13px;margin-top:16px}#error{background:#fff0ef;color:#963124}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #e5eef0}th{font-size:12px;color:#476378;line-height:1.28}td:first-child,th:first-child{text-align:left;padding-left:7px} #rows td:nth-child(4), #flow td:nth-child(2){color:#006b62;font-weight:700}tr:nth-child(2) td{background:#eff8f6}.table{overflow:auto}details{font-size:13px;margin-top:15px}summary{font-weight:600;cursor:pointer;color:#136a67}.muted{color:#546e7c;font-size:12px}#hint{min-height:34px}.down{color:#b73b2d} @media(max-width:880px){main{padding:13px}.layout{grid-template-columns:1fr}form,section{padding:14px}form{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}form hr,form h2,form .wide,form p,form h3{grid-column:1/-1} .card{padding:10px}.metrics{gap:6px}.card span{font-size:12px}th,td{padding:9px 6px}}@media(max-width:550px){form{display:block}.card strong{font-size:17px}.card{padding:8px}.card span{font-size:11px}header{margin-bottom:12px}.layout{gap:11px}table{font-size:13px}th{font-size:11px}}@media print{body{background:white}header button{display:none}main{padding:0}.chart i,.keys b,.card{print-color-adjust:exact}}
+</style></head>
+<body><main><header><div><small>OMNI PROJEKT &nbsp; / &nbsp; AGRO-CHEMIE &nbsp; / &nbsp; DC-001 R05</small><h1>Izmena kanistera i protok</h1></div><button type="reset" form="cfg">Vrati početni primer</button></header>
+<div class="layout"><form id="cfg" autocomplete="off"><h2>Ulazni podaci</h2>
+<label>Aktivnih glava<select name="n"><option>4</option><option selected>6</option></select></label>
+<label>Cilj za 10 L, kom/h<input type="number" name="target" value="300" min="1" step="any" required></label>
+<label>Korak kanistera, mm<input type="number" name="pitch" value="300" min="1" step="any" required></label>
+<label>Brzina trake, mm/s<input type="number" name="v" value="300" min="1" max="300" step="any" required></label>
+<label>Ubrzanje i kočenje, mm/s²<input type="number" name="a" value="600" min="1" step="any" required></label>
+<label class="wide">Način izmene<select name="legs"><option value="1">Istovremen izlaz i ulaz</option><option value="2">Dva uzastopna puna pomaka</option></select></label>
+<label>Ostalo vreme van punjenja, s<input type="number" name="other" value="5.5" min="0" step="any" required></label>
+<p>Saberi samo vreme koje se ne preklapa sa izmenom ili doziranjem. Uključi pozicioniranje, potapanje, završno izvlačenje i tacnu prema sekvenci mašine.</p>
+<hr><h2>Kompenzacija zatvaranja</h2>
+<p>Protok je konstantan. Merač daje signal za zatvaranje pre ciljne zapremine. Izmeri koliko još isteče iz konkretne glave od signala do prestanka toka.</p><label>Izmerena dodatna doza po glavi, mL<input type="number" name="tail" min="0" max="4999.999" step="any" placeholder="—"></label><p>Bez merenja polje ostavi prazno. Vrednost se odnosi na izabranu glavu i isti režim rada.</p></form>
+<section aria-live="polite"><div id="error" hidden></div><div id="res">
+<div class="metrics"><div class="card"><span>Ciklus za 10 L</span><strong id="tt"></strong></div><div class="card"><span>Izmena</span><strong id="ex"></strong></div><div class="card"><span>Punjenje 10 L</span><strong id="fill"></strong></div></div>
+<h3>Raspodela trajanja ciklusa</h3><div class="chart" aria-hidden="true"><i style="background:#406788"></i><i style="background:#dd9c37"></i><i style="background:#0b8f81"></i></div><div class="keys"><b id="l0" style="--c:#406788"></b><b id="l1" style="--c:#dd9c37"></b><b id="l2" style="--c:#0b8f81"></b></div>
+<p class="muted">Prikaz sabira trajanja po vrsti radnje. Stvarni redosled zavisi od automatike.</p>
+<p id="hint"></p><hr><div class="line"><h2>Kapacitet pri istom protoku</h2><small>PO FORMATU</small></div><div class="table"><table><thead><tr><th>Format</th><th>Doziranje<br>s</th><th>Ciklus<br>s</th><th>Kapacitet<br>kom/h</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="fixed"></p><hr><div class="line"><h2>Protok za 10 L</h2><small>L/min</small></div><div class="table"><table><thead><tr><th>Protok</th><th>Tokom punjenja</th><th>Prosek ciklusa</th></tr></thead><tbody id="flow"></tbody></table></div><p id="ten"></p><div class="note">Korak, ubrzanje i ostalo vreme u početnom primeru su pretpostavke. Račun važi za punu grupu bez zastoja. Maksimalni protok pumpe i stvarni pad pritiska treba proveriti posebno.</div>
+<details><summary>Kako se računa</summary><p>Ciklus grupe je 3.600 × broj aktivnih glava / kapacitet na sat. Svi kanisteri grupe pune se istovremeno. Pomak pune grupe je broj glava × korak. U razmak se računa i prelaz od poslednjeg punog do prvog praznog kanistera.</p><p>Za pomak L, brzinu v i simetrično ubrzanje a, putovanje od mirovanja do mirovanja traje L/v + v/a ako važi L ≥ v²/a. Za kraći pomak vreme iznosi 2√(L/a). Bez ubrzanja i kočenja idealna donja granica je L/v.</p><p>Srednji protok po glavi je 60 × zapremina / vreme doziranja u sekundama. Pri potvrđenom konstantnom protoku komanda za zatvaranje ide na zadatu dozu umanjenu za izmereni dotok posle signala. Podesiti i potvrditi na uzorku za svaku glavu.</p></details></div></section></div>
+<footer>Radna procena za dimenzionisanje jedne glave · Brzina se odnosi na horizontalni transporter. Hod podizača se računa zasebno.</footer></main><script>
+function cycle({n,target,pitch,v,a,legs,other}){
+ const t=3600*n/target, travel=n*pitch, threshold=v*v/a, tri=travel<threshold;
+ const peak=tri?Math.sqrt(travel*a):v, ramp=peak/a, flat=tri?0:(travel-threshold)/v;
+ const exchange=legs*(2*ramp+flat), fill=t-exchange-other;
+ const mean=fill>1e-7?600/fill:null;
+ return {t,travel,limit:legs*travel/v,tri,peak,ramp,flat,exchange,other,fill,mean}
+}
+const form=document.getElementById('cfg'),by=id=>document.getElementById(id),fmt=(v,dec=2)=>v===null?'—':v.toLocaleString('sr-Latn-RS',{maximumFractionDigits:dec}),put=(id,t)=>by(id).textContent=t;
+function refresh(){
+ const d=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
+ const r=cycle(d),oops=!form.checkValidity()?'Proveri ulaze. Brzina trake je do 300 mm/s, a uneti dotok mora biti manji od 5.000 mL.':r.fill<=1e-7?'Za zadati kapacitet ne ostaje vreme za doziranje. Izmena i ostale radnje traju '+fmt(r.exchange+r.other)+' s, a ciklus '+fmt(r.t)+' s.':'';
+ by('error').hidden=!oops;by('res').hidden=!!oops;put('error',oops);if(oops)return;
+ put('tt',fmt(r.t)+' s');put('ex',fmt(r.exchange)+' s');put('fill',fmt(r.fill)+' s');
+ const values=[r.exchange,r.other,r.fill];
+ document.querySelectorAll('.chart i').forEach((el,i)=>{el.style.width=100*values[i]/r.t+'%';put('l'+i,['Izmena','Ostalo','Doziranje'][i]+' '+fmt(values[i])+' s')});
+ put('hint',(d.legs===2?'Dva pomaka po ':'Jedan pomak od ')+fmt(r.travel)+' mm. Donja granica izmene je '+fmt(r.limit)+' s. '+(r.tri?'Traka dostiže samo '+fmt(r.peak)+' mm/s. ':'')+'Svaki pomak obuhvata '+fmt(r.ramp)+' s ubrzavanja, '+fmt(r.flat)+' s pri stalnoj brzini i '+fmt(r.ramp)+' s kočenja.');
+ const rows=by('rows');rows.replaceChildren();
+ function addRow(tb,vals){const tr=document.createElement('tr');vals.forEach(val=>{const cell=document.createElement('td');cell.textContent=val;tr.append(cell)});tb.append(tr)}
+ for(let L of [5,10,20]){const dur=r.fill*L/10,full=dur+r.other+r.exchange;addRow(rows,[L+' L',fmt(dur),fmt(full),fmt(3600*d.n/full,1)])}
+ const flow=by('flow');flow.replaceChildren();
+ const given=new FormData(form).get('tail');
+ for(let k of [1,d.n])addRow(flow,[k===1?'Jedna glava':'Sve glave',fmt(r.mean*k),fmt(10*d.target*k/(60*d.n))]);
+ put('fixed','Uz isti korak i vreme ostalih radnji, punjenje 20 L traje '+fmt(2*r.fill)+' s. Ciklus traje '+fmt(r.t+r.fill)+' s, što odgovara kapacitetu od '+fmt(3600*d.n/(r.t+r.fill),1)+' kom/h. Vrednost za 5 L je ilustrativna.');
+ put('ten',given===''?'Zapremina za komandu zatvaranja čeka merenje dotoka nakon signala.':('Komanda za zatvaranje za izabranu glavu na formatu 10 L ide na '+fmt(10000-d.tail,3)+' mL. Potvrditi ponovljivost merenjem više doza.'));
+}
+form.addEventListener('input',refresh);form.addEventListener('reset',()=>requestAnimationFrame(refresh));form.addEventListener('submit',e=>e.preventDefault());refresh();
+</script></body></html>

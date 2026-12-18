@@ -1,0 +1,8 @@
+﻿candidate_pairs.csv  /  {'NO_SAMPLE_HIT': 400, 'CONTACT_BOX': 62, 'VENDOR_REVIEW': 78}
+Varijante/P200_parovi.csv  /  {'NO_SAMPLE_HIT': 400, 'CONTACT_BOX': 62, 'VENDOR_REVIEW': 78}
+Varijante/P310_parovi.csv  /  {'NO_SAMPLE_HIT': 400, 'CONTACT_BOX': 62, 'VENDOR_REVIEW': 78}
+Ulaz • sadržaj izvornog ZIP paketa se poklapa sa kopijama za isporuku.
+Četiri nepromenjena dela R03, ulazna kolica i stega identični su izvornim datotekama.
+PDF • 8 listova, sklop od 275 instanci, 33 definicije tela.
+Pregled • 33 mreže, 275 nominalnih instanci i sintaksa JavaScript provereni. Stvarni prikaz WebGL u pregledaču nije potvrđen.
+Pre izdavanja obavezni su kontrola u CAD-u, potvrda dobavljačkih komponenti i proračun sa stvarnim opterećenjima.

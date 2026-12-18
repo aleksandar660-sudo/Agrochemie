@@ -1,0 +1,42 @@
+U01_Cev_32x1p5.stp
+  PASS #356 'U01_Cev_32x1p5' V/E/F=16/32/16 genus=1 volume=73732.39418 mm3
+  PASS 1 solids, summed signed volume 73732.39418 mm3; references, loops, incidence, orientation and sampled edge geometry
+U02_T_komad_32.stp
+  PASS #912 'U02_T_komad_32' V/E/F=34/72/36 genus=2 volume=10573.69189 mm3
+  PASS 1 solids, summed signed volume 10573.69189 mm3; references, loops, incidence, orientation and sampled edge geometry
+U03_Privod_REF.stp
+  PASS #611 'U03_Privod_REF' V/E/F=28/56/28 genus=1 volume=13005.73544 mm3
+  PASS 1 solids, summed signed volume 13005.73544 mm3; references, loops, incidence, orientation and sampled edge geometry
+U04_Kuciste.stp
+  PASS #866 'U04_Kuciste' V/E/F=40/80/40 genus=1 volume=11925.63232 mm3
+  PASS 1 solids, summed signed volume 11925.63232 mm3; references, loops, incidence, orientation and sampled edge geometry
+U05_Zaptivka_REF.stp
+  PASS #356 'U05_Zaptivka_REF' V/E/F=16/32/16 genus=1 volume=424.11501 mm3
+  PASS 1 solids, summed signed volume 424.11501 mm3; references, loops, incidence, orientation and sampled edge geometry
+U06_Vodjica_REF.stp
+  PASS #356 'U06_Vodjica_REF' V/E/F=16/32/16 genus=1 volume=414.53315 mm3
+  PASS 1 solids, summed signed volume 414.53315 mm3; references, loops, incidence, orientation and sampled edge geometry
+U07_Nosac_cilindra.stp
+  PASS #1304 'U07_Nosac_cilindra' V/E/F=48/104/52 genus=3 volume=30278.67000 mm3
+  PASS 1 solids, summed signed volume 30278.67000 mm3; references, loops, incidence, orientation and sampled edge geometry
+U08_Caura_REF.stp
+  PASS #441 'U08_Caura_REF' V/E/F=20/40/20 genus=1 volume=177.43715 mm3
+  PASS 1 solids, summed signed volume 177.43715 mm3; references, loops, incidence, orientation and sampled edge geometry
+U09_Navrtka_SW17.stp
+  PASS #904 'U09_Navrtka_SW17' V/E/F=36/72/36 genus=1 volume=1348.41014 mm3
+  PASS 1 solids, summed signed volume 1348.41014 mm3; references, loops, incidence, orientation and sampled edge geometry
+U10_Spojnica_REF.stp
+  PASS #915 'U10_Spojnica_REF' V/E/F=42/84/44 genus=0 volume=4006.82916 mm3
+  PASS 1 solids, summed signed volume 4006.82916 mm3; references, loops, incidence, orientation and sampled edge geometry
+U11_Klipnjaca_REF.stp
+  PASS #405 'U11_Klipnjaca_REF' V/E/F=18/36/20 genus=0 volume=4636.99076 mm3
+  PASS 1 solids, summed signed volume 4636.99076 mm3; references, loops, incidence, orientation and sampled edge geometry
+U12_Cilindar_REF.stp
+  PASS #915 'U12_Cilindar_REF' V/E/F=42/84/44 genus=0 volume=135120.52835 mm3
+  PASS 1 solids, summed signed volume 135120.52835 mm3; references, loops, incidence, orientation and sampled edge geometry
+U13_Pneumatika_REF.stp
+  PASS #951 'U13_Pneumatika_REF' V/E/F=44/88/44 genus=1 volume=1214.74916 mm3
+  PASS 1 solids, summed signed volume 1214.74916 mm3; references, loops, incidence, orientation and sampled edge geometry
+U14_Pneumatika_REF.stp
+  PASS #951 'U14_Pneumatika_REF' V/E/F=44/88/44 genus=1 volume=1214.74916 mm3
+  PASS 1 solids, summed signed volume 1214.74916 mm3; references, loops, incidence, orientation and sampled edge geometry

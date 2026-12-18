@@ -1,0 +1,210 @@
+﻿OMNI PROJEKT     |     AGRO-CHEMIE     |     DC-001 / Greda R04     |     17.12.2026.
+PRELIMINARNI PRORAČUN POKRETNOG SKLOPA
+Šest mesta. Za pregled konstrukcije. Nema odobrenja za izradu ili izbor pogona.
+
+1   Zaključak za konstrukcioni pregled
+Predlog za dalje ispitivanje je profil 100 × 60 × 2 mm sa 100 mm po visini.
+U odnosu na zid 3 mm masa pada za 4,51 kg uz povećanje ugiba od 0,112 mm.
+Profil 80 × 60 × 2 mm štedi još 1,40 kg, a ugib raste za 67 %.
+Za izbor 2 mm presudni su ravnost posle zavarivanja letve, lokalna krutost
+i krutost oslonaca. Merodavno odstupanje nivoa tek treba usaglasiti. Ako bi
+granica bila 0,50 mm, gušći raspored od 200 mm već daje 0,508 mm
+ugiba ose. Kod manjih formata ponoviti proračun sa stvarnim X koordinatama.
+Deblji profil smanjuje ugib, ali ne rasterećuje kolica od sile creva.
+
+2   Ulazne vrednosti i masa
+
+Smer X je duž grede od levog kraja. Prednje lice profila je Y=0,
+ose dozirnih cevi Y=54, osa šine Z=0. Smerovi +Y ka cevima i +Z nagore.
+Ose kanistera su na 200, 500, 800, 1100, 1400, 1700 mm. Nosači su podešeni pre punjenja.
+Pretpostavke za metal su gustina 8 000 kg/m³, E 193 GPa i G 74 GPa.
+Uzete su idealne ravne stranice bez zaobljenja profila. Masa šine i kolica
+uzeta je iz kataloga. Navojne rupe računaju se po nominalnom omotaču,
+a masa sitnog pribora je procenjena. Meriti stvarne mase pre izbora serva.
+
+Delovi koji se ne pomeraju po X, ali se podižu zajedno sa gredom
+  Kutijasti profil                                    9,385 kg
+  Krajnje ploče 2×10                                  0,928 kg
+  Montažna letva                                      5,834 kg
+  Vijci šina, procena                                 0,088 kg
+  Šine CPC 2×880                                      2,591 kg
+  Graničnici sa vijcima                               0,296 kg
+  Ukupno greda sa šinama i graničnicima              19,121 kg
+
+Jedno dozirno mesto
+  CPC MR12WN                                          0,065 kg
+  Zimmer HK1200MW                                     0,061 kg
+  Ploča nosača                                        0,300 kg
+  Obujmica Ø32, par                                   0,471 kg
+  Vijci ploče i obujmice, procena                     0,041 kg
+  Cev Ø32/29 × 513                                    0,590 kg
+  Donja osovina R03 + produžetak do Z=155             0,147 kg
+  Sedište + bloker R03                                0,119 kg
+  Vođica i O-ring, procena                            0,003 kg
+  Gornja glava sa cilindrom i priključcima            2,500 kg
+  Pokretni deo punog creva                            0,800 kg
+  Proizvod u cevi + rezerva od 20 ml                  0,344 kg
+  Ukupno jedno mesto                                  5,442 kg
+
+Ukupno za šest napunjenih mesta sa gredom   51,77 kg.
+Težište sklopa (X, Y, Z)   (949,5, 28,0, 23,7) mm.
+Težište jednog mesta u odnosu na X ose cevi, Y i Z u sistemu grede
+(-0,9, 51,6, 37,5) mm.
+Procena je za zatvoren ventil. Hod menja položaj malog dela mase.
+Masa pokretnog dela budućeg vertikalnog mehanizma nije uključena.
+
+Ulazni budžet po mestu iznosi 2,50 kg za celu gornju glavu sa cilindrom,
+priključcima i spojnicom, sa težištem Y=54, Z=145 mm. Za pokretni deo punog
+creva usvojeno je 0,80 kg pri Y=54, Z=185 mm. To su procene za proračun
+opterećenja, ne svojstva izmerena iz STEP datoteke. Osovina se za procenu
+mase završava na Z=155 mm. Proizvod je procenjen na 1 kg/L u prstenastom
+kanalu Ø29/6 dužine 513 mm, sa još 20 ml u donjem delu. Napunjenost je
+uzeta za svih šest pozicija. Masu dodatne tečnosti u glavi uključiti u
+konačan budžet. Formula za osetljivost je Δm = 6 × Δm po mestu.
+
+3   Opterećenja i oslonci
+
+Greda dužine 1 900 mm oslonjena je na krajevima, bez momenta savijanja na
+osloncima i sa sprečenim uvrtanjem oba kraja. Pretpostavljena osa oslonaca
+je sredina preseka, Y=−30 i Z=0. Efektivni raspon modela uključuje ploče
+na oba kraja. Izračunata krutost je samo krutost zatvorenog profila.
+Zavarena letva i šine dodaju masu, njihova krutost je izostavljena.
+
+Projektni primer koristi aZ=3,0 m/s² pri polasku nagore ili kočenju nadole,
+g+aZ=12,81 m/s². Dodatna elastična sila creva po mestu ima komponente
+|Fx|, |Fy|, |Fz| po 20 N, odnosno rezultantu 34,6 N na Y=54 i Z=140 mm.
+To nisu težine creva. Komponente su probne sile od savijanja, zatezanja i
+vođenja cevi na priključku. Vertikalna komponenta deluje nadole. Za
+uvrtanje se uzima smer Fy koji povećava moment. Za savijanje se posmatraju
+oba zajednička smera Fx. Ovo je pregled unapred definisanih kombinacija,
+bez potrage za apsolutnim maksimumom svih mogućih slobodnih položaja.
+
+Scenariji za glavni profil
+G      pune cevi u polju sile teže, bez dodatnih sila creva.
+A      G sa ubrzanjem 3 m/s², bez dodatnih sila creva.
+R      A sa dodatnim silama creva od po 20 N po osi.
+P      R sa osama na 450, 650, 850, 1050, 1250, 1450 mm. Primer manjeg formata.
+T      3,5 kg gornje glave, 1,2 kg punog creva, 5 m/s², 40 N po osi po mestu.
+T je test osetljivosti, ne poznato najveće opterećenje ni udar u graničnik.
+
+4   Model savijanja i uvrtanja
+
+Za visinu H, širinu B i debljinu t koristi se
+Iy = [B H³ − (B−2t)(H−2t)³] / 12. Za Iz menjaju se mesta H i B.
+J ≈ 4 Am² t / [2(H+B−2t)], gde je Am=(H−t)(B−t).
+Za 100 × 60 × 2 su Iy=871232, Iz=395072 i J≈828407 mm⁴.
+
+Model koristi Euler–Bernoulli jednačinu EI w''=M. Opterećenja od mase
+profila, letve, ploča i šina su raspodeljena duž odgovarajućih intervala.
+Graničnici i stanice su koncentrisani, stanice u težištu. Dodatne sile
+creva deluju u osi stanice. Koncentrisani spregovi Fx × Z i Fx × (Y+30)
+učestvuju u dve ravni. Analitička integracija sa uslovom nultog ugiba na
+krajevima koristi korak od 1 mm za pronalaženje ekstrema. Uvrtanje je
+računato iz GJ θ'=T, sa θ(0)=θ(L)=0. Moment po stanici sadrži njen
+vertikalni teret puta krak od centra profila, plus |Fz| × 84 i |Fy| × 140.
+Dodat je i ekscentricitet letve, šina, graničnika i pribora.
+
+Profil      slučaj    kg     Fz [N]  wZ [mm]  θ [°]   wY [mm]  ΔY vrha* [mm]
+100×60×2      R     51,77     783,2    0,430   0,0152    0,149         0,284
+80×60×2       R     50,38     765,3    0,718   0,0210    0,180         0,365
+100×60×3      R     56,28     841,0    0,318   0,0106    0,104         0,198
+100×60×2      G     51,77     507,9    0,277   0,0069    0,000         0,060
+100×60×2      A     51,77     663,2    0,362   0,0090    0,000         0,079
+100×60×2      P     51,77     783,2    0,508   0,0195    0,188         0,360
+100×60×2      T     60,17    1131,2    0,624   0,0254    0,299         0,522
+
+* Zbir najvećeg bočnog ugiba i 505 |θ| sa θ u radijanima za zatvoreni vrh.
+U R uvrtanje doprinosi 0,134 mm. Vertikalna promena u osi mlaznice
+sa dodatkom 84 |θ| je do 0,452 mm. Nagib grede na krajevima u
+osnovnom rasporedu je oko 0,725 mrad, pa je orijentacioni pomak po X
+od nagiba u obe ravni do 0,388 mm. To nije ukupna greška centriranja.
+Uračunati i zazore, obujmice, prave mere grla, grešku stopiranja i kretanje
+kanistera, elastičnost gornjeg sklopa i oslonaca.
+
+U R statički ekvivalent vertikalne pogonske sile je 783,2 N, u T 1131,2 N.
+Pojedinačni maksimum reakcije levog i desnog oslonca u R je oko
+400,6 i 400,3 N pri različitim smerovima Fx. Najveći torzioni
+moment je 32,67 Nm. Procena normalnog napona od savijanja i uzdužne
+sile je 13,52 MPa, smicanja od torzije T/(2 Am t) oko 1,44 MPa.
+Zbirni pokazatelj √(σ²+3τ²) iz tih komponenti iznosi 13,74 MPa.
+Nisu provereni lokalni naponi, zavari, smicanje od poprečne sile, izvijanje
+zidova, zamor, sopstvene frekvencije, trzaj i otkaz jednog oslonca.
+Za izbor pogona dodati sopstvenu masu pogona u pokretu, trenje i efikasnost.
+
+5   Kolica CPC MR12WN SU
+
+CPC MR, PDF 22, štampane strane 38–39, navodi C₀=6 015 N, C100B=3 233 N,
+Mr₀=75,5 Nm oko X, My₀=30,4 Nm oko Y i Mp₀=30,4 Nm oko Z u montaži na
+prednjoj vertikalnoj ravni. Pretpostavljena rezultujuća osa staza je na
+Y=16,3 mm od lica profila. Razlika Y do cevi je 37,7 mm.
+Na kolica je prenet sav teret jednog mesta i svi momenti. Stega prima
+samo uzdužnu silu. U R je Fz=89,7 N, Fy=20,0 N. Procena P je zbir
+apsolutnih poprečnih komponenti. Za momente su sabrani apsolutni doprinosi
+pojedinačnih ekscentriciteta. Uključeno je dejstvo sila creva na priključku.
+
+Slučaj     P [N]    Mx [Nm]   My [Nm]   Mz [Nm]   C₀/P   min(M₀/M)   K
+  G         53,4       1,89      0,05      0,00    112,7       40,1   28,29
+  R        109,7       6,02      2,86      0,75     54,8       10,6    4,61
+  T        181,3      10,74      5,67      1,51     33,2        5,4    2,45
+
+Pojedinačne rezerve su osnovni kataloški pokazatelji. Za kombinaciju koristimo
+K = 1 / (P/C₀ + |Mx|/Mr₀ + |My|/My₀ + |Mz|/Mp₀).
+K je naša preliminarna provera sabiranjem iskorišćenja, ne propisana CPC
+formula za tri momenta. Referentni cilj K≥3 je izbor za razradu. U T je K
+ispod cilja. Pre pojačavanja kolica proveriti rasterećenje creva na gredi.
+Pri ručnom pomeranju CPC za Mp i My jednog bloka navodi okvirno 10–30 %
+statičkih vrednosti za gladak hod, zavisno od prednaprezanja. Donja granica
+za orijentaciju je 3,04 Nm. Ručno pomerati hvatanjem blizu kolica. Već
+10 N bočno na vrhu ispod grede stvara oko 5,05 Nm. Proveriti ponašanje
+pri stvarnim silama creva, prednaprezanje, podmazivanje i vijke. Vek trajanja
+nije izračunat jer broj i hod promena formata nisu poznati.
+
+6   Zaključavanje po X i osiguranje cevi po Z
+
+HK1200MW, Zimmer PDF 2, navodi silu držanja 150 N i moment ručnog vijka
+0,35 Nm. Za proveru se ne koristi teorijskih 188 N. Radni uslov je
+učvršćena stanica u mirovanju po X. Vertikalno ubrzanje na horizontalnoj
+šini ne stvara direktnu uzdužnu silu. Ako je šina nagnuta, dodati komponentu
+m(g+aZ) sin α, zatim silu usled poprečnih udara i stvarnu silu creva.
+Za rezervu 3 cilj je 60 N u R i 120 N u T, a granica spoljne sile po X uz
+istu rezervu je 50 N. Odnos 150/Fx je 7,50 u R i 3,75 u T. Proveriti
+na stvarnoj šini i stvarnom mazivu, uz uticaj pranja i kontaminacije.
+Stega nije kočnica za pokret. Oslobađa se tek kada je pogon obezbeđen.
+
+Za obujmicu Ø32 vertikalni teret ispod prihvata u R je 77,7 N.
+Obuhvaćeni su glava, crevo, sadržaj, cev i unutrašnji delovi. Ako se
+oslonac zasniva na trenju, potreban zbir normalnih sila je N ≥ 3 Fz/μ.
+Probno μ=0,15 zahteva 1554 N, a μ=0,08 zahteva 2913 N.
+U T su odgovarajuće vrednosti 2548 i 4778 N. To nisu sile
+po vijku ili preporučeni momenti pritezanja. Utvrditi odnos normalnog
+pritiska i stezanja vijaka, lokalnu ovalizaciju cevi debljine 1,5 mm,
+otpornost na klizanje i obrtanje pri mokrom stanju. Razmotriti pozitivan
+aksijalni oslonac na glavi, kako ceo sklop ne bi zavisio od trenja.
+
+7   Ograničenja i sledljivost
+
+Masa nije izmerena. Model proračuna koristi idealne oštre uglove i zbirnu
+procenu vijaka. Zaobljenjima R4/R2 na profilu 100 × 60 × 2 odgovara oko
+9,23 kg po CAD geometriji prema 9,385 kg u proračunu. Zaobljenja utiču i
+na krutost. Kataloška masa šina daje 2,591 kg za par. Budžet gornje glave
+i creva ima znatno veći uticaj od razlike profila. Priključak je u CAD
+modelu na Z=80 mm. U proračunu opterećenje creva deluje na Z=140 mm radi
+ispitivanja većeg kraka. Potvrditi stvarni položaj i sile priključka.
+Nisu obuhvaćeni nepoznati hidraulički potisak na kolenima i spojevima,
+vodeni udar, naslanjanje cevi na ambalažu, vanredni sudar i intervencije
+rukovaoca. Pri izboru creva proveriti radijus savijanja i sile na svim
+visinama i krajnjim širinama. Za konačne reakcije ponoviti sa stvarnim
+osloncima, težištima i profilom ubrzanja. CPC i Zimmer su predlog za
+nabavku. Ponuda 181e/26 str. 24 navodi INA ili SKF.
+
+Izvori
+• Ulaz / 04_Katalozi / CPC_MR.pdf, PDF 7, 9, 10 i 22
+  https://chieftek.com/wp-content/uploads/2025/12/MR_en.pdf
+• Ulaz / 04_Katalozi / Zimmer_HK1200MW_CPC_MR12WN.pdf, PDF 2
+  https://www.zimmer-group.com/swk-datasheet/CPC-MR-WMRU-W-12-MR-WN-HK1200MW-EN.pdf
+• MIT 16.20, Module 6, torsion of thin hollow cross-sections
+  https://web.mit.edu/16.20/homepage/6_Torsion/Torsion_files/module_6_no_solutions.pdf
+• DC-001 R03, Topology.txt i dimenzije radne konstrukcije R04.
+
+Ponoviti izvršavanjem python loads.py. Skripta upisuje loads.json i
+proracun.txt u sopstveni folder. Rezultati su preliminarni.

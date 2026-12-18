@@ -1,0 +1,49 @@
+OMNI PROJEKT   /   AGRO-CHEMIE KFT.   /   DC-001   /   R04   /   17.12.2026.
+Poslednja revizija za konstruktorski pregled
+
+OTVORI FOLDER     R04_Greda\Za_pregled
+DC001_Pregled_R04.html            Pregled sa promenom rastera i rastavljanjem nosača
+DC001_Greda_Izvestaj_R04.pdf      8 A3 listova, nosači na listovima 3 i 4
+DC001_Greda_6_R04.stp             STEP sklop sa 6 dozirnih cevi
+DC001_Agro_Chemie_R04.zip         Paket za mašinski biro, bez komercijalne ponude
+00_POCNI_OVDE.txt                 Detalji i provere na uzorku unutar foldera Za_pregled
+
+R04 nastavlja donji sklop R03. Gornja glava i izbor cilindra ostaju predlog.
+Nominalni raster 300 mm ne ostavlja zazor između kanistera širine 300 mm.
+Alternativa od 310 mm je u CAD\Varijante. Uvoz u Inventor i pregled kolizija
+na stvarnim komponentama treba potvrditi pre izrade.
+
+ARHIVA  /  POLAZNA DOKUMENTACIJA R03
+-----------------------------------------------------------------------
+OMNI PROJEKT   /   AGRO-CHEMIE KFT.   /   DC-001
+Dozirna cev za herbicide   •   17.12.2026.
+Radna revizija R03   •   Za konstruktorski pregled
+
+PRVO OTVORI
+R03\DC-001_Donji_sklop_R03.pdf       Dva lista sa presecima i radnim kotama
+R03\DC-001_Donji_sklop_R03.stp       Otvoren ventil sa pet tela
+R03\PROCITAJ_ME.txt                  Uvoz u Inventor, obuhvat i provere
+DC-001_Paket_R03.zip                 Paket za pregled mašinskog biroa, bez komercijalne ponude
+
+OSTALI MATERIJALI
+Ranije_revizije     R01 – kanal za O-ring i R02 – poređenje spojeva osovine
+Ulazni_podaci       Komercijalna ponuda 181e/26 za internu upotrebu
+Pregledi            Slike listova za brzi pregled
+R03\Izvor           Izvorni kod iz proverenog paketa R03
+Radni_izvori        Radne skripte za prethodne i tekuću reviziju
+
+USVOJENI PRAVAC
+HDPE kanisteri 5, 10 i 20 L, maksimalna visina 420 mm. Predviđena dužina do nosača 450 mm. Potvrditi da je Ø48 mm najmanji svetli otvor na sva tri formata.
+Progresivno punjenje odozdo. Cilindar povlačenjem zatvara donji bloker. Glavni O-ring naleže na konus. Kontaktni metal AISI 316.
+Varijanta B iz R02. Osovina i bloker se spajaju bez zavarivanja, sa dosedom, ramenom i slepim navojem. Puno dno blokera. Gornja spojnica treba da omogući izvlačenje osovine i blokera nadole radi zamene prstena.
+
+RADNE PRETPOSTAVKE R03
+Cev Ø32 × 1,5 mm, osovina Ø6 mm, probni hod 10 mm, navoj M4 × 0,7, prsten 2-118. Model obuhvata samo donji deo, sa skraćenom osovinom. Uvoz u Inventor još nije potvrđen.
+Ponuda navodi do 250 kanistera/h za 10 L. Pri istovremenom punjenju dva kanistera ciklus traje 28,8 s. Pretpostavljeni brzi protok 40 L/min po cevi potvrditi podacima pumpi. Razjasniti merila protoka ili vage.
+
+NASTAVAK OD R04
+1. Rešiti aksijalno osiguranje i vađenje trokrake vođice. Proveriti prolaz kroz cev posle zavarivanja. PEEK je kandidat za proveru.
+2. Potvrditi formulacije, pranje, temperaturu i kompatibilnost zaptivki. Proveriti geometriju kanala sa tolerancijama i bubrenjem.
+3. Pribaviti pritiske i protoke. Proveriti opterećenja, centriranje, osiguranje navoja i sile cilindra.
+4. Razraditi gornju glavu, dovod, zaptivanje osovine, spojnicu i prostor potreban za servis iznad transportera i tacne.
+5. Proveriti uvoz, sklop, ispiranje, kapanje i radne cikluse pre puštanja u izradu i rad. Naredne promene čuvati odvojeno od R03.

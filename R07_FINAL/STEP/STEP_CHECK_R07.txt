@@ -1,0 +1,240 @@
+Parts\N01_Plate_R07.stp
+  PASS #1297 'N01_Plate_R07' V/E/F=78/117/41, extra loops=16, genus=8, analytic edge span 85/7/74 mm, volume 37910.60005 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=78/117/41. volume sum=37910.60005 mm3 (definitions only)
+Parts\N04_Gnezdo_REF.stp
+  PASS #428 'N04_Gnezdo_REF' V/E/F=24/36/14, extra loops=0, genus=0, analytic edge span 56/20/95 mm, volume 70490.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=24/36/14. volume sum=70490.00000 mm3 (definitions only)
+Parts\N05_Oslonac_REF.stp
+  PASS #164 'N05_Oslonac_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 55/18/6 mm, volume 5940.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=5940.00000 mm3 (definitions only)
+Parts\N06_Papuca_REF.stp
+  PASS #164 'N06_Papuca_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 33/9.9/95 mm, volume 25487.55000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=25487.55000 mm3 (definitions only)
+Parts\N06B_Veza_REF.stp
+  PASS #201 'N06B_Veza_REF' V/E/F=10/15/7, extra loops=0, genus=0, analytic edge span 16/3.2061/71 mm, volume 2493.46443 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=10/15/7. volume sum=2493.46443 mm3 (definitions only)
+Parts\N08_Zastavica_REF.stp
+  PASS #164 'N08_Zastavica_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 8/5/56 mm, volume 2240.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=2240.00000 mm3 (definitions only)
+Parts\N08A_Drzac_REF.stp
+  PASS #201 'N08A_Drzac_REF' V/E/F=10/15/7, extra loops=0, genus=0, analytic edge span 10/14.076/7 mm, volume 958.36224 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=10/15/7. volume sum=958.36224 mm3 (definitions only)
+Parts\N09_Optika_REF.stp
+  PASS #164 'N09_Optika_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 22/22/34 mm, volume 16456.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=16456.00000 mm3 (definitions only)
+Parts\N09B_Nosac_REF.stp
+  PASS #296 'N09B_Nosac_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 14/169/21 mm, volume 20384.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=20384.00000 mm3 (definitions only)
+Parts\N09C_Podnozje_REF.stp
+  PASS #164 'N09C_Podnozje_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 14/35/4 mm, volume 1960.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=1960.00000 mm3 (definitions only)
+Parts\P01_Cilindar_REF.stp
+  PASS #809 'P01_Cilindar_REF' V/E/F=48/72/26, extra loops=10, genus=5, analytic edge span 50/50/56 mm, volume 127915.42403 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=48/72/26. volume sum=127915.42403 mm3 (definitions only)
+Parts\P01B_Klipnjaca_REF.stp
+  PASS #235 'P01B_Klipnjaca_REF' V/E/F=10/20/12, extra loops=0, genus=0, analytic edge span 12/12/61 mm, volume 6898.93747 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=10/20/12. volume sum=6898.93747 mm3 (definitions only)
+Parts\P02_Pneumatika_REF.stp
+  PASS #286 'P02_Pneumatika_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 12/12/12 mm, volume 1017.87602 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=1017.87602 mm3 (definitions only)
+Parts\PG_R03P_Ravna_ploca_REF.stp
+  PASS #1594 'PG_R03P_Ravna_ploca_REF' V/E/F=96/144/50, extra loops=20, genus=10, analytic edge span 1610/340/20 mm, volume 10838682.84090 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=96/144/50. volume sum=10838682.84090 mm3 (definitions only)
+Parts\PG_REF_Bocni_oslonac.stp
+  PASS #164 'PG_REF_Bocni_oslonac' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 16/80/1490 mm, volume 1907200.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=1907200.00000 mm3 (definitions only)
+Parts\PG_REF_Dno.stp
+  PASS #164 'PG_REF_Dno' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 1610/340/16 mm, volume 8758400.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=8758400.00000 mm3 (definitions only)
+Parts\PG_Z01_WH50.stp
+  PASS #286 'PG_Z01_WH50' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 50/50/1587.5 mm, volume 2017241.87379 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=2017241.87379 mm3 (definitions only)
+Parts\PG_Z02_Centralni_blok.stp
+  PASS #293 'PG_Z02_Centralni_blok' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 90/86/80 mm, volume 603115.04561 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=603115.04561 mm3 (definitions only)
+Parts\PG_Z02_Profil.stp
+  PASS #580 'PG_Z02_Profil' V/E/F=32/48/18, extra loops=2, genus=1, analytic edge span 510/76/80 mm, volume 586328.49013 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=32/48/18. volume sum=586328.49013 mm3 (definitions only)
+Parts\PG_Z03_Donja_papuca.stp
+  PASS #422 'PG_Z03_Donja_papuca' V/E/F=24/36/14, extra loops=4, genus=2, analytic edge span 98/60/20 mm, volume 109965.92985 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=24/36/14. volume sum=109965.92985 mm3 (definitions only)
+Parts\PG_Z03_Gornji_prihvat.stp
+  PASS #949 'PG_Z03_Gornji_prihvat' V/E/F=56/84/30, extra loops=10, genus=5, analytic edge span 82/112/76 mm, volume 523890.81031 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=56/84/30. volume sum=523890.81031 mm3 (definitions only)
+Parts\PG_Z03_Spusteni_krak.stp
+  PASS #1070 'PG_Z03_Spusteni_krak' V/E/F=64/96/34, extra loops=12, genus=6, analytic edge span 98/75/498 mm, volume 797295.00045 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=64/96/34. volume sum=797295.00045 mm3 (definitions only)
+Parts\PG_Z04_Kuciste.stp
+  PASS #286 'PG_Z04_Kuciste' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 88/88/348 mm, volume 579162.03047 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=579162.03047 mm3 (definitions only)
+Parts\PG_Z04_Privodna_prirubnica.stp
+  PASS #949 'PG_Z04_Privodna_prirubnica' V/E/F=56/84/30, extra loops=10, genus=5, analytic edge span 116/110/12 mm, volume 96681.16394 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=56/84/30. volume sum=96681.16394 mm3 (definitions only)
+Parts\PG_Z05_KS50PP_REF.stp
+  PASS #286 'PG_Z05_KS50PP_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 75/75/100 mm, volume 245044.03063 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=245044.03063 mm3 (definitions only)
+Parts\PG_Z06_Brisac_REF.stp
+  PASS #286 'PG_Z06_Brisac_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 80/80/9 mm, volume 27354.78186 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=27354.78186 mm3 (definitions only)
+Parts\PG_Z07_Meh_REF.stp
+  PASS #2446 'PG_Z07_Meh_REF' V/E/F=144/216/90, extra loops=18, genus=1, analytic edge span 74/74/90 mm, volume 111118.13216 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=144/216/90. volume sum=111118.13216 mm3 (definitions only)
+Parts\PG_Z08_Prihvat_osovine.stp
+  PASS #293 'PG_Z08_Prihvat_osovine' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 90/86/80 mm, volume 462120.36732 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=462120.36732 mm3 (definitions only)
+Parts\PG_Z09_Bok.stp
+  PASS #164 'PG_Z09_Bok' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 9/254/56 mm, volume 128016.00000 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=128016.00000 mm3 (definitions only)
+Parts\PG_Z09_Plocica.stp
+  PASS #562 'PG_Z09_Plocica' V/E/F=32/48/18, extra loops=4, genus=2, analytic edge span 122/268/12 mm, volume 384554.65543 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=32/48/18. volume sum=384554.65543 mm3 (definitions only)
+Parts\PG_Z10_Donji_poklopac.stp
+  PASS #433 'PG_Z10_Donji_poklopac' V/E/F=24/36/14, extra loops=2, genus=1, analytic edge span 70/70/30 mm, volume 127883.62969 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=24/36/14. volume sum=127883.62969 mm3 (definitions only)
+Parts\PG_Z10_Gornji_poklopac.stp
+  PASS #304 'PG_Z10_Gornji_poklopac' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 70/70/30 mm, volume 146356.19449 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=146356.19449 mm3 (definitions only)
+Parts\PG_Z10_IMT050_REF.stp
+  PASS #433 'PG_Z10_IMT050_REF' V/E/F=24/36/14, extra loops=2, genus=1, analytic edge span 64/64/604 mm, volume 2083404.48596 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=24/36/14. volume sum=2083404.48596 mm3 (definitions only)
+Parts\PG_Z10_Klipnjaca.stp
+  PASS #157 'PG_Z10_Klipnjaca' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 25/25/580 mm, volume 284706.83423 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=284706.83423 mm3 (definitions only)
+Parts\PG_Z10_Nos.stp
+  PASS #286 'PG_Z10_Nos' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 40/40/28 mm, volume 21109.52343 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=21109.52343 mm3 (definitions only)
+Parts\PG_Z11_Navoj_M16_REF.stp
+  PASS #157 'PG_Z11_Navoj_M16_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 16/16/32 mm, volume 6433.98175 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=6433.98175 mm3 (definitions only)
+Parts\PG_Z11_Spojnica_REF.stp
+  PASS #286 'PG_Z11_Spojnica_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 38/38/20 mm, volume 18661.06036 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=18661.06036 mm3 (definitions only)
+Parts\PG_Z12_EMMT_AS_REF.stp
+  PASS #304 'PG_Z12_EMMT_AS_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 100/100/222 mm, volume 2204564.11910 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=2204564.11910 mm3 (definitions only)
+Parts\PG_Z12_Kocnica_REF.stp
+  PASS #304 'PG_Z12_Kocnica_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 96/96/14 mm, volume 128591.36270 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=128591.36270 mm3 (definitions only)
+Parts\PG_Z12_Prikljucak_REF.stp
+  PASS #304 'PG_Z12_Prikljucak_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 32/34/32 mm, volume 34568.77868 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=34568.77868 mm3 (definitions only)
+Parts\PG_Z12_Privod.stp
+  PASS #304 'PG_Z12_Privod' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 104/104/24 mm, volume 259068.95559 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=259068.95559 mm3 (definitions only)
+Parts\PG_Z13_Osovina_REF.stp
+  PASS #157 'PG_Z13_Osovina_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 20/20/80 mm, volume 25132.74123 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=8/12/6. volume sum=25132.74123 mm3 (definitions only)
+Parts\PG_Z13_Remen_REF.stp
+  PASS #448 'PG_Z13_Remen_REF' V/E/F=24/36/14, extra loops=2, genus=1, analytic edge span 68/228/19 mm, volume 39600.70667 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=24/36/14. volume sum=39600.70667 mm3 (definitions only)
+Parts\PG_Z13_Remenica_REF.stp
+  PASS #286 'PG_Z13_Remenica_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 60/60/22 mm, volume 55292.03070 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/24/10. volume sum=55292.03070 mm3 (definitions only)
+Parts\PG_Z19_M8x75_REF.stp
+  PASS #500 'PG_Z19_M8x75_REF' V/E/F=28/42/18, extra loops=2, genus=0, analytic edge span 13/83/13 mm, volume 4707.06184 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=28/42/18. volume sum=4707.06184 mm3 (definitions only)
+Parts\U01_Cev_32x1p5_R07.stp
+  PASS #356 'U01_Cev_32x1p5_R07' V/E/F=16/32/16, extra loops=0, genus=1, analytic edge span 32/32/408 mm, volume 58640.96847 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/32/16. volume sum=58640.96847 mm3 (definitions only)
+Parts\U02A_Kuciste_REF.stp
+  PASS #441 'U02A_Kuciste_REF' V/E/F=20/40/20, extra loops=0, genus=1, analytic edge span 44/44/82 mm, volume 69389.92774 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=20/40/20. volume sum=69389.92774 mm3 (definitions only)
+Parts\U02B_Racva_REF.stp
+  PASS #762 'U02B_Racva_REF' V/E/F=34/60/27, extra loops=3, genus=2, analytic edge span 32/64.865/97.363 mm, volume 18633.31374 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=34/60/27. volume sum=18633.31374 mm3 (definitions only)
+Parts\U03_Tri_Clamp_REF.stp
+  PASS #866 'U03_Tri_Clamp_REF' V/E/F=40/80/40, extra loops=0, genus=1, analytic edge span 50.5/74.129/103.54 mm, volume 20178.33021 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=40/80/40. volume sum=20178.33021 mm3 (definitions only)
+Parts\U04_Kuciste_REF.stp
+  PASS #441 'U04_Kuciste_REF' V/E/F=20/40/20, extra loops=0, genus=1, analytic edge span 32/32/8 mm, volume 4821.55933 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=20/40/20. volume sum=4821.55933 mm3 (definitions only)
+Parts\U05_Zaptivka_REF.stp
+  PASS #356 'U05_Zaptivka_REF' V/E/F=16/32/16, extra loops=0, genus=1, analytic edge span 12/12/5 mm, volume 424.11501 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/32/16. volume sum=424.11501 mm3 (definitions only)
+Parts\U06_Vodjica_REF.stp
+  PASS #356 'U06_Vodjica_REF' V/E/F=16/32/16, extra loops=0, genus=1, analytic edge span 12/12/12 mm, volume 994.87956 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/32/16. volume sum=994.87956 mm3 (definitions only)
+Parts\U07A_Most_REF.stp
+  PASS #551 'U07A_Most_REF' V/E/F=32/48/18, extra loops=6, genus=3, analytic edge span 68/36/12 mm, volume 26492.01794 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=32/48/18. volume sum=26492.01794 mm3 (definitions only)
+Parts\U07B_Stub_REF.stp
+  PASS #235 'U07B_Stub_REF' V/E/F=10/20/12, extra loops=0, genus=0, analytic edge span 9/9/68 mm, volume 4325.97308 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=10/20/12. volume sum=4325.97308 mm3 (definitions only)
+Parts\U07C_Plate_REF.stp
+  PASS #1067 'U07C_Plate_REF' V/E/F=64/96/34, extra loops=14, genus=7, analytic edge span 68/56/8 mm, volume 26870.01800 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=64/96/34. volume sum=26870.01800 mm3 (definitions only)
+Parts\U08_Spojnica_REF.stp
+  PASS #575 'U08_Spojnica_REF' V/E/F=26/52/28, extra loops=0, genus=0, analytic edge span 18/18/16 mm, volume 3053.62806 mm3
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=26/52/28. volume sum=3053.62806 mm3 (definitions only)
+DC001_R07.stp
+  PASS #3008 'PG_R03P_Ravna_ploca_REF' V/E/F=96/144/50, extra loops=20, genus=10, analytic edge span 1610/340/20 mm, volume 10838682.84090 mm3
+  PASS #3174 'PG_REF_Dno' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 1610/340/16 mm, volume 8758400.00000 mm3
+  PASS #3469 'PG_Z02_Centralni_blok' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 90/86/80 mm, volume 603115.04561 mm3
+  PASS #3628 'PG_REF_Bocni_oslonac' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 16/80/1490 mm, volume 1907200.00000 mm3
+  PASS #4203 'PG_Z02_Profil' V/E/F=32/48/18, extra loops=2, genus=1, analytic edge span 510/76/80 mm, volume 586328.49013 mm3
+  PASS #4491 'PG_Z08_Prihvat_osovine' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 90/86/80 mm, volume 462120.36732 mm3
+  PASS #4772 'PG_Z01_WH50' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 50/50/1587.5 mm, volume 2017241.87379 mm3
+  PASS #5053 'PG_Z04_Kuciste' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 88/88/348 mm, volume 579162.03047 mm3
+  PASS #5997 'PG_Z04_Privodna_prirubnica' V/E/F=56/84/30, extra loops=10, genus=5, analytic edge span 116/110/12 mm, volume 96681.16394 mm3
+  PASS #6278 'PG_Z05_KS50PP_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 75/75/100 mm, volume 245044.03063 mm3
+  PASS #6559 'PG_Z06_Brisac_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 80/80/9 mm, volume 27354.78186 mm3
+  PASS #9000 'PG_Z07_Meh_REF' V/E/F=144/216/90, extra loops=18, genus=1, analytic edge span 74/74/90 mm, volume 111118.13216 mm3
+  PASS #9944 'PG_Z03_Gornji_prihvat' V/E/F=56/84/30, extra loops=10, genus=5, analytic edge span 82/112/76 mm, volume 523890.81031 mm3
+  PASS #11009 'PG_Z03_Spusteni_krak' V/E/F=64/96/34, extra loops=12, genus=6, analytic edge span 98/75/498 mm, volume 797295.00045 mm3
+  PASS #11426 'PG_Z03_Donja_papuca' V/E/F=24/36/14, extra loops=4, genus=2, analytic edge span 98/60/20 mm, volume 109965.92985 mm3
+  PASS #11921 'PG_Z19_M8x75_REF' V/E/F=28/42/18, extra loops=2, genus=0, analytic edge span 13/83/13 mm, volume 4707.06184 mm3
+  PASS #12478 'PG_Z09_Plocica' V/E/F=32/48/18, extra loops=4, genus=2, analytic edge span 122/268/12 mm, volume 384554.65543 mm3
+  PASS #12637 'PG_Z09_Bok' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 9/254/56 mm, volume 128016.00000 mm3
+  PASS #12918 'PG_Z13_Remenica_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 60/60/22 mm, volume 55292.03070 mm3
+  PASS #13070 'PG_Z13_Osovina_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 20/20/80 mm, volume 25132.74123 mm3
+  PASS #13513 'PG_Z13_Remen_REF' V/E/F=24/36/14, extra loops=2, genus=1, analytic edge span 68/228/19 mm, volume 39600.70667 mm3
+  PASS #13941 'PG_Z10_IMT050_REF' V/E/F=24/36/14, extra loops=2, genus=1, analytic edge span 64/64/604 mm, volume 2083404.48596 mm3
+  PASS #14369 'PG_Z10_Donji_poklopac' V/E/F=24/36/14, extra loops=2, genus=1, analytic edge span 70/70/30 mm, volume 127883.62969 mm3
+  PASS #14668 'PG_Z10_Gornji_poklopac' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 70/70/30 mm, volume 146356.19449 mm3
+  PASS #14949 'PG_Z10_Nos' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 40/40/28 mm, volume 21109.52343 mm3
+  PASS #15101 'PG_Z10_Klipnjaca' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 25/25/580 mm, volume 284706.83423 mm3
+  PASS #15253 'PG_Z11_Navoj_M16_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 16/16/32 mm, volume 6433.98175 mm3
+  PASS #15534 'PG_Z11_Spojnica_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 38/38/20 mm, volume 18661.06036 mm3
+  PASS #15833 'PG_Z12_Privod' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 104/104/24 mm, volume 259068.95559 mm3
+  PASS #16132 'PG_Z12_EMMT_AS_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 100/100/222 mm, volume 2204564.11910 mm3
+  PASS #16431 'PG_Z12_Kocnica_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 96/96/14 mm, volume 128591.36270 mm3
+  PASS #16730 'PG_Z12_Prikljucak_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 32/34/32 mm, volume 34568.77868 mm3
+  PASS #17305 'G01_Greda' V/E/F=32/48/18, extra loops=2, genus=1, analytic edge span 1880/60/100 mm, volume 1153754.33026 mm3
+  PASS #17987 'G02_EndPlate' V/E/F=40/60/22, extra loops=8, genus=4, analytic edge span 10/60/100 mm, volume 57989.38070 mm3
+  PASS #24596 'G03_Letva' V/E/F=408/612/206, extra loops=100, genus=50, analytic edge span 1840/10/40 mm, volume 729292.69968 mm3
+  PASS #29690 'G05_Rail_CPC_880' V/E/F=254/403/173, extra loops=66, genus=22, analytic edge span 880/8.5/24 mm, volume 167502.51672 mm3
+  PASS #30192 'V_M4x10_Screw' V/E/F=28/42/18, extra loops=2, genus=0, analytic edge span 7/14/7 mm, volume 264.01329 mm3
+  PASS #30616 'G04_Stop' V/E/F=24/36/14, extra loops=4, genus=2, analytic edge span 16/27/28 mm, volume 10813.05210 mm3
+  PASS #31111 'V_M5x35_Screw' V/E/F=28/42/18, extra loops=2, genus=0, analytic edge span 8.5/40/8.5 mm, volume 936.30746 mm3
+  PASS #31270 'N09_Optika_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 22/22/34 mm, volume 16456.00000 mm3
+  PASS #31561 'N09B_Nosac_REF' V/E/F=16/24/10, extra loops=0, genus=0, analytic edge span 14/169/21 mm, volume 20384.00000 mm3
+  PASS #39735 '12WN-SU-ZU-block' V/E/F=898/1357/507, extra loops=46, genus=0, topology only, vertex span 44.4/10.7/40 mm
+  PASS #61068 'HK1200MW_CPC_MR12W_REF' V/E/F=255/382/138, extra loops=9, genus=0, topology only, vertex span 19/12.647/50 mm
+  PASS #78624 'V_M3x10_Screw' V/E/F=28/42/18, extra loops=2, genus=0, analytic edge span 5.5/13/5.5 mm, volume 134.92426 mm3
+  PASS #79916 'N01_Plate_R07' V/E/F=78/117/41, extra loops=16, genus=8, analytic edge span 85/7/74 mm, volume 37910.60005 mm3
+  PASS #80339 'N04_Gnezdo_REF' V/E/F=24/36/14, extra loops=0, genus=0, analytic edge span 56/20/95 mm, volume 70490.00000 mm3
+  PASS #80498 'N05_Oslonac_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 55/18/6 mm, volume 5940.00000 mm3
+  PASS #80657 'N06_Papuca_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 33/9.9/95 mm, volume 25487.55000 mm3
+  PASS #80853 'N06B_Veza_REF' V/E/F=10/15/7, extra loops=0, genus=0, analytic edge span 16/3.2061/71 mm, volume 2493.46443 mm3
+  PASS #82629 '01_BLOKER' V/E/F=82/164/84, extra loops=0, genus=0, analytic edge span 30/30/14.5 mm, volume 4953.14364 mm3
+  PASS #83291 '02_Osovina_D6' V/E/F=30/60/32, extra loops=0, genus=0, analytic edge span 6/6/654 mm, volume 18374.63900 mm3
+  PASS #84237 '03_SEDISTE' V/E/F=44/88/44, extra loops=0, genus=1, analytic edge span 32/32/39 mm, volume 9902.91789 mm3
+  PASS #85440 '04_VODJICA' V/E/F=48/108/54, extra loops=0, genus=4, analytic edge span 28/28/6 mm, volume 1348.61504 mm3
+  PASS #85807 '05_O_RING_2118' V/E/F=16/32/16, extra loops=0, genus=1, analytic edge span 27.13/27.13/2.62 mm, volume 415.13146 mm3
+  PASS #86165 'U01_Cev_32x1p5_R07' V/E/F=16/32/16, extra loops=0, genus=1, analytic edge span 32/32/408 mm, volume 58640.96847 mm3
+  PASS #86601 'U02A_Kuciste_REF' V/E/F=20/40/20, extra loops=0, genus=1, analytic edge span 44/44/82 mm, volume 69389.92774 mm3
+  PASS #87358 'U02B_Racva_REF' V/E/F=34/60/27, extra loops=3, genus=2, analytic edge span 32/64.865/97.363 mm, volume 18633.31374 mm3
+  PASS #88219 'U03_Tri_Clamp_REF' V/E/F=40/80/40, extra loops=0, genus=1, analytic edge span 50.5/74.129/103.54 mm, volume 20178.33021 mm3
+  PASS #88655 'U04_Kuciste_REF' V/E/F=20/40/20, extra loops=0, genus=1, analytic edge span 32/32/8 mm, volume 4821.55933 mm3
+  PASS #89006 'U05_Zaptivka_REF' V/E/F=16/32/16, extra loops=0, genus=1, analytic edge span 12/12/5 mm, volume 424.11501 mm3
+  PASS #89357 'U06_Vodjica_REF' V/E/F=16/32/16, extra loops=0, genus=1, analytic edge span 12/12/12 mm, volume 994.87956 mm3
+  PASS #89903 'U07A_Most_REF' V/E/F=32/48/18, extra loops=6, genus=3, analytic edge span 68/36/12 mm, volume 26492.01794 mm3
+  PASS #90965 'U07C_Plate_REF' V/E/F=64/96/34, extra loops=14, genus=7, analytic edge span 68/56/8 mm, volume 26870.01800 mm3
+  PASS #91769 'P01_Cilindar_REF' V/E/F=48/72/26, extra loops=10, genus=5, analytic edge span 50/50/56 mm, volume 127915.42403 mm3
+  PASS #91972 'N08A_Drzac_REF' V/E/F=10/15/7, extra loops=0, genus=0, analytic edge span 10/14.076/7 mm, volume 958.36224 mm3
+  PASS #92131 'N08_Zastavica_REF' V/E/F=8/12/6, extra loops=0, genus=0, analytic edge span 8/5/56 mm, volume 2240.00000 mm3
+  PASS #92361 'P01B_Klipnjaca_REF' V/E/F=10/20/12, extra loops=0, genus=0, analytic edge span 12/12/61 mm, volume 6898.93747 mm3
+  PASS #92931 'U08_Spojnica_REF' V/E/F=26/52/28, extra loops=0, genus=0, analytic edge span 18/18/16 mm, volume 3053.62806 mm3
+  PASS #93161 'U07B_Stub_REF' V/E/F=10/20/12, extra loops=0, genus=0, analytic edge span 9/9/68 mm, volume 4325.97308 mm3
+  PASS #93442 'P02_Pneumatika_REF' V/E/F=16/24/10, extra loops=2, genus=1, analytic edge span 12/12/12 mm, volume 1017.87602 mm3
+  PASS 70 solid definitions, 352 placement(s), 68 analytic, 2 topology only, V/E/F=3629/5693/2280.

@@ -1,0 +1,74 @@
+Parts\01_BLOKER.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=82/164/84. volume sum=4953.14364 mm3 (definitions only)
+Parts\02_Osovina_D6.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=30/60/32. volume sum=18374.63900 mm3 (definitions only)
+Parts\03_SEDISTE.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=44/88/44. volume sum=9902.91789 mm3 (definitions only)
+Parts\04_VODJICA.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=48/108/54. volume sum=1348.61504 mm3 (definitions only)
+Parts\05_O_RING_2118.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/32/16. volume sum=415.13146 mm3 (definitions only)
+Parts\12WN-SU-ZU-block.STEP
+  PASS 1 solid definitions, 0 placement(s), 0 analytic, 1 topology only, V/E/F=898/1357/507.
+Parts\G01_Greda.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=32/48/18. volume sum=1153754.33026 mm3 (definitions only)
+Parts\G02_EndPlate.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=40/60/22. volume sum=57989.38070 mm3 (definitions only)
+Parts\G03_Letva.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=408/612/206. volume sum=729292.69968 mm3 (definitions only)
+Parts\G04_Stop.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=24/36/14. volume sum=10813.05210 mm3 (definitions only)
+Parts\G05_Rail_CPC_880.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=254/403/173. volume sum=167502.51672 mm3 (definitions only)
+Parts\HK1200MW_CPC_MR12W_REF.step
+  PASS 1 solid definitions, 1 placement(s), 0 analytic, 1 topology only, V/E/F=255/382/138.
+Parts\N01_Plate.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=94/141/49. volume sum=37577.98393 mm3 (definitions only)
+Parts\N02_Zadnja_polutka.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=30/45/17. volume sum=29554.84042 mm3 (definitions only)
+Parts\N03_Prednja_polutka.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=30/45/17. volume sum=29367.64077 mm3 (definitions only)
+Parts\U01_Cev_32x1p5.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/32/16. volume sum=73732.39418 mm3 (definitions only)
+Parts\U02_T_komad_32.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=34/72/36. volume sum=10573.69134 mm3 (definitions only)
+Parts\U03_Privod_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=28/56/28. volume sum=13005.73544 mm3 (definitions only)
+Parts\U04_Kuciste.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=40/80/40. volume sum=11925.63232 mm3 (definitions only)
+Parts\U05_Zaptivka_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/32/16. volume sum=424.11501 mm3 (definitions only)
+Parts\U06_Vodjica_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=16/32/16. volume sum=414.53315 mm3 (definitions only)
+Parts\U07_Nosac_cilindra.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=48/104/52. volume sum=30278.67000 mm3 (definitions only)
+Parts\U08_Caura_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=20/40/20. volume sum=177.43715 mm3 (definitions only)
+Parts\U09_Navrtka_SW17.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=36/72/36. volume sum=1348.41014 mm3 (definitions only)
+Parts\U10_Spojnica_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=42/84/44. volume sum=4006.82916 mm3 (definitions only)
+Parts\U11_Klipnjaca_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=18/36/20. volume sum=4636.99076 mm3 (definitions only)
+Parts\U12_Cilindar_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=42/84/44. volume sum=135120.52835 mm3 (definitions only)
+Parts\U13_Pneumatika_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=44/88/44. volume sum=1214.74916 mm3 (definitions only)
+Parts\U14_Pneumatika_REF.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=44/88/44. volume sum=1214.74916 mm3 (definitions only)
+Parts\V_M3x10_Screw.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=28/42/18. volume sum=134.92426 mm3 (definitions only)
+Parts\V_M4x10_Screw.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=28/42/18. volume sum=264.01329 mm3 (definitions only)
+Parts\V_M5x16_Screw.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=28/42/18. volume sum=563.24334 mm3 (definitions only)
+Parts\V_M5x35_Screw.stp
+  PASS 1 solid definitions, 0 placement(s), 1 analytic, 0 topology only, V/E/F=28/42/18. volume sum=936.30746 mm3 (definitions only)
+DC001_Greda_6_R04.stp
+  PASS 33 solid definitions, 275 placement(s), 31 analytic, 2 topology only, V/E/F=2841/4649/1919.
+DC001_Greda_6_Flat_R04.stp
+  PASS 275 solid definitions, 0 placement(s), 263 analytic, 12 topology only, V/E/F=16342/26750/11336.
+DC001_Stanica_R04.stp
+  PASS 27 solid definitions, 36 placement(s), 25 analytic, 2 topology only, V/E/F=2055/3448/1468.
+DC001_Stanica_Rastavljeno_R04.stp
+  PASS 27 solid definitions, 36 placement(s), 25 analytic, 2 topology only, V/E/F=2055/3448/1468.

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC-001 · Osovina i bloker | OMNI Projekt</title>
+<style>
+*{box-sizing:border-box}body{background:#eef2f5;color:#1c3349;margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1390px;margin:auto;padding:22px 3vw 26px}header,.tools,.row,.brand,.tab,.legend,.action,.key{display:flex;align-items:center}header,.tools,.row,.action{justify-content:space-between}.brand{font-size:12px;letter-spacing:1.5px;font-weight:750;gap:11px}.brand i{display:block;width:23px;height:23px;border:6px solid #128585;border-radius:50%;border-top-color:#b9deda;transform:rotate(38deg)}.id{letter-spacing:.8px;font:600 13px monospace;border-left:1px solid #b9c7d1;margin-left:6px;padding-left:15px}.flag{font-size:12px;color:#845416;background:#fff4db;border:1px solid #ebd9ad;padding:5px 11px;border-radius:6px}.row h1{font-size:clamp(22px,2.6vw,35px);line-height:1.1;letter-spacing:-1.15px;margin:23px 0 9px}.sub{color:#53697b;font-size:14px;margin:0 0 19px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:17px;align-items:stretch}.card{background:white;border:1px solid #d9e1e8;border-radius:14px;overflow:hidden;box-shadow:0 4px 11px #19314e04}.tools{padding:12px 15px;border-bottom:1px solid #d9e1e8;gap:9px;flex-wrap:wrap;min-height:61px}.tab{padding:3px;gap:1px;background:#e9eef3;border-radius:9px}button,input{font:inherit}button{border:0;background:transparent;color:#48617a;font-size:13px;font-weight:600;border-radius:6px;padding:8px 12px;cursor:pointer}button:hover{background:#e0e9ee;color:#16324f}button[aria-pressed=true]{background:#193954;color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #02a29a;outline-offset:2px}.action{gap:8px}label,summary{cursor:pointer}input[type=checkbox]{accent-color:#097c7b;height:16px;width:16px;margin:0}.key{gap:7px;font-size:13px}.screen{background-color:#102336;background-image:linear-gradient(#a8d8ff09 1px,transparent 1px),linear-gradient(90deg,#a8d8ff09 1px,transparent 1px),linear-gradient(#a8d8ff08 1px,transparent 1px),linear-gradient(90deg,#a8d8ff08 1px,transparent 1px);background-size:22px 22px,22px 22px,110px 110px,110px 110px;background-position:center;position:relative;min-height:300px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}.drawing{display:flex;flex-direction:column}#cut{width:100%;display:block;max-height:630px}#view3{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}#view3:active{cursor:grabbing}#cut text{font-family:inherit}.legend{padding:14px 16px;gap:10px 19px;font-size:12px;color:#395065;flex-wrap:wrap}.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--bg);margin-right:6px}.legend small{font-size:12px;margin-left:auto;color:#546979}aside{padding:19px 21px 16px}.panelhead h2{font-size:19px;letter-spacing:-.45px;margin:0}.reset{color:#087375;background:#edf8f6}.micro{color:#53697b;font-size:12px;margin:6px 0 8px}.ctrl{padding:8px 0 4px}.ctrl .row>label{font-size:13px;font-weight:600}.num{display:flex;align-items:center;gap:2px;background:#f0f4f7;border-radius:6px;padding:2px}.num button{font-size:18px;font-weight:400;line-height:24px;padding:0;width:24px}.num output{font-size:14px;min-width:42px;text-align:center;font-weight:650}.ctrl input{width:100%;height:16px;margin:8px 0 0;cursor:pointer;appearance:none;background:linear-gradient(90deg,#0b8886 var(--pct),#d9e4eb var(--pct)) center/100% 4px no-repeat}.ctrl input::-webkit-slider-thumb{appearance:none;background:#fff;height:15px;width:15px;border-radius:50%;border:3px solid #0b8886;box-shadow:0 1px 3px #1233}.ctrl input::-moz-range-thumb{background:white;height:10px;width:10px;border:3px solid #0b8886;border-radius:50%}.stats{border-top:1px solid #dce5ec;margin-top:10px;padding-top:11px}.stats div{font-size:13px;margin:7px 0;gap:7px}.stats b{font-size:15px;white-space:nowrap}.bad{color:#be4219}.message{background:#edf8f6;color:#195d5e;border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.48;margin-top:13px}.message.warn{background:#fff1e2;color:#863c13}.text{padding:14px 20px;margin-top:16px;font-size:13px;line-height:1.6}.text p{margin:6px 0 0;max-width:1020px}summary{font-weight:650;font-size:14px}footer{color:#516677;font-size:12px;padding-top:14px}.tools3{gap:10px;flex-wrap:wrap}.tools3 button{padding:6px 8px;background:#e9eff3}.tools3 button[aria-pressed=true]{background:#146d70}#tt{font-size:11px;font-weight:700;letter-spacing:.6px;color:#60768a}#tt.change{color:#ad5011}#hint{color:#e5f4fc;position:absolute;bottom:12px;font-size:12px;text-align:center;pointer-events:none;background:#0d2137c4;padding:5px 9px;border-radius:5px}#dim{display:flex;align-items:center;gap:10px}.screen [hidden],[hidden],#cut[hidden]{display:none!important}
+@media(max-width:990px){.layout{grid-template-columns:minmax(0,1fr) 298px;gap:11px}aside{padding:15px}.legend small{width:100%}.screen{min-height:360px}.tools{padding:10px}.key{font-size:12px}.tab button{font-size:12px;padding:7px 9px}}
+@media(max-width:810px){main{padding:15px 12px}.layout{display:flex;flex-direction:column}.row h1{margin-top:16px}.brand{font-size:10px;gap:5px;letter-spacing:.7px}.brand i{width:16px;height:16px;border-width:4px}.flag{font-size:10px;padding:4px 6px}.id{padding-left:7px;margin-left:2px;font-size:11px}.sub{font-size:13px;margin-bottom:13px}.legend{font-size:11px;padding:10px;gap:6px 12px}.legend small{font-size:11px}.screen{min-height:0;aspect-ratio:800/550;flex:none;width:100%}.screen.three{min-height:350px;aspect-ratio:auto;height:60vh;max-height:500px}#controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}.tools3{gap:5px}#dim{gap:3px}aside{padding:15px 17px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}.stats .row{margin:1px 0}.text{padding:13px}.tools{min-height:52px}}
+@media(max-width:600px){#controls,.stats{display:block}.ctrl{padding:6px 0 1px}.stats .row{margin:6px 0}.screen{aspect-ratio:1.36}.screen #cut{height:100%;max-height:none}#tt{font-size:10px}.tools{gap:7px}.tab button{padding:7px 10px}.action{gap:4px}.tools3{width:100%;justify-content:space-between}.legend small{margin-top:3px}.key{font-size:11px}h1{max-width:76%}.brand i{flex-shrink:0}}
+@media print{main{padding:0}.tools,.num button,input,button,.text{display:none}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.layout{display:block}.screen{height:440px}.card{break-inside:avoid}#controls,.stats{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}}
+#magnify{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:6px}#magnify button{color:#fff;border:1px solid #80adcd66;background:#223c55d9;font-size:21px;padding:2px;width:36px;height:36px}#magnify button:hover{background:#30536f}.screen{isolation:isolate}</style></head>
+<body><main>
+<header><div class="brand"><i></i>OMNI PROJEKT <span class="id">DC-001 &nbsp; / &nbsp; R03</span></div><div class="flag">Koncept · Nije za izradu</div></header>
+<div class="row"><h1>Osovina i bloker</h1><span id="tt">IZVORNE MERE</span></div>
+<p class="sub">Osovina se uvrće odozgo. Rame prenosi potisak na bloker, a navoj ga povlači pri podizanju.</p>
+<div class="layout">
+<section class="card drawing">
+<div class="tools"><div class="tab"><button id="a2" aria-pressed="true">Presek</button><button id="a3" aria-pressed="false">3D model</button></div>
+<div class="action" id="dim"><label class="key"><input type="checkbox" id="zone" checked>Označi navoj</label></div>
+<div class="action tools3" id="options" hidden><label class="key"><input type="checkbox" id="half" checked>Presek</label><label class="key"><input type="checkbox" id="whole">Cela osovina</label><button id="explode" aria-pressed="false">Razdvoji</button><button id="back">Vrati pogled</button></div></div>
+<div class="screen" id="screen">
+<svg id="cut" viewBox="0 0 800 550" role="img" aria-label="Uzdužni presek osovine i blokera sa kotama"></svg>
+<canvas id="view3" hidden aria-label="Rotirajući trodimenzionalni prikaz"></canvas><div id="magnify" hidden><button aria-label="Umanji" id="minus">−</button><button aria-label="Uvećaj" id="plus">+</button></div><span id="hint" hidden>Povuci za rotaciju</span>
+</div>
+<div class="legend"><span style="--bg:#1cbab5">Osovina</span><span style="--bg:#94adca">Bloker</span><span id="legzone" style="--bg:#f5ac43">Zona navoja</span><small id="desc">Dubine od čela B · mm</small></div>
+</section>
+<aside class="card"><div class="row panelhead"><h2>Mere spoja</h2><button class="reset" id="reset">Vrati R03</button></div><p class="micro">Sve mere su u mm. Promene važe samo u prikazu.</p>
+<div id="controls"></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="message" id="message" role="status"></div>
+</aside></div>
+<details class="card text"><summary>Kako se čitaju dubine i zašto je STEP gladak?</summary>
+<p>Čelo B je gornja ravna površina blokera na koju naleže rame osovine. Sve dubine mere se od nje nadole. Centrirajući deo osovine je dug 2,50 mm. Otvor za centriranje ima prečnik 5,00 mm. Ispod njega počinje unutrašnji navoj M4 × 0,7.</p>
+<p id="math"></p><p>U dostavljenim STEP modelima oba navoja prikazana su glatkim cilindrima Ø4. Isključi označavanje u preseku za taj prikaz. Narandžasta boja označava zonu navoja. Šrafura je simbolična. Stvarni zahvat zavisi od obaranja ivica i izlaza alata. Zazor od 0,02 mm po prečniku na izvornim merama je nominalan. Tolerancije još nisu određene.</p>
+<p>3D model je napravljen obrtanjem profila iz priloženih datoteka. Radi preglednosti, u preseku je skraćeno telo osovine. U 3D prikazu može se videti ceo priloženi detalj osovine. Razdvajanje je ilustracija položaja delova. Nije simulacija odvrtanja.</p>
+</details>
+<footer>Izvori · 01_BLOKER.stp &nbsp; / &nbsp; 02_OSOVINA_DETALJ.stp &nbsp; / &nbsp; DC-001, R03, list 2 &nbsp; · &nbsp; Pregled radi lokalno. Ne menja CAD fajlove i ne izvršava iLogic.</footer>
+</main>
+<script>
+const raw={"outer":[[0.0,14.5],[14.0,14.5],[15.0,13.5],[15.0,11.5],[13.82008876,10.32008876],[13.80271451,10.30462699],[13.78366272,10.29128679],[13.76319106,10.28024856],[13.74157636,10.27166159],[13.71911092,10.265642],[13.69609856,10.26227118],[13.67285046,10.26159473],[13.64968104,10.26362179],[13.6269036,10.26832496],[13.60482618,10.27564062],[13.58374733,10.28546984],[13.56395212,10.29767971],[13.54570823,10.31210511],[13.52926239,10.32855095],[13.514837,10.34679483],[13.50262713,10.36659005],[13.4927979,10.38766889],[13.48548224,10.40974631],[13.12685205,11.7481724],[13.11222073,11.79232724],[13.09256228,11.83448493],[13.06814254,11.87407535],[13.03929175,11.91056313],[13.00640007,11.94345481],[12.9699123,11.9723056],[12.93032187,11.99672534],[12.88816418,12.01638379],[12.84400934,12.03101511],[12.79845447,12.04042143],[12.75211561,12.04447556],[12.70561943,12.04312266],[12.65959469,12.03638103],[12.61466382,12.02434184],[12.57143442,12.00716789],[12.53049109,11.98509145],[12.49238753,11.95841105],[12.45763901,11.92748749],[10.20251251,9.67236099],[10.17158895,9.63761247],[10.14490855,9.59950891],[10.12283211,9.55856558],[10.10565816,9.51533618],[10.09361897,9.47040531],[10.08687734,9.42438057],[10.08552444,9.37788439],[10.08957857,9.33154553],[10.09898489,9.28599066],[10.11361621,9.24183582],[10.13327466,9.19967813],[10.1576944,9.1600877],[10.18654519,9.12359993],[10.21943687,9.09070825],[10.25592465,9.06185746],[10.29551507,9.03743772],[10.33767276,9.01777927],[10.3818276,9.00314795],[11.72025369,8.64451776],[11.74233111,8.6372021],[11.76340995,8.62737287],[11.78320517,8.615163],[11.80144905,8.60073761],[11.81789489,8.58429177],[11.83232029,8.56604788],[11.84453016,8.54625267],[11.85435938,8.52517382],[11.86167504,8.5030964],[11.86637821,8.48031896],[11.86840527,8.45714954],[11.86772882,8.43390144],[11.864358,8.41088908],[11.85833841,8.38842364],[11.84975144,8.36680894],[11.83871321,8.34633728],[11.82537301,8.32728549],[11.80991124,8.30991124],[9.0,5.5],[5.0,1.0],[5.0,0.0]],"shaft":[[0.0,-45.5],[3.0,-45.5],[3.0,0.0],[2.49,0.0],[2.49,2.5],[2.0,2.5],[2.0,8.2],[1.7,8.5],[0.0,8.5]],"inner":[[2.5,0.0],[2.5,3.5],[2.0,3.5],[2.0,9.0],[1.65,9.0],[1.65,11.5],[0.0,12.49142002]]};
+const $=s=>document.getElementById(s),fmt=(v,n=2)=>{if(Math.abs(v)<1e-7)v=0;return v.toFixed(n).replace('.',',')},C='#4ce2d9',O='#ffc266',W='#ebf4ff',R='#ff886f';
+let mode=2,exploded=false;
+const def=[['tip','Od ramena do vrha',8.50,7.5,9.5,.05],['guide','Dubina centriranja',3.50,3,4.5,.05],['tap','Kraj punog navoja',9,8,10,.05],['dia','Ø centriranja osovine',4.98,4.94,5.04,.01]];
+for(const [id,label,v,lo,hi,step] of def){
+ $('controls').insertAdjacentHTML('beforeend',`<div class="ctrl"><div class="row"><label for="${id}">${label}</label><div class="num"><button data-id="${id}" data-d="-1" aria-label="Smanji, ${label}">−</button><output id="${id}V" for="${id}"></output><button data-id="${id}" data-d="1" aria-label="Povećaj, ${label}">+</button></div></div><input id="${id}" type="range" value="${v}" min="${lo}" max="${hi}" step="${step}"></div>`)
+ $(id).oninput=render
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{let e=$(b.dataset.id); b.dataset.d==='1'?e.stepUp():e.stepDown();render()});
+$('reset').onclick=()=>{def.forEach(([k,l,v])=>$(k).value=v);$('zone').checked=true;resetCamera();render()};
+function geometry(){
+ let p={};def.forEach(([k,l,v,lo,hi])=>{let el=$(k);p[k]=+el.value;el.style.setProperty('--pct',100*(p[k]-lo)/(hi-lo)+'%');$(k+'V').textContent=fmt(p[k])});
+ p.fit=+(5-p.dia).toFixed(6);p.end=+(p.tap-p.tip).toFixed(6);p.overlap=Math.min(p.tip,p.tap)-p.guide;
+ p.bl=raw.outer.concat([[2.5,0],[2.5,p.guide],[2,p.guide],[2,p.tap]],raw.inner.slice(4).map((a,i)=>i===0?[1.65,p.tap]:a));
+ p.sh=raw.shaft.map(a=>a.slice());p.sh[3][0]=p.sh[4][0]=p.dia/2;p.sh[6][1]=p.tip-.3;p.sh[7][1]=p.sh[8][1]=p.tip;return p;
+}
+function report(p){
+ let changed=def.some(([id,l,v])=>p[id]!==v);$('tt').textContent=changed?'PROBNE MERE':'IZVORNE MERE';$('tt').classList.toggle('change',changed);
+ $('stats').innerHTML=[['Nazivni zahvat',p.overlap],['Rezerva do kraja navoja',p.end],['Zazor po prečniku',p.fit],['Dno ispod vrha burgije',14.5-raw.inner.at(-1)[1]]].map(([n,v])=>`<div class="row"><span>${n}</span><b class="${v<=0?'bad':''}">${fmt(v)} mm</b></div>`).join('');
+ let alerts=[];if(p.fit<0)alerts.push('Osovina je šira od otvora za '+fmt(-p.fit)+' mm.');else if(p.fit===0) alerts.push('Centriranje nema nominalni zazor.');
+ if(p.end<0)alerts.push('Vrh prelazi kraj punog navoja za '+fmt(-p.end)+' mm. Proveri naleganje ramena.');else if(p.end===0)alerts.push('Vrh je na kraju punog navoja. Nema rezerve.');
+ $('message').classList.toggle('warn',!!alerts.length);$('message').textContent=alerts.join(' ')||'Vrh osovine je '+fmt(p.end)+' mm iznad kraja punog navoja. Rame naleže na čelo B. Efektivni zahvat je kraći od nazivnog.';
+ $('math').textContent='Dužina punog navoja od stepenika iznosi '+fmt(p.tap)+' − '+fmt(p.guide)+' = '+fmt(p.tap-p.guide)+' mm. Dubina predbušenja Ø3,30 od istog stepenika iznosi 11,50 − '+fmt(p.guide)+' = '+fmt(11.5-p.guide)+' mm. Pretpostavljen je ugao burgije 118°. Tolerancije i nosivost nisu proverene.'
+}
+function diagram(p){
+ const mobile=window.innerWidth<=600,active=$('zone').checked,x=400,y=145,u=23.6,Y=d=>y+d*u,X=d=>x+d*u;
+ const coords=ps=>ps.map(([r,z])=>X(r)+','+Y(z)).join(' '),line=(x1,y1,x2,y2,c,op='')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="1.6" ${op}/>`;
+ let html=`<defs><pattern id="stripes" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(39)"><rect width="9" height="9" fill="#91acc5"/><path d="M0 0V9" stroke="#7898b7" stroke-width="2"/></pattern><pattern id="gold" width="9" height="${u*.7}" patternUnits="userSpaceOnUse"><rect width="9" height="${u*.7}" fill="#ffce78"/><path d="M-2 13 L11 3" stroke="#b97716" stroke-width="3"/></pattern><linearGradient id="rod" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#10888b"/><stop offset=".33" stop-color="#68e4d8"/><stop offset=".66" stop-color="#27bfb9"/><stop offset="1" stop-color="#138283"/></linearGradient></defs>`;
+ function label(t,d,r,side,c=W,off=0){
+  let ax=X(side*r),ay=Y(d),by=ay+off,tx=side<0?32:768,anchor=side<0?'start':'end';
+  let px=side<0?249:551;
+  return `<g><polyline points="${ax},${ay} ${px},${by} ${tx},${by}" stroke="#162c42" stroke-width="4" fill="none"/><polyline points="${ax},${ay} ${px},${by} ${tx},${by}" stroke="${c}" stroke-width="1.5" fill="none"/><circle cx="${ax}" cy="${ay}" r="4.4" stroke="#112a3d" stroke-width="1.5" fill="${c}"/><text x="${tx}" y="${by-9}" font-size="${mobile?23:18}" text-anchor="${anchor}" font-weight="600" style="paint-order:stroke;stroke:#11273b;stroke-width:6;stroke-linejoin:round" fill="${c}">${t}</text></g>`
+ }
+ for(const sign of [-1,1])html+=`<polygon points="${coords(p.bl.map(([r,d])=>[r*sign,d]))}" fill="url(#stripes)" stroke="#e1ebf4" stroke-width="1.5" stroke-linejoin="round"/>`;
+ const sh=p.sh.slice(1).map(([r,d])=>[r,Math.max(d,-9.5)]);
+ html+=`<polygon points="${coords(sh.concat(sh.slice().reverse().map(([r,d])=>[-r,d])))}" fill="url(#rod)" stroke="#86fcf0" stroke-width="1.6"/>`;
+ for(let sign of [-1,1]){
+  const rect=(a,b,z1,z2,fill)=>`<rect x="${sign<0?X(-b):X(a)}" y="${Y(z1)}" width="${(b-a)*u}" height="${(z2-z1)*u}" fill="${fill}"/>`;
+  if(active){
+    html+=rect(1.81,2.19,p.guide,Math.min(p.tip,p.tap),'url(#gold)');
+    if(p.end>0)html+=rect(2,2.19,p.tip,p.tap,'#f9bd58');
+    if(p.end<0)html+=rect(1.65,2,p.tap,p.tip,R)
+    html+=line(X(2*sign),Y(2.5),X(2*sign),Y(p.guide),O,'stroke-dasharray="4 2"');
+  }
+  if(p.fit<=0)html+=line(X(2.5*sign),Y(0),X(2.5*sign),Y(2.5),R,'style="stroke-width:5"');
+ }
+ html+=line(x,-10,x,521,'#183444','stroke-dasharray="18 4 3 4"')+line(x,-10,x,521,'#f4feff','stroke-dasharray="18 4 3 4" opacity=".63"');
+ html+=label('Osovina  Ø6',-3.3,3,-1,C)+label('Rame  ·  Čelo B',0,2.74,1,W)+label('Ø'+fmt(p.dia)+'  /  Ø5,00',1.25,p.dia/2,-1,p.fit<=0?R:C,-10);
+ html+=label('Početak  '+fmt(p.guide),p.guide,2.4,1,active?O:W,0);
+ html+=label(active?'Navoj  M4 × 0,7':'Cilindri  Ø4',(p.guide+Math.min(p.tap,p.tip))/2,2,-1,active?O:W,-20);
+ html+=label('Vrh  '+fmt(p.tip),p.tip,1.0,-1,p.end<=0?R:C,7);
+ html+=label('Kraj navoja  '+fmt(p.tap),p.tap,2,1,p.end<=0?R:active?O:W,-7);
+ html+=label('Ø3,30  do  11,50',11.5,1.65,1,W,17);
+ html+=label('Dno  2,01',13.5,.9,-1,W,-5);
+ html+=`<text x="768" y="40" text-anchor="end" font-size="${mobile?21:14}" letter-spacing="2" fill="#a9c4da">PRESEK A–A</text><text x="400" y="526" text-anchor="middle" font-size="${mobile?20:15}" fill="#c8ddec">Ø30  ·  Bloker</text>`;
+ $('cut').innerHTML=html;
+}
+let yaw=.38,tilt=.24,zoom=1,dirty=false;
+function resetCamera(){yaw=.38;tilt=.24;zoom=1;exploded=false;$('half').checked=true;$('whole').checked=false;$('explode').setAttribute('aria-pressed','false');$('explode').textContent='Razdvoji'}
+function setMode(which){
+ mode=which;for(const k of ['options','view3','hint','magnify'])$(k).hidden=mode===2;
+ $('dim').hidden=mode===3;$('cut').toggleAttribute('hidden',mode===3);
+ $('a2').setAttribute('aria-pressed',mode===2);$('a3').setAttribute('aria-pressed',mode===3);$('screen').classList.toggle('three',mode===3);render()
+}
+function render(){
+ let p=geometry();report(p);$('legzone').hidden=mode===2&&!$('zone').checked;$('desc').textContent=mode===2?'Dubine od čela B · mm':exploded?'Razmaknut prikaz · bez simulacije odvrtanja':'Sastavljeno · detalj osovine 54 mm';
+ if(mode===2)diagram(p);else request3()
+}
+$('a2').onclick=()=>setMode(2);$('a3').onclick=()=>setMode(3);$('zone').onchange=render;$('half').onchange=render;
+$('back').onclick=()=>{resetCamera();render()};
+$('explode').onclick=()=>{exploded=!exploded;$('explode').setAttribute('aria-pressed',exploded);$('explode').textContent=exploded?'Sastavi':'Razdvoji';render()}
+function request3(){if(!dirty){dirty=true;requestAnimationFrame(()=>{dirty=false;if(mode===3)solid(geometry())})}}
+const can=$('view3');let cursor=null;
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);cursor=[e.clientX,e.clientY]};
+can.onpointermove=e=>{if(cursor){yaw+=(e.clientX-cursor[0])*.011;tilt=Math.max(-1.54,Math.min(1.54,tilt+(e.clientY-cursor[1])*.01));cursor=[e.clientX,e.clientY];request3()}};
+can.onpointerup=can.onpointercancel=can.onlostpointercapture=()=>cursor=null;
+can.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(4,zoom*Math.exp(-e.deltaY*.0013)));request3()};
+$('plus').onclick=()=>{zoom=Math.min(4,zoom*1.2);request3()};$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.2);request3()};window.addEventListener('resize',render);
+// Ortografska projekcija i bafer dubine. Jedinica profila je mm.
+function capTriangles(ps){
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ let ids=ps.map((_,i)=>i),res=[];
+ let area=ps.reduce((s,a,i)=>s+cross([0,0],a,ps[(i+1)%ps.length]),0);
+ if(area<0)ids.reverse();
+ while(ids.length>2){
+  let n=ids.length;for(let i=0;i<n;i++){
+   let l=ids[(i+n-1)%n],m=ids[i],r=ids[(i+1)%n],a=ps[l],b=ps[m],c=ps[r];
+   if(cross(a,b,c)<=1e-10)continue;
+   if(ids.some(j=>j!==l&&j!==m&&j!==r&&cross(a,b,ps[j])>=-1e-10&&cross(b,c,ps[j])>=-1e-10&&cross(c,a,ps[j])>=-1e-10))continue;
+   res.push([l,m,r]);ids.splice(i,1);break
+  }
+  if(n===ids.length)break
+ }
+ return res;
+}
+function solid(p){
+ let box=can.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio+0.25),W=Math.round(box.width*dpr),H=Math.round(box.height*dpr);if(!W||!H)return;
+ if(can.width!==W||can.height!==H){can.width=W;can.height=H}
+ const ctx=can.getContext('2d'),img=ctx.createImageData(W,H),pixels=new Uint32Array(img.data.buffer),zbuf=new Float32Array(W*H);zbuf.fill(-1e5);
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),isCut=$('half').checked;
+ const offset=exploded?14:0,whole=$('whole').checked;
+ let mid=whole?(-45.5-offset+14.5)/2:exploded?-4.5:2,scale=zoom*Math.min(W/35,H/(whole?72+offset:exploded?48:34));
+ const rot=(x,y,z)=>[x*cy+z*sy,y*ct+(z*cy-x*sy)*st,(z*cy-x*sy)*ct-y*st];
+ const proj=(x,y,z)=>{let a=rot(x,y-mid,z);return [W*.5+scale*a[0],H*.465+scale*a[1],a[2]]};
+ function tri(a,b,c,K){
+  const x0=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0]))),x1=Math.min(W-1,Math.floor(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1]))),y1=Math.min(H-1,Math.floor(Math.max(a[1],b[1],c[1])));
+  if(x0>x1||y0>y1)return;
+  const bx=b[0]-a[0],by=b[1]-a[1],cx=c[0]-a[0],cy=c[1]-a[1],det=bx*cy-by*cx;
+  if(Math.abs(det)<1e-8)return;
+  const ux=cy/det,uy=-cx/det,vx=-by/det,vy=bx/det,d1=b[2]-a[2],d2=c[2]-a[2];
+  for(let y=y0;y<=y1;y++){
+   let u=(x0-a[0])*ux+(y-a[1])*uy,v=(x0-a[0])*vx+(y-a[1])*vy;
+   for(let x=x0,j=y*W+x;x<=x1;x++,j++,u+=ux,v+=vx){
+    if(u<-.000001||v<-.000001||u+v>1.000001)continue;
+    const z=a[2]+u*d1+v*d2;if(z>=zbuf[j]){zbuf[j]=z;pixels[j]=K}
+   }
+  }
+ }
+ const gray=[149,177,206],teal=[34,199,186],amber=[255,176,59];
+ function paint(rgb,n,shine=1){
+  let [a,b,c]=n,s=.51+.5*Math.max(0,-.48*a-.67*b+.55*c)+.21*Math.max(0,.71*a-.27*b+.52*c);
+  let h=shine*(92*Math.pow(Math.max(0,-.44*a-.17*b+.881*c),30)+30*Math.pow(Math.max(0,.78*a+.04*b+.62*c),20));
+  let F=i=>Math.min(255,Math.round(rgb[i]*s+h));
+  return (255<<24)|(F(2)<<16)|(F(1)<<8)|F(0);
+ }
+ function lathe(ps,isShaft){
+  let half=!isShaft&&isCut,n=half?110:220,step=2*Math.PI/220,origin=half?Math.PI:0,dir=isShaft?-1:1;
+  const ring=(angle)=>{let ca=Math.cos(angle),sa=Math.sin(angle);return ps.map(([r,y])=>proj(r*ca,y,r*sa))};
+  let old=ring(origin);
+  for(let j=1;j<=n;j++){
+   const t=origin+j*step,ang=t-step*.5,ca=Math.cos(ang),sa=Math.sin(ang),next=ring(t);
+   for(let i=1;i<ps.length;i++){
+    let [r0,y0]=ps[i-1],[r1,y1]=ps[i],dr=r1-r0,dy=y1-y0,len=Math.hypot(dr,dy);
+    if(!len)continue;
+    const d=dir/len,normal=rot(-dy*ca*d,dr*d,-dy*sa*d);
+    let material=isShaft?(r0===2&&r1===2?amber:teal):((r0===2&&r1===2)?amber:gray);
+    let color=paint(material,normal);
+    tri(old[i-1],old[i],next[i],color);tri(old[i-1],next[i],next[i-1],color)
+   }
+   old=next
+  }
+  if(half){
+   let triangles=capTriangles(ps),color=paint([204,223,238],rot(0,0,1),.08);
+   for(let side of [-1,1]){
+    const points=ps.map(([r,y])=>proj(side*r,y,0));
+    triangles.forEach(([a,b,c])=>tri(points[a],points[b],points[c],color))
+   }
+  }
+ }
+ lathe(p.bl,false);lathe(p.sh.map(([r,y])=>[r,y-offset]),true);ctx.putImageData(img,0,0);
+}
+$('whole').onchange=()=>{zoom=1;render()};render()
+</script></body></html>

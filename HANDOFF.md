@@ -10,6 +10,12 @@ Za nastavak u Codexu otvori ovaj korenski folder i predaj [START_CODEX.md](START
 
 ## Stanje pri predaji
 
+**Prvo otvori [DC001_R07.stp](R07_FINAL/STEP/DC001_R07.stp) u Inventoru kao sklop, u mm.** Neutralni AP214 koncept ima 352 pojave i 70 definicija. [Uputstvo za STEP](R07_FINAL/STEP/README_STEP.md) opisuje zasebne DC01, NC i PG, otvor 12 mm na svih šest mesta i izvore. [Pilot iLogic](R07_FINAL/Inventor/README.md) priprema parametarske delove podizača. Izvršavanje u Inventoru i izrada celog nativnog modela tek slede.
+
+**Merodavan je STEP za probne detalje.** U HTML skici dovod je 30° od vertikale, u STEP-u 22,23° sa nepromenjenim centrom spoja radi prolaza kanala ispod gornje zaptivke. Donja papuča je probno 20 mm zbog bočnih M8, skica prikazuje 12 mm. Na d = 510 u STEP-u ostaje 37 mm vertikalne razlike prema vrhu ambalaže. To nije izmeren prostorni zazor.
+
+**Pre izbora motora proveri masu.** [Procena iz zapremina](R07_FINAL/STEP/PG_PROVERA.md) daje oko 78,21 kg samo za pokretne delove PG pri pretpostavci gustine čelika. Sa starom procenom NC i DC zajedno je oko 130 kg umesto polaznih 105 kg. Ponoviti prema stvarnim materijalima i komponentama. [Poređenje varijanti](R07_FINAL/ODLUKE.md) obuhvata rizik izvijanja Ø6 pri zaglavljenom blokeru. Ispitati efektivnu dužinu, vođenje i ograničenje sile pre proizvodnje.
+
 - **R07** sadrži interaktivni prikaz, probni proračun i zadatak. Provereno je 4.689 kombinacija položaja i tri namerno neuspešna primera. Rezultati su u [PROVERE.md](R07_FINAL/PROVERE.md). Geometrijski prikaz koristi prethodne CAD elemente i pojednostavljene omotače novih delova. Otvoreni zadaci su potvrda celine u Inventoru, provere stvarnih delova i prototip.
 - **PG** ima jednu ravnu ploču iznad kompletnog pogona. Grba ranije označena A1 je odbačena. Transporter ostaje na 800. P = 1.590, K = 390 i E = 220 su vrednosti za probu. Greda ide ispred ploče. Dva nova zadnja sedla povezuju je sa osovinama preko ivice. Ostaje nominalno 10 mm po dubini između kraka i ivice, 20 mm vertikalne rezerve iznad sabijenog meha. Proveriti vijke, ukrućenja, položaj kućišta i odstupanja.
 - **NC** zadržava G01 i dva CPC segmenta. Šest nezavisnih X položaja zaključava se pomoću Zimmer stega. Otvoren lastin rep vodi glavu po Z. Nema gornjeg osigurača. Pri udaru cilj je prekid snopa do +2 i vođenje do +50. Za trenutno stanje bez glave potrebno je zasebno potvrditi prisustvo.

@@ -1,0 +1,163 @@
+OMNI PROJEKT  |  AGRO-CHEMIE  |  181e/26  |  R04
+Pregled kupljenih komponenti za razradu grede sa šest dozirnih mesta
+17.12.2026.  •  Mere u mm ako nije navedena druga jedinica
+
+ZAKLJUČAK ZA KONSTRUKTORA
+
+Kolica MR12WN SU i stega HK1200MW imaju istu nominalnu visinu montaže od 14 mm.
+Za jednu noseću ploču potrebna su dva različita rastera, oba sa po četiri vijka M3.
+Stega služi samo za zadržavanje položaja duž šine. Sile poprečno na šinu i moment
+konzole prenose kolica. Za izradu ploče potvrditi visinu stvarne stege i slobodan
+prostor oko njenog ručnog vijka u oba krajnja položaja.
+
+Po ponudi 181e/26, strana 24, predviđene su vođice INA ili SKF. Izbor CPC i Zimmer
+je predlog za ovu konstrukciju. Nabavka treba da potvrdi zamenu, tačnu izvedbu šine
+i uslove upotrebe u okruženju sa herbicidima i pranjem.
+
+1   GEOMETRIJA INTERFEJSA
+
+Ovde se koristi lokalni koordinatni sistem ulaznih STEP modela. X prati šinu, Y je
+normala ka nosaču od ravni na koju naleže šina, a Z ide popreko preko širine šine.
+Pri montaži na prednju stranu grede +Z ide nagore. Između modela nema rotacije.
+Koordinate rupa navedene su u ravni X–Z, od centra odgovarajuće komponente.
+
+Kolica  CPC MR12WN SU
+•  Montažna površina Y = 14. Provera rastera u STEP-u daje X = ±7,5 i Z = ±14.
+   Raster 15 × 28. Četiri rupe M3, kataloška dubina 3,5.
+•  Gabarit duž šine u STEP-u je 44,4. Za zazore koristiti 44,7 iz kataloga.
+   Širina je 40. Kataloška visina kolica h2 je 10,5, model doseže Y = 3,3
+   odnosno 10,7 od čela. Zadržati donji obuhvat modela pri proveri sudara.
+•  Čelično telo dužine 31. Čeoni priključci za podmazivanje Ø1,3 imaju ose
+   paralelne sa X na Y = 10,9 i Z = 0. Pristup sa strane uz stegu je ograničen.
+   Obezbediti pristup sa drugog kraja, po potrebi pomeranjem susednih stanica.
+•  SU označava čeono i donje zaptivanje. ZU dodatno ima zalihu maziva. Datoteka
+   SU_ZU opisuje zajednički gabarit. U sastavnici ovog projekta specificirati SU.
+
+Stega  Zimmer HK1200MW za CPC MR-W (MRU-W), veličina 12, MR-WN
+•  Montažna površina Y = 14. X = ±6,5 i Z = ±15. Raster 13 × 30.
+   Četiri rupe M3, dubina 3,5. Telo je 19 po X, 10 po Y i 40 po Z.
+   Donja ravan je na Y = 4. Pri nominalnoj visini nije potrebna podloška.
+   Izmeriti stvarnu razliku visina pre određivanja eventualnog podmetanja.
+•  Osa ručnog vijka je paralelna sa +Z, na X = 0 i Y = 4 + 7,65 = 11,65.
+   Spoljni gabarit ručice Ø10 seže do Z = +30 i Y = 16,65. Ovo je 2,65 iznad
+   montažne ravni u smeru Y. Ploču lokalno završiti do Z = +20 ili predvideti
+   odgovarajući izrez. Ostaviti dodatni prostor za odvrtanje, prste i rukavice.
+•  Crtež daje opšte tolerancije DIN ISO 2768 T1-f/T2-H i ivice prema ISO 13715.
+   Model stege je pojednostavljen. Simetričan kanal širine 24,30 do Y = 9,30
+   daje nominalno po 0,15 bočno i 0,80 prema vrhu šine. To nisu izmereni zazori
+   funkcionalnih čeljusti. Pre poručivanja ploče potvrditi oblik i hod ručice,
+   čeljusti i eventualni odstojnik originalnim CAD modelom ili uzorkom.
+
+Vijci
+•  Obe grupe imaju dubinu od 3,5. Za preliminarnu proveru može se ciljati ulazak
+   vijka oko 3,0 od montažne ravni. Proveriti efektivni zahvat, ulazno obaranje,
+   oblik i dubinu upuštenja u ploči, dužinu vijka i tolerancije za stvarnu seriju.
+   Dubina predbušenja u CAD modelu nije mera dozvoljenog zahvata navoja.
+•  Zimmer navodi moment pritezanja 0,35 N·m za rad stege. Za vijke koji spajaju
+   stegu i kolica sa pločom potvrditi dozvoljeni moment posebno.
+
+2   ŠINE I NJIHOVA UGRADNJA
+
+•  MR12W ima širinu 24, visinu 8,5 i jednu osu montažnih otvora na Z = 0.
+   Prolaz Ø4,5 za M4, cilindrično upuštenje Ø8 dubine 4,5, oslonac glave na
+   Y = 4. Proveriti glavu vijka sa podloškom ako se koristi. Ne sme da viri
+   u putanju kolica. Za M4×10 nominalni prodor u montažnu letvu iznosi 6 mm.
+•  Svaka od dve šine ima dužinu 880. Rastojanje krajnjih osa od čela iznosi 20.
+   Broj rupa po šini iznosi 1 + (880 − 2 × 20) / 40 = 22. Ukupno 44 rupe.
+   Leva šina X = 60 do 940. Ose rupa X = 80 + 40i za i od 0 do 21, zadnja 920.
+   Desna šina X = 960 do 1840. Ose rupa X = 980 + 40i za i od 0 do 21, zadnja 1820.
+   Prekid šina iznosi 20. Kolica ne prelaze preko prekida.
+•  Katalog za 12W daje maksimum dužine 1000 i odstojanja od čela 4 do 35.
+   Dužina 880 nije navedena u tabeli standardnih dužina. Potvrditi isporuku
+   rezane dužine 880 sa rasporedom 20/40/20. Katalog daje za L0 ±0,5 i
+   za L2 i L3 ±0,3. Te tolerancije ne garantuju pravolinijskost montirane šine.
+•  Obe bočne ivice šine mogu biti referentne. Na kolicima je referentna ona
+   naspram oznake žleba. Predvideti obrađen oslonac, pravu referentnu ivicu
+   i merenje pomeranja u odnosu na zajedničku bazu. Oslonac ne sme dodirivati
+   kolica, krajnje zaptivke ili stegu. Za klasu tačnosti P / H / N tolerancija
+   visine H je ±10 / ±20 / ±40 µm. Varijacija visine različitih kolica na istom
+   mestu iste šine iznosi 7 / 15 / 25 µm. Ti podaci ne obuhvataju gredu i letvu.
+•  Proizvođač predviđa čepove C4 za otvore MR12W. Proveriti potrebu prema režimu
+   čišćenja. Dodatak MS je osigurač za transport i montažu. CPC ga ne preporučuje
+   kao radni graničnik ili kočnicu. Potrebni su zasebni krajnji graničnici.
+
+3   OPTEREĆENJE I USLOVI RADA
+
+CPC MR12WN SU
+•  Dinamička nosivost C100B na osnovi 100 km je 3.233 N. Statička C0 je 6.015 N.
+   Statički moment oko X, duž šine, Mr0 = 75,5 N·m. Mp0 oko lokalne ose Z = 30,4
+   N·m i My0 oko lokalne ose Y = 30,4 N·m. Komponente momenata moraju se svesti
+   na iste lokalne ose kao u kataloškoj skici. Opterećenje svesti na jedna kolica.
+•  Katalog pri odvojenoj statičkoj proveri daje S0 = C0/P0 i S0 = M0/M.
+   Za uobičajen rad navodi 1 do 2, za vibracije ili udar 2 do 3, a za visoku
+   tačnost i mirno kretanje najmanje 3. Proveriti i vijke, ploču i oslonce.
+   Zbir pojedinačnih iskorišćenja može služiti kao preliminarna procena za
+   istovremena opterećenja. Tačan višesmerni slučaj potvrditi sa CPC.
+•  Pri horizontalnom pomeranju jednog bloka CPC za miran hod navodi približno
+   10–30 % statičke vrednosti Mp0 i My0, prema prednaprezanju. Za oba to odgovara
+   opsegu 3,04–9,12 N·m. To je kriterijum za lakoću pomeranja, zaseban od provere
+   dok je stanica zaključana. Vertikalni hod cele grede nije relativni hod kolica.
+•  Masa kolica je 65 g. Masa šine je 1.472 g/m. Materijal serije MR je termički
+   obrađen nerđajući čelik. Proveriti tačnu izvedbu s dobavljačem. Za bočnu
+   montažu na vertikalnu ravan CPC traži dogovor o podmazivanju. Zaštititi staze
+   od proizvoda i pranja, dogovoriti mazivo i intervale za kratak, povremen hod.
+
+Zimmer HK1200MW
+•  Nazivna sila zadržavanja po osi šine iznosi 150 N. Teorijska vrednost 188 N
+   pri μ = 0,1 nije projektni kapacitet. Uračunati zatezanje creva, poprečne
+   ubrzaje, sile korisnika i eventualnu nagnutost ose. Ne pripisivati stezi
+   funkciju vođenja, kočenja u kretanju ili obezbeđenja vertikalne ose.
+•  Zimmer ispituje na kaljenoj čeličnoj šini sa tankim slojem ulja ISO VG 68.
+   Druga maziva i površinske obrade mogu promeniti trenje. Proveriti držanje
+   na stvarnoj šini sa predviđenim mazivom i posle ciklusa čišćenja.
+•  Kataloška preciznost pozicioniranja stege je ±0,02 mm. Tačnost ose mlaznice
+   zavisi i od skale, operatera, zazora, elastičnosti i položaja grla.
+   Radna temperatura je od −10 do +70 °C. B10d je 50.000. Proizvođač navodi do
+   50.000 ciklusa statičkog stezanja. Brojati promene zaključanog položaja,
+   odvojeno od ciklusa punjenja. Masa je 61 g. Ručni vijak je od nerđajućeg čelika.
+
+Zbir kataloških masa za obe šine, šest kolica i šest stega
+2 × 0,880 × 1,472 + 6 × 0,065 + 6 × 0,061 = 3,34672 kg.
+Nisu uračunati vijci, nosači, graničnici, letve niti ostali delovi mašine.
+
+4   PREGLED SVIH SEDAM STEP DATOTEKA
+
+Pročitani su identifikatori tela, njihove temene tačke, položaji cilindričnih
+površina i transformacije sklopova. Položaji su u koordinatama ulaznih datoteka.
+Ovo je pregled geometrije i poređenje sa katalozima. Nije ispitivanje nosivosti,
+validacija prevodioca Inventora niti potvrda unutrašnje konstrukcije kupljene robe.
+
+•  03_CPC/12WN-rail.STEP  |  1 telo, 40 površina ADVANCED_FACE.
+   X od −110 do 0, Y od 0 do 8,5, Z od −12 do 12. Tri ose rupa na −95, −55 i −15.
+   Referenca stoga ima krajnja odstojanja 15, različita od traženih 20.
+•  03_CPC/12WN-SU-ZU-block.STEP  |  1 telo, 507 površina.
+   Centar kolica X = −50. X od −72,2 do −27,8, Z od −20 do 20. Provera položaja
+   rupa daje X = −57,5 i −42,5, Z = ±14. STEP prikazuje Ø3 do Y = 10,5, zatim
+   manji otvor Ø2,5. Za centar na zadatoj poziciji Xk translacija po X je Xk + 50.
+•  03_CPC/MR12WN_SU_ZU_110mm.step  |  2 tela, 547 površina.
+   Zajednički položaj šine i kolica saglasan je sa pojedinačnim modelima.
+•  03_CPC/12WL-SU-ZU-block.STEP  |  1 telo, 553 površine.
+   X od −79,7 do −20,3, dužina u STEP-u 59,4 prema kataloškoj 59,8. Raster
+   28 × 28, M3 dubine 3,5. Masa 93 g. Duža izvedba je samo alternativa.
+•  03_CPC/MR12WL_SU_ZU_110mm.step  |  2 tela, 593 površine.
+   Kombinacija dužih kolica sa istim gabaritom šine 110. Pri razmaku centara 35
+   duža kolica i stega bi se po dužini preklopili za 4,4 prema katalogu.
+   Prelazak na WL zahteva novi raspored i izmenu ploče.
+•  02_Stega/HK1200MW_CPC_MR12W_REF.step  |  1 telo, 138 površina.
+   Centar rastera (0, 14, 0). Ovo je zamenski referentni model, bez unutrašnjeg
+   mehanizma i funkcionalnih čeljusti. Nije originalna geometrija proizvođača.
+•  01_Sklop/MR12WN_HK1200MW_REF_110mm.step  |  3 tela, 685 površina.
+   Kolica su na X = −50, stega na X = −85. Razmak centara 35 daje međuprostor
+   3,30 prema modelima i 3,15 prema kataloškoj dužini. To je provera ulaznog
+   primera. Za svaku izvedbu ploče proveriti odabrani raspored posebno.
+
+5   TRAG DO IZVORA
+
+Ulaz/00_PROCITAJ.txt. Opis zamenske geometrije i probnog sklopa.
+Ulaz/04_Katalozi/CPC_MR.pdf. Brojevi listova u PDF-u i štampana paginacija
+•  4–7 (2–9)   Materijali, zaptivke, klase tačnosti i podmazivanje.
+•  9–10 (12–15)   Nosivost, momenti i uslovi pomeranja jednog bloka.
+•  15–16 (24–27)   Baze, merenje, dužine, krajnja odstojanja i opcije.
+•  22 (38–39)   MR12WN i MR12WL SU/ZU, montažni crteži, tabele i ose momenata.
+Ulaz/04_Katalozi/Zimmer_HK1200MW_CPC_MR12WN.pdf, izdanje 01.10.2025.
+•  1–2   Opis, crtež za CPC MR-WN 12, tehnički podaci i uslovi ispitivanja.

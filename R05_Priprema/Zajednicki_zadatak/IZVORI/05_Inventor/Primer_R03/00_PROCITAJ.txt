@@ -1,0 +1,115 @@
+﻿OMNI PROJEKT   /   DC-001   /   R03                                18.12.2026.
+PROBA U INVENTORU 2026   •   OSOVINA I BLOKER   •   NIJE ZA IZRADU
+
+Cilj je da konstruktor promeni meru u IPT delu, otvori povezani crtež
+i na njemu dobije oznaku navoja iz modela. Pravilo je pripremljeno za
+lokalnu probu. Ovde još nije kompajlirano ni izvršeno u Inventoru.
+
+POKRETANJE
+
+1. Raspakuj ZIP u radni folder. U punom Autodesk Inventoru otvori nov
+   prazan deo. Koristi lokalni testni projekat. Originalni STEP-ovi i PDF
+   iz foldera Referenca služe za poređenje i ne učitavaju se u pravilo.
+2. U iLogic Browser > External Rules pronađi DC001_R03_Pilot.iLogicVb.
+   Ako ga nema na listi, kopiraj pravilo u folder za spoljna pravila koji
+   je već podešen u iLogic Configuration. Alternativno, napravi novo
+   pravilo u praznom probnom delu, prenesi ceo sadržaj fajla i pokreni ga.
+3. Desni klik na pravilo > Run Rule. Izaberi radni folder unutar projekta.
+   Svaki pokušaj dobija novi DC001_TEST podfolder. Pravilo ne snima prazni
+   deo iz kojeg je pokrenuto i ne menja postojeće delove.
+4. Otvori PROVERA.txt u novom podfolderu. Zapis sadrži verziju, korake,
+   podatke iz tabele navoja, provere promena i ishod izrade oznaka. Ako
+   iLogic prijavi grešku pri kompajliranju, zabeleži tekst i broj linije.
+   U tom slučaju zapis možda još ne postoji.
+
+ŠTA SE OČEKUJE
+
+01_BLOKER_TEST.ipt         Oblik iz uzdužnog preseka, dve obrade otvora
+                           i slepi navoj izveden funkcijom Tapped Hole.
+02_OSOVINA_DETALJ_TEST.ipt Tri cilindrična dela, fazeta i funkcija Thread.
+DC001_R03_PROBA.idw        Probni list sa pogledima i oznakama navoja.
+                           Ako je izabrani šablon Inventor DWG, ekstenzija
+                           je .dwg. Koristi se lokalni metrički ISO šablon.
+
+Ovo je proba veze modela i oznake. Nema sklopa IAM, radioničkih listova,
+dodeljenog materijala ni izvoza u proizvodnju. Osovina je skraćeni detalj
+iz R03 dužine 54 mm. Konačna dužina zavisi od gornjeg sklopa. Spoljni
+profil blokera sa kanalom je skica fiksiranih tačaka i lukova. Njegov
+kanal još nema nezavisne upravljačke mere. Dva IPT-a su samostalna.
+Izmena jednog prečnika ne menja drugi deo i ne bira novi navoj automatski.
+
+KAKO PROVERITI IZMENU
+
+[ ] Zatvori izrađene fajlove pa ponovo otvori probni crtež i oba dela.
+    U stablu proveri Thread na osovini i Tapped Hole na blokeru.
+    Otvori Edit Feature i potvrdi oznaku M4 × 0,7 na oba dela. Probne
+    postavke su desni navoj, 6g na osovini i 6H u blokeru.
+[ ] U Parameters na osovini promeni Os_DuzinaDetalja sa 45,50 na
+    46,50 mm. Ukupna dužina detalja treba da se promeni sa 54 na 55 mm.
+    Spoj kod ramena treba da zadrži položaj. Posle Update na crtežu
+    proveri pogled i vezu oznake. Vrati 45,50 mm.
+[ ] Na blokeru promeni Bl_DubCentra sa 3,50 na 3,60 mm. Tapped Hole
+    počinje na dnu centriranja. Lokalna dužina navoja treba da postane
+    5,40 mm, a dubina bušenja 7,90 mm. Krajnje dubine od čela B ostaju
+    9,00 i 11,50 mm. Vrati 3,50 mm. Pravilo pokušava obe probne izmene
+    i vraćanje početnih mera i pre prvog snimanja delova.
+[ ] Na kopiji promeni Bl_NavojDo sa 9,00 na 9,20 mm. Proveri da li se
+    u modelu dužina navoja menja sa 5,50 na 5,70 mm. U prikazu oznake
+    koristi stil koji uključuje dubinu navoja. Posle Update proveri vezu
+    na crtežu, zatim vrati 9,00 mm. Probna izmena ne odobrava novu meru.
+[ ] Ako bilo koja oznaka izostane ili ne prikazuje korak, proveri Display
+    Thread Features i stil oznake. Izaberi Annotate > Hole and Thread
+    na stvarnoj ivici navoja. Ručno ukucan tekst ne prolazi proveru veze.
+    Ako je potrebna ručna intervencija, zabeleži to kao rezultat probe.
+
+KONTROLA PRESEKA R03
+
+Sve dubine u nastavku mere se od čela B prema dnu blokera.
+
+  0,00 mm   Rame Ø6 naleže na čelo B. Čelo je na Z = +4,50 mm u STEP-u.
+  2,50 mm   Kraj centrirajućeg dela osovine Ø4,98.
+  3,50 mm   Kraj otvora Ø5,00 i početak unutrašnjeg navoja.
+  8,50 mm   Vrh osovine. Nominalno preklapanje je 5,00 mm.
+  9,00 mm   Ciljna dubina punog profila. Rezerva do vrha osovine 0,50 mm.
+ 11,50 mm   Kraj cilindričnog dela predbušenja Ø3,30.
+ 12,49 mm   Približna dubina vrha burgije za pretpostavljeni ugao 118°.
+ 14,50 mm   Spoljno dno. Preostaje približno 2,01 mm materijala.
+
+Dubina navoja od stepenika iznosi 9,00 − 3,50 = 5,50 mm. Dubina
+predbušenja od istog stepenika iznosi 11,50 − 3,50 = 8,00 mm.
+Efektivni zahvat punih navoja kraći je od nominalnih 5,00 mm. Razmak
+od 1,00 mm između kraja centriranja osovine i početka navoja u blokeru
+ostavlja prostor za izlaz alata. Izlaz i obaranje treba proveriti sa
+tehnologom. Navoj osovine je u probi zadat preko cilindričnog dela Ø4.
+
+Prikaz navoja u STEP-u koristi Ø4 na oba dela. Pravilo u novom dokumentu
+blokera koristi prikaz unutrašnjeg navoja preko predbušenja Ø3,30. Ako se
+delovi poravnaju u izvornim koordinatama, očekuje se prividno preklapanje
+samo na dubinama 3,50–8,50 mm. Nijedan prikaz ne modeluje spiralne bokove.
+Druga preklapanja zahtevaju zasebnu proveru.
+
+PRE RADIONICE
+
+Razlika Ø5,00 i Ø4,98 daje nominalno 0,02 mm po prečniku i 0,01 mm po
+strani. Sama razlika ne garantuje sklapanje. Potvrditi tolerancije obe
+mere, ose i bacanje, ravnost ramena, hrapavost i stvarni izlaz navoja.
+Potvrditi klasu, smer, osiguranje, zaštitu od zaribavanja i nosivost na
+osnovu sila cilindra i razlike pritiska. Zasebno proveriti materijal,
+zaptivku, kanal, ispiranje i pristup za montažu. Posle usvajanja izraditi
+pojedinačne crteže koji jasno označavaju i početnu ravan svake dubine.
+
+IZVORI ZA PROVERU
+
+DC-001, R03, list 2 u folderu Referenca. Priložene su i obe izvorne
+STEP datoteke, bez izmena. Nalaz nezavisne provere je u
+02_Provera_geometrije.txt.
+
+Autodesk Inventor 2026, spoljna pravila
+https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-iLogic/files/GUID-C5ADE109-10E9-41A0-BC4A-BE73AA68A1C7.htm
+Autodesk Inventor 2026, standardni navoj i slepa rupa
+https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/ThreadFeatures_CreateStandardThreadInfo.htm
+https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/HoleFeatures_CreateTapInfo.htm
+https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/HoleFeatures_AddDrilledByDistanceExtent2.htm
+Autodesk Inventor 2026, oznake iz modela
+https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/HoleThreadNotes_Add.htm
+https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-162B828C-D6BA-4989-AA61-C9F4516D60D7.htm

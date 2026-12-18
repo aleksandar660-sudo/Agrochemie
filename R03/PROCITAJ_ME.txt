@@ -1,0 +1,27 @@
+OMNI PROJEKT   |   DC-001   |   R03   |   17.12.2026.
+Agro-Chemie Kft.   /   Koncept donjeg sklopa za konstrukcioni pregled
+
+ŠTA OTVORITI
+DC-001_Donji_sklop_R03.stp sadrži pet tela u otvorenom položaju. Jedinica je mm.
+DC-001_Zatvoreno_bez_prstena_R03.stp prikazuje četiri tela na metalnom graničniku. O-ring je namerno izostavljen. Slobodan, nedeformisan prsten u zatvorenom položaju ulazio bi u sedište.
+DC-001_Donji_sklop_R03.pdf sadrži dva lista A3. Prvi prikazuje preseke i vođicu, drugi spoj osovine i blokera.
+Pojedinačne STEP pozicije 01–05 imaju zajednički koordinatni sistem otvorenog sklopa.
+
+PROVERA U INVENTORU
+Uvezi glavni STEP kao više punih tela u jednom delu (Convert Model, Solids, Multi-body part ako je ponuđeno). Proveri izveštaj prevodioca i broj tela. Po potrebi uvezi pojedinačne fajlove u zajednički početak.
+Proveri Ø32 sedišta, Ø30 blokera, Ø6 osovine i Ø28 vođice. Na aksijalnom preseku proveri da je dno blokera puno i da rame dodiruje glavčinu. U zatvorenom položaju treba da ostane 8,5 mm do vođice. Uvoz u Inventor nije izvršen u okruženju za izradu.
+https://help.autodesk.com/cloudhelp/2025/ENU/Inventor-Help/files/GUID-7CF00AFC-D40C-4FFC-B781-338AE2476527.htm
+
+OPSEG I OGRANIČENJA
+Ovo je geometrija za pregled, bez odobrenja za proizvodnju ili puštanje u rad. Z=0 je dno zatvorenog blokera, +Z ka cilindru. U probnom otvorenom položaju bloker i osovina su spušteni za 10 mm. Prikazan je samo donji deo osovine, do Z=60 mm u zatvorenom položaju. Cev do nosača, gornja glava, pneumatski cilindar, gornja spojnica i mehanizam za promenu formata nisu modelovani. Mera 450 mm do nosača ostaje ulazni podatak.
+Radna pretpostavka je M4 × 0,7. STEP prikazuje nazivni cilindrični omotač navoja. Ne obrađivati navoj kao glatku rupu Ø4. Proveriti dubinu punog zahvata, izlaz alata, nosivost, način osiguranja, zaribavanje i čistoću spoja pre izrade. Na zatvorenom crtežu deformacija prstena je ilustrativna.
+Vođica ulazi odozgo u sedište i oslanja se na donji stepenik. Gornje osiguranje i način izvlačenja vođice tek treba razraditi, kao i pristup kroz cev posle zavarivanja. Proveriti minimalnu širinu krakova, zaobljenja, materijal, zazore i čišćenje. Proveriti vertikalni prostor za izvlačenje cele osovine nadole kod transportera i tacne.
+Pre izbora materijala prstena i vođice traže se tačne formulacije, sredstva i temperature pranja. Za izbor cilindra i proveru spoja traže se najveća razlika pritisaka na ventilu, raspoloživ vazduh i stvarni protoci pumpi. Radna pretpostavka od 40 L/min ne garantuje protok. Potrebne su provere sile, pada pritiska, zaptivanja i ciklusa.
+
+PROVERE I IZVOR
+Topology.txt beleži proveru STEP entiteta, petlji, geometrije, orijentacije, povezanosti i zapremine. Geometry.txt beleži nominalnu proveru profila u 101 položaju, zazore i geometrijske preseke. To nisu ispitivanja materijala, čvrstoće, curenja ni potvrda uvoza u CAD program.
+Za ponovno generisanje kopirati fajlove iz foldera Izvor u prazan folder. Python 3.10+ pokreće model_dc.py i check_dc.py bez dodatnih paketa. verify_step.py koristi NumPy i prima imena STEP fajlova kao argumente. plotdc.py crta ovu verziju PDF-a pomoću ReportLaba i Windows fontova Arial nakon generisanja STEP-a. Tekst i kote crteža vezani su za R03. Pri izmeni geometrije uskladiti tekst i kote.
+Za polazne podatke korišćeni su ponuda 181e/26 i koncepti R01 i R02. Profil kanala od 60° je predlog za ovaj sklop. Za referentne profile pogledati Parker ORD 5700, odeljke 3.7 i 5.29.
+https://www.parker.com/content/dam/Parker-com/Literature/O-Ring-Division-Literature/ORD-5700.pdf
+https://www.thurmer.com/special-sizes-faq/
+

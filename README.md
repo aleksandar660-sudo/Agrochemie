@@ -20,6 +20,9 @@ Pregled radi i bez Inventora. Možeš i direktno otvoriti [DC001_R07_Pregled.htm
 
 ## Nastavak rada
 
+- [Integrisani STEP](R07_FINAL/STEP/DC001_R07.stp) sadrži 352 pojave delova. [Uputstvo za model](R07_FINAL/STEP/README_STEP.md) opisuje probe, izvore i razlike u odnosu na skicu.
+- [Probni iLogic generator](R07_FINAL/Inventor/README.md) odnosi se na mehanički deo podizača. Izvršavanje u Inventoru ostaje za proveru u birou.
+
 - [HANDOFF.md](HANDOFF.md) opisuje stanje, šta je provereno i šta ostaje.
 - [START_CODEX.md](START_CODEX.md) sadrži zadatak za samostalan nastavak i pravila za objavu.
 - [01_ZADATAK_R07.md](R07_FINAL/01_ZADATAK_R07.md) definiše tri sklopa i red prvenstva ulaza.

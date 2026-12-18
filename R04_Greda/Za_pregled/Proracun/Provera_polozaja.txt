@@ -1,0 +1,100 @@
+﻿OMNI PROJEKT   |   AGRO-CHEMIE   |   DC-001   |   R04
+Provera položaja šest glava i pristupa stezi   •   Sve mere su u mm.
+
+Opseg i kriterijumi
+Polazni sklop ima 275 pozicija iz placements.json. Svaka glava ima 36 delova.
+Tri glave po šini. Pomeranje je samo po X. Za proveru služe gabariti delova
+iz STEP datoteka, sa kataloškim dopunama za kolica i stegu. Provera se odnosi
+na izabrane položaje, bez creva, kablova, alata za ostale vijke i ruku operatera.
+Obuhvat glave u pravcu šine ide od X − 54 do X + 31. Kontrolni kriterijumi
+predloga su najmanje 2 do graničnika i korak najmanje 110 između susednih osa.
+Ove rezerve nisu potvrđene tolerancije proizvodnje niti odobrenje za rad.
+Sa rezervom od 2 opsezi osa iznose 114–909 i 1014–1809.
+Za simetričan raspored oko X = 950, X4 ≥ 1014 traži P ≥ 128, a X1 ≥ 114
+traži P ≤ 334,4. Pojedinačne granice nisu dozvola da se glave ukrste.
+
+Provera uspravnog alata
+Alat je cilindar Ø8 duž +Z od Z = 30, na X glave − 40 i Y = 21,65.
+Izuzet je sopstveni HK na koji alat naleže. Računa se najkraće rastojanje
+od cilindra do gabarita svih ostalih delova. Proverava se i pristup kod
+graničnika. Alat počinje 16 iznad graničnika (Z = 14). Sama ručica
+doseže Z = 30. Treba potvrditi stvarnu geometriju nastavka i rukohvata.
+U tabeli je uzet samo prav alat bez drške i bez pomeranja zavrtnja stege.
+
+Provera rasporeda
+Pritom „glave“ označava mehanički raspored, a „ambalaža“ samo tlocrt 300 × 300.
+Zazor G označava najmanje rastojanje do graničnika po X, S između glava po X,
+R koliko ostaje do kraja šine za kolica i stegu, A do uspravnog alata i
+K razmak između kanistera. Negativan K je preklapanje. Neophodan je stvarni
+crtež svakog formata, posebno širina, položaj grla, ručka i odstupanja.
+
+P = 128    |    glave PROLAZI    |    ambalaža 300 × 300, preklapanje
+   X = 630 / 758 / 886 / 1014 / 1142 / 1270
+   G = 2   S = 43   R = 4,5   A = 11   K = -172
+
+P = 150    |    glave PROLAZI    |    ambalaža 300 × 300, preklapanje
+   X = 575 / 725 / 875 / 1025 / 1175 / 1325
+   G = 13   S = 65   R = 15,5   A = 11   K = -150
+
+P = 200    |    glave PROLAZI    |    ambalaža 300 × 300, preklapanje
+   X = 450 / 650 / 850 / 1050 / 1250 / 1450
+   G = 38   S = 115   R = 40,5   A = 11   K = -100
+
+P = 250    |    glave PROLAZI    |    ambalaža 300 × 300, preklapanje
+   X = 325 / 575 / 825 / 1075 / 1325 / 1575
+   G = 63   S = 165   R = 65,5   A = 11   K = -50
+
+P = 300    |    glave PROLAZI    |    ambalaža 300 × 300, dodir bez rezerve
+   X = 200 / 500 / 800 / 1100 / 1400 / 1700
+   G = 88   S = 215   R = 90,5   A = 11   K = 0
+
+P = 310    |    glave PROLAZI    |    ambalaža 300 × 300, odvojeni kanisteri
+   X = 175 / 485 / 795 / 1105 / 1415 / 1725
+   G = 63   S = 225   R = 65,5   A = 11   K = 10
+
+P = 334,4    |    glave PROLAZI    |    ambalaža 300 × 300, odvojeni kanisteri
+   X = 114 / 448,4 / 782,8 / 1117,2 / 1451,6 / 1786
+   G = 2   S = 249,4   R = 4,5   A = 11   K = 34,4
+
+Naizmenično ±20    |    glave PROLAZI    |    ambalaža 300 × 300, preklapanje
+   X = 180 / 520 / 780 / 1120 / 1380 / 1720
+   G = 68   S = 175   R = 70,5   A = 11   K = -40
+
+P = 120    |    glave ODBIJENO    |    ambalaža 300 × 300, preklapanje
+   X = 650 / 770 / 890 / 1010 / 1130 / 1250
+   G = -2   S = 35   R = 0,5   A = 11   K = -180
+
+P = 350    |    glave ODBIJENO    |    ambalaža 300 × 300, odvojeni kanisteri
+   X = 75 / 425 / 775 / 1125 / 1475 / 1825
+   G = -37   S = 265   R = -34,5   A = 11   K = 50
+
+Preblizu    |    glave ODBIJENO    |    ambalaža 300 × 300, preklapanje
+   X = 200 / 280 / 800 / 1100 / 1400 / 1700
+   G = 88   S = -5   R = 90,5   A = 11   K = -220
+
+Korak 100    |    glave ODBIJENO    |    ambalaža 300 × 300, preklapanje
+   X = 200 / 300 / 800 / 1100 / 1400 / 1700
+   G = 88   S = 15   R = 90,5   A = 11   K = -200
+
+Najmanji zazor od cilindra alata u prihvaćenim položajima je 11.
+Najmanje rastojanje od tog alata do gabarita graničnika je 20.
+Kod P = 128 i P = 334,4 preostaje samo 2 do graničnika. To su granični
+primeri, bez dodatne rezerve za odstupanja u sklopu. Naizmenično pomeranje
+za ±20 je mehanički primer. Daje najmanji korak 260, tj. preklapanje 40
+za širinu kanistera 300. Za P = 300 ostaje po 50 na krajevima grede,
+ali kanisteri se međusobno dodiruju. Za P = 334,4 gabariti kanistera
+izlaze po 36 izvan grede. Širinu transportera i radni razmak potvrditi.
+
+Uranjanje i zazor kanistera
+Pretpostavljen je centriran kanister 300 × 300 × 420 sa otvorom Ø48,
+osom grla na osi cevi i dnom bez ispupčenja. Gornja ivica je najviše
+420 iznad unutrašnjeg dna. Pri otvorenom ventilu vrh je na Z = −515,
+pri zatvorenom na −505, a donja ivica obujmice na −55. Pri najdubljem
+položaju uz zazor d od otvorenog vrha do dna, gornja ivica je najviše
+na Z = −95 − d. Ostaje najmanje 40 + d do obujmice. Na primer, za d = 5
+ostaje 45 do obujmice i 15 između zatvorenog vrha i dna. To je primer,
+a ne zadat radni zazor. Upravljačka sekvenca mora da sačuva prostor za
+otvaranje od 10 i stvarne tolerancije. Nominalni radijalni zazor Ø48/32
+iznosi 8. Potvrditi vrat, unutrašnje dno, eventualni otklon, ručku i vođenje.
+Pri manjim koracima provera ne važi za kanister širine 300. Za manje
+formate traže se dimenzije pripadajuće ambalaže i novi raspored.

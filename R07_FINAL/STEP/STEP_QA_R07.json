@@ -1,0 +1,73 @@
+{
+  "revision": "R07 conceptual, not for manufacture",
+  "mm": {
+    "d": 500.0,
+    "h": 12.0,
+    "z": 0.0,
+    "selected_head": 3,
+    "pitch": 300.0,
+    "rail_Z": 1337.0,
+    "closed_reference_Z": 832.0,
+    "tip_Z_order_DC01_DC06": [
+      820.0,
+      820.0,
+      820.0,
+      820.0,
+      820.0,
+      820.0
+    ],
+    "tip_above_belt": [
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ]
+  },
+  "TC_angle_from_vertical_deg": 22.233492270840298,
+  "checks": {
+    "DC001_R07": {
+      "entities": 95211,
+      "definitions": 70,
+      "placements": 352,
+      "solid_definitions": 70,
+      "physical_bodies": 352,
+      "edge_definitions": 5693,
+      "checked": "references/loops/paired edge orientation/instance labels and links"
+    },
+    "DC001_PG_R07": {
+      "entities": 15880,
+      "definitions": 32,
+      "placements": 61,
+      "solid_definitions": 32,
+      "physical_bodies": 61,
+      "edge_definitions": 1314,
+      "checked": "references/loops/paired edge orientation/instance labels and links"
+    },
+    "DC001_DC01_R07": {
+      "entities": 13203,
+      "definitions": 23,
+      "placements": 25,
+      "solid_definitions": 23,
+      "physical_bodies": 25,
+      "edge_definitions": 1154,
+      "checked": "references/loops/paired edge orientation/instance labels and links"
+    },
+    "DC001_NC_R07": {
+      "entities": 65071,
+      "definitions": 15,
+      "placements": 141,
+      "solid_definitions": 15,
+      "physical_bodies": 141,
+      "edge_definitions": 3225,
+      "checked": "references/loops/paired edge orientation/instance labels and links"
+    }
+  },
+  "not_checked": [
+    "Inventor import",
+    "interferences in BREP kernel",
+    "strength",
+    "prototype"
+  ]
+}

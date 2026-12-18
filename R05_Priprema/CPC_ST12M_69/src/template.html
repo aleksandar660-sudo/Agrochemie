@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CPC ST12M • Provera hoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#142d3d;font:16px/1.48 "Segoe UI",Arial,sans-serif}main{max-width:980px;margin:4vh auto;padding:22px}header,footer,.views,.legend,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;margin-bottom:17px}small,.cap{font-size:12px;letter-spacing:1.7px;color:#42627a;font-weight:650}h1{font-size:clamp(24px,4.3vw,37px);letter-spacing:-1px;margin:3px 0 0;line-height:1.15}article{display:grid;grid-template-columns:1.1fr 1fr;background:white;border:1px solid #d1dce1;border-radius:18px;overflow:hidden;box-shadow:0 10px 36px #233c4b0b}section{position:relative;display:flex;align-items:center;justify-content:center;background-color:#f6f9fa;background-image:radial-gradient(#c8d6dd 0.7px,transparent 0.9px);background-size:15px 15px;min-height:490px}canvas{width:100%;height:clamp(500px,68vh,700px);touch-action:none;cursor:grab;display:block}canvas:active{cursor:grabbing}aside{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;justify-content:center}p{margin:8px 0;font-size:14px;color:#486274}button{border:1px solid #bfd0d6;color:#234154;background:white;font:600 13px "Segoe UI",sans-serif;border-radius:7px;cursor:pointer;padding:8px 13px}button:hover,button:focus-visible{border-color:#07847b}button.active{background:#133649;border-color:#133649;color:white}.views{position:absolute;top:17px;justify-content:center;gap:6px}.legend{position:absolute;bottom:15px;justify-content:center;gap:18px;font-size:13px;color:#364f60}.legend i{display:inline-block;background:#586e84;margin-right:6px;width:11px;height:11px;border-radius:3px}.legend i.moving{background:#148c85}output{font-size:40px;color:#007c74;font-weight:650;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}.line{justify-content:space-between;font-size:13px;color:#41586a}.line strong{font-variant-numeric:tabular-nums;font-size:15px;color:#1c3b4e}input{accent-color:#007c74;width:100%;margin:16px 0 5px;cursor:pointer}hr{border:0;border-top:1px solid #dce5e9;width:100%;margin:20px 0}footer{justify-content:space-between;margin:14px 0 0;color:#5b7381;font-size:13px}a{color:#066f70}b{font-weight:600}.compact{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}.note{padding-left:13px;border-left:3px solid #e6a645;margin-top:20px} @media(max-width:720px){main{padding:12px;margin:0 auto}article{grid-template-columns:1fr}section{min-height:330px}canvas{height:44vh;min-height:335px}.views{top:8px}.legend{bottom:7px}header{margin:6px 0 12px}aside{padding:18px 22px}output{font-size:31px}hr{margin:14px 0}}
+</style></head>
+<body><main>
+<header><div><small>OMNI PROJEKT   /   AGRO-CHEMIE   /   DC-001</small><h1>CPC ST12M-V0-N-69</h1></div><div class="cap">REFERENTNI MODEL</div></header>
+<article><section><canvas id="c" aria-label="Šina i klizač. Prevlačenjem menjate ugao gledanja."></canvas><div class="views"><button class="active" data-v="0">3D</button><button data-v="1">Spreda</button><button data-v="2">Sa strane</button><button data-v="3">Otpozadi</button></div><div class="legend"><span><i></i>Fiksna šina</span><span><i class="moving"></i>Pokretni klizač</span></div></section>
+<aside><label class="cap" for="pos">POLOŽAJ OD SREDINE</label><output id="n" for="pos"></output><input id="pos" type="range" min="-34.5" max="34.5" value="0" step=".5"><div class="line"><span>−34,5</span><span>0</span><span>+34,5 mm</span></div>
+<div class="compact"><button data-z="-34.5">Dole</button><button data-z="0">Sredina</button><button data-z="34.5">Gore</button></div>
+<hr><div class="line"><span>Preostali hod nagore</span><strong id="up"></strong></div><div class="line"><span>Ukupni kataloški hod</span><strong>69 mm</strong></div><div class="line"><span>Dužina šine i klizača</span><strong>po 75 mm</strong></div><div class="line"><span>Širina × visina profila</span><strong>27 × 13 mm</strong></div>
+<hr><div class="cap">PROVERA KONCEPTA</div><p>Pomeraj klizač po Z i prevuci model da ga okreneš. U sredini se poklapaju pristupni otvori klizača i upuštenja za tri vijka šine.</p>
+<p class="note">Prikaz pokazuje geometrijski hod. Oslonac glave, rezerva do graničnika i zaustavni put podizača tek treba da se odrede.</p>
+</aside></article><footer><span>Uprošćeni model prema CPC crtežu, str. 56–57</span><a href="https://cpc-europe.com/wp-content/uploads/2024/04/stroke_slide_linear_guides.pdf#page=3" target="_blank" rel="noopener">Otvori kataloški crtež ↗</a></footer></main>
+<script>
+const by=id=>document.getElementById(id);
+const getMesh=s=>new Float32Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const meshes={rail:getMesh('@@RAIL@@'),block:getMesh('@@BLOCK@@')};
+@@DRAW@@
+const c=by('c'),ctx=c.getContext('2d'),slider=by('pos');
+let yaw=-.73,tilt=.35,drag,token=0;
+const fmt=t=>(t>0?'+':t<0?'−':'')+Math.abs(t).toFixed(1).replace('.',',')+' mm';
+function draw(){
+ token=0;const z=Number(slider.value),W=c.width,H=c.height;
+ const dir=[Math.sin(yaw)*Math.cos(tilt),Math.cos(yaw)*Math.cos(tilt),Math.sin(tilt)];
+ const pixels=render('',[['rail','',[0,0,0]],['block','',[0,0,z]]],W,H,dir,[0,6.5,z/2],Math.max(47,145*W/H));
+ ctx.putImageData(new ImageData(pixels,W,H),0,0);
+ by('n').textContent=fmt(z);by('up').textContent=fmt(34.5-z).replace('+','');
+ for(const e of document.querySelectorAll('[data-z]'))e.classList.toggle('active',Number(e.dataset.z)===z);
+}
+function request(){if(!token)token=requestAnimationFrame(draw)}
+function resize(){let s=Math.min(2,1200/c.clientHeight,1000/c.clientWidth);c.width=Math.round(s*c.clientWidth);c.height=Math.round(s*c.clientHeight);request()}
+function highlight(n){for(const e of document.querySelectorAll('[data-v]'))e.classList.toggle('active',Number(e.dataset.v)===n)}
+for(const e of document.querySelectorAll('[data-v]'))e.onclick=()=>{let i=Number(e.dataset.v);[yaw,tilt]=[[-.73,.35],[0,0],[-Math.PI/2,0],[Math.PI,0]][i];highlight(i);request()};
+for(const e of document.querySelectorAll('[data-z]'))e.onclick=()=>{slider.value=e.dataset.z;request()};
+slider.oninput=request;
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+c.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag[0])*.011;tilt=Math.max(-1.51,Math.min(1.51,tilt+(e.clientY-drag[1])*.011));drag=[e.clientX,e.clientY];highlight(-1);request()}};
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{drag=null};
+new ResizeObserver(resize).observe(c);resize();
+</script></body></html>

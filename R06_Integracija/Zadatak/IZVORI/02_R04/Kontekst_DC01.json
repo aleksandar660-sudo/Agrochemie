@@ -1,0 +1,862 @@
+{
+  "revizija": "R04",
+  "jedinica": "mm",
+  "opis": "Samo za čitanje. Greda i jedna stara stanica DC01. Translacije delova iz 02_R04 u lokalni sistem stanice, bez dodatnih rotacija. Dodati 200 mm na X za globalni sistem grede. N02/N03 i stara gornja glava se ne prenose u R05.",
+  "stavke": [
+    {
+      "step": "Parts/G01_Greda.stp",
+      "oznaka": "G01_RHS_100x60x2",
+      "xyz_mm": [
+        -200,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/G02_EndPlate.stp",
+      "oznaka": "G02_1",
+      "xyz_mm": [
+        -200,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/G02_EndPlate.stp",
+      "oznaka": "G02_2",
+      "xyz_mm": [
+        1690,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/G03_Letva.stp",
+      "oznaka": "G03_Letva",
+      "xyz_mm": [
+        -200,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/G05_Rail_CPC_880.stp",
+      "oznaka": "G05_Sina_1",
+      "xyz_mm": [
+        -140,
+        10,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_01",
+      "xyz_mm": [
+        -120,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_02",
+      "xyz_mm": [
+        -80,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_03",
+      "xyz_mm": [
+        -40,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_04",
+      "xyz_mm": [
+        0,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_05",
+      "xyz_mm": [
+        40,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_06",
+      "xyz_mm": [
+        80,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_07",
+      "xyz_mm": [
+        120,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_08",
+      "xyz_mm": [
+        160,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_09",
+      "xyz_mm": [
+        200,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_10",
+      "xyz_mm": [
+        240,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_11",
+      "xyz_mm": [
+        280,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_12",
+      "xyz_mm": [
+        320,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_13",
+      "xyz_mm": [
+        360,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_14",
+      "xyz_mm": [
+        400,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_15",
+      "xyz_mm": [
+        440,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_16",
+      "xyz_mm": [
+        480,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_17",
+      "xyz_mm": [
+        520,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_18",
+      "xyz_mm": [
+        560,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_19",
+      "xyz_mm": [
+        600,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_20",
+      "xyz_mm": [
+        640,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_21",
+      "xyz_mm": [
+        680,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_1_M4_22",
+      "xyz_mm": [
+        720,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/G05_Rail_CPC_880.stp",
+      "oznaka": "G05_Sina_2",
+      "xyz_mm": [
+        760,
+        10,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_01",
+      "xyz_mm": [
+        780,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_02",
+      "xyz_mm": [
+        820,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_03",
+      "xyz_mm": [
+        860,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_04",
+      "xyz_mm": [
+        900,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_05",
+      "xyz_mm": [
+        940,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_06",
+      "xyz_mm": [
+        980,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_07",
+      "xyz_mm": [
+        1020,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_08",
+      "xyz_mm": [
+        1060,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_09",
+      "xyz_mm": [
+        1100,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_10",
+      "xyz_mm": [
+        1140,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_11",
+      "xyz_mm": [
+        1180,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_12",
+      "xyz_mm": [
+        1220,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_13",
+      "xyz_mm": [
+        1260,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_14",
+      "xyz_mm": [
+        1300,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_15",
+      "xyz_mm": [
+        1340,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_16",
+      "xyz_mm": [
+        1380,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_17",
+      "xyz_mm": [
+        1420,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_18",
+      "xyz_mm": [
+        1460,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_19",
+      "xyz_mm": [
+        1500,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_20",
+      "xyz_mm": [
+        1540,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_21",
+      "xyz_mm": [
+        1580,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M4x10_Screw.stp",
+      "oznaka": "G05_2_M4_22",
+      "xyz_mm": [
+        1620,
+        14,
+        0
+      ]
+    },
+    {
+      "step": "Parts/G04_Stop.stp",
+      "oznaka": "G04_Granicnik_1",
+      "xyz_mm": [
+        -150,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "G04_1_M5_1",
+      "xyz_mm": [
+        -150,
+        37,
+        -8
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "G04_1_M5_2",
+      "xyz_mm": [
+        -150,
+        37,
+        8
+      ]
+    },
+    {
+      "step": "Parts/G04_Stop.stp",
+      "oznaka": "G04_Granicnik_2",
+      "xyz_mm": [
+        750,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "G04_2_M5_1",
+      "xyz_mm": [
+        750,
+        37,
+        -8
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "G04_2_M5_2",
+      "xyz_mm": [
+        750,
+        37,
+        8
+      ]
+    },
+    {
+      "step": "Parts/G04_Stop.stp",
+      "oznaka": "G04_Granicnik_3",
+      "xyz_mm": [
+        1650,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "G04_3_M5_1",
+      "xyz_mm": [
+        1650,
+        37,
+        -8
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "G04_3_M5_2",
+      "xyz_mm": [
+        1650,
+        37,
+        8
+      ]
+    },
+    {
+      "step": "Parts/12WN-SU-ZU-block.STEP",
+      "oznaka": "DC01_MR12WN",
+      "xyz_mm": [
+        50,
+        10,
+        0
+      ]
+    },
+    {
+      "step": "Parts/HK1200MW_CPC_MR12W_REF.step",
+      "oznaka": "DC01_HK1200MW_REF",
+      "xyz_mm": [
+        -40,
+        10,
+        0
+      ]
+    },
+    {
+      "step": "Parts/N01_Plate.stp",
+      "oznaka": "DC01_N01_Plate",
+      "xyz_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/N02_Zadnja_polutka.stp",
+      "oznaka": "DC01_N02_Zadnja_polutka",
+      "xyz_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/N03_Prednja_polutka.stp",
+      "oznaka": "DC01_N03_Prednja_polutka",
+      "xyz_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_CPC_M3_1",
+      "xyz_mm": [
+        7.5,
+        31,
+        14
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_CPC_M3_2",
+      "xyz_mm": [
+        -7.5,
+        31,
+        14
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_CPC_M3_3",
+      "xyz_mm": [
+        -7.5,
+        31,
+        -14
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_CPC_M3_4",
+      "xyz_mm": [
+        7.5,
+        31,
+        -14
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_HK_M3_1",
+      "xyz_mm": [
+        -33.5,
+        31,
+        15
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_HK_M3_2",
+      "xyz_mm": [
+        -46.5,
+        31,
+        15
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_HK_M3_3",
+      "xyz_mm": [
+        -46.5,
+        31,
+        -15
+      ]
+    },
+    {
+      "step": "Parts/V_M3x10_Screw.stp",
+      "oznaka": "DC01_HK_M3_4",
+      "xyz_mm": [
+        -33.5,
+        31,
+        -15
+      ]
+    },
+    {
+      "step": "Parts/V_M5x16_Screw.stp",
+      "oznaka": "DC01_Zad_M5_1",
+      "xyz_mm": [
+        -23.5,
+        24,
+        -40
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "DC01_Pre_M5_1",
+      "xyz_mm": [
+        -23.5,
+        77,
+        -40
+      ]
+    },
+    {
+      "step": "Parts/V_M5x16_Screw.stp",
+      "oznaka": "DC01_Zad_M5_2",
+      "xyz_mm": [
+        23.5,
+        24,
+        -40
+      ]
+    },
+    {
+      "step": "Parts/V_M5x35_Screw.stp",
+      "oznaka": "DC01_Pre_M5_2",
+      "xyz_mm": [
+        23.5,
+        77,
+        -40
+      ]
+    },
+    {
+      "step": "Parts/01_BLOKER.stp",
+      "oznaka": "DC01_01_BLOKER",
+      "xyz_mm": [
+        0,
+        54,
+        -505
+      ]
+    },
+    {
+      "step": "Parts/02_Osovina_D6.stp",
+      "oznaka": "DC01_02_Osovina_D6",
+      "xyz_mm": [
+        0,
+        54,
+        -505
+      ]
+    },
+    {
+      "step": "Parts/03_SEDISTE.stp",
+      "oznaka": "DC01_03_SEDISTE",
+      "xyz_mm": [
+        0,
+        54,
+        -505
+      ]
+    },
+    {
+      "step": "Parts/04_VODJICA.stp",
+      "oznaka": "DC01_04_VODJICA",
+      "xyz_mm": [
+        0,
+        54,
+        -505
+      ]
+    },
+    {
+      "step": "Parts/05_O_RING_2118.stp",
+      "oznaka": "DC01_05_O_RING_2118",
+      "xyz_mm": [
+        0,
+        54,
+        -505
+      ]
+    },
+    {
+      "step": "Parts/U01_Cev_32x1p5.stp",
+      "oznaka": "DC01_U01_Cev_32x1p5",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U02_T_komad_32.stp",
+      "oznaka": "DC01_U02_T_komad_32",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U03_Privod_REF.stp",
+      "oznaka": "DC01_U03_Privod_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U04_Kuciste.stp",
+      "oznaka": "DC01_U04_Kuciste",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U05_Zaptivka_REF.stp",
+      "oznaka": "DC01_U05_Zaptivka_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U06_Vodjica_REF.stp",
+      "oznaka": "DC01_U06_Vodjica_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U07_Nosac_cilindra.stp",
+      "oznaka": "DC01_U07_Nosac_cilindra",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U08_Caura_REF.stp",
+      "oznaka": "DC01_U08_Caura_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U09_Navrtka_SW17.stp",
+      "oznaka": "DC01_U09_Navrtka_SW17",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U10_Spojnica_REF.stp",
+      "oznaka": "DC01_U10_Spojnica_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U11_Klipnjaca_REF.stp",
+      "oznaka": "DC01_U11_Klipnjaca_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U12_Cilindar_REF.stp",
+      "oznaka": "DC01_U12_Cilindar_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U13_Pneumatika_REF.stp",
+      "oznaka": "DC01_U13_Pneumatika_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    },
+    {
+      "step": "Parts/U14_Pneumatika_REF.stp",
+      "oznaka": "DC01_U14_Pneumatika_REF",
+      "xyz_mm": [
+        0.0,
+        54.0,
+        0.0
+      ]
+    }
+  ]
+}

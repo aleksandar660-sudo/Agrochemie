@@ -1,0 +1,34 @@
+﻿Poz.;Naziv;Kom. u CAD-u;Materijal / izvor;Napomena;STEP datoteka
+G01;Profil 100 × 60 × 2, L = 1.880;1;AISI 316;Zavareni sklop • probni presek;Parts/G01_Greda.stp
+G02;Krajnja ploča 100 × 60 × 10;2;AISI 316;4 × M8 po strani • spoj otvoren;Parts/G02_EndPlate.stp
+G03;Obrađena letva 1.840 × 40 × 10;1;AISI 316;44 × M4 i 6 × M5;Parts/G03_Letva.stp
+G04;Graničnik 16 × 27 × 28;3;AISI 316;Srednji je dvostran;Parts/G04_Stop.stp
+G05;Šina MR12W, L = 880;2;CPC • kaljeni inox;Posebna dužina • 20 / 40 / 20;Parts/G05_Rail_CPC_880.stp
+K01;Kolica CPC MR12WN SU;6;CPC • kaljeni inox;Ulazni STEP za SU/ZU • poručiti SU;Parts/12WN-SU-ZU-block.STEP
+K02;Ručna stega HK1200MW;6;Zimmer • po katalogu;REF • pribaviti original ili uzorak;Parts/HK1200MW_CPC_MR12W_REF.step
+N01;Ploča nosača 85 × 74 × 7;6;AISI 316;8 × Ø3,4 i 2 × Ø5,5;Parts/N01_Plate.stp
+N02;Zadnja polutka obujmice;6;AISI 316;2 × M5 kroz • otvor u paru;Parts/N02_Zadnja_polutka.stp
+N03;Prednja polutka obujmice;6;AISI 316;2 × Ø5,5 • otvor u paru;Parts/N03_Prednja_polutka.stp
+V01;Vijak M3 × 10, imbus 2,5;48;A4 • predlog;Kolica i stege • potvrditi klasu;Parts/V_M3x10_Screw.stp
+V02;Vijak M4 × 10, imbus 3;44;A4 • predlog;Šine • potvrditi klasu;Parts/V_M4x10_Screw.stp
+V03;Vijak M5 × 16, imbus 4;12;A4 • predlog;Zadnja polutka • potvrditi klasu;Parts/V_M5x16_Screw.stp
+V04;Vijak M5 × 35, imbus 4;18;A4 • predlog;12 za obujmice i 6 za graničnike;Parts/V_M5x35_Screw.stp
+01;Bloker Ø30;6;AISI 316;R03 • slepi spoj M4;Parts/01_BLOKER.stp
+02;Osovina Ø6 sa ramenom;6;AISI 316;R03 • produžen prav deo;Parts/02_Osovina_D6.stp
+03;Sedište Ø32;6;AISI 316;R03 • predviđeno zavarivanje;Parts/03_SEDISTE.stp
+04;Donja vođica Ø28;6;Polimer • potvrditi;R03 • proveriti osiguranje;Parts/04_VODJICA.stp
+05;O-ring 2118, 21,89 × 2,62;6;Elastomer • potvrditi;R03 • izbor po formulaciji i pranju;Parts/05_O_RING_2118.stp
+U01;Dozirna cev Ø32 × 1,5 × 513;6;AISI 316;Nastavak na sedište R03;Parts/U01_Cev_32x1p5.stp
+U02;T-komad Ø32 / Ø29;6;AISI 316;Razraditi spoj i obradu vara;Parts/U02_T_komad_32.stp
+U03;Priključak proizvoda Ø50,5;6;AISI 316;REF • standard spoja otvoren;Parts/U03_Privod_REF.stp
+U04;Kućište zaptivke Ø36;6;AISI 316;Potvrditi spoj i drenažu;Parts/U04_Kuciste.stp
+U05;Zaptivka osovine Ø6 / 12 × 5;6;Elastomer • potvrditi;REF • dinamička zaptivka;Parts/U05_Zaptivka_REF.stp
+U06;Gornja čaura Ø6,2 / 12 × 5;6;Polimer • potvrditi;REF • uskladiti sa vođicom;Parts/U06_Vodjica_REF.stp
+U07;Nosač cilindra Ø48 sa prozorima;6;AISI 316;Definisati vezu i osiguranje;Parts/U07_Nosac_cilindra.stp
+U08;Stezna čaura Ø6;6;Inox • predlog;REF • izabrati izvedbu i proreze;Parts/U08_Caura_REF.stp
+U09;Navrtka za ključ 17;6;Inox • predlog;Upariti sa čaurom i spojnicom;Parts/U09_Navrtka_SW17.stp
+U10;Spojnica Ø18;6;Inox • predlog;REF • provera aksijalne sile;Parts/U10_Spojnica_REF.stp
+U11;Klipnjača Ø12;6;Prema cilindru;REF • sastavni deo U12;Parts/U11_Klipnjaca_REF.stp
+U12;Pneumatski cilindar, hod 10;6;Prema proizvođaču;REF • izbor prema pritisku i sili;Parts/U12_Cilindar_REF.stp
+U13;Pneumatski priključak A;6;Prema proizvođaču;REF • gabarit Ø12;Parts/U13_Pneumatika_REF.stp
+U14;Pneumatski priključak B;6;Prema proizvođaču;REF • gabarit Ø12;Parts/U14_Pneumatika_REF.stp

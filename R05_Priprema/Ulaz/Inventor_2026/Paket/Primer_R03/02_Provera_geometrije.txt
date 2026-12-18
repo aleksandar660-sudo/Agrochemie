@@ -1,0 +1,30 @@
+﻿DC-001  /  R03     OMNI PROJEKT     18.12.2026.
+GEOMETRIJSKA PROVERA PRE POKRETANJA INVENTORA
+
+Račun je izveden nezavisno u Open Cascade / CadQuery. Korišćeni su ulazni STEP-ovi, nizovi iz preseka i početne mere iz iLogic koda. 
+Provere teksta u poslednja dva reda su statičke. Ovo nije rezultat rada u Inventoru.
+
+01. OK   Izvor ostao identičan  DC-001_Donji_sklop_R03.pdf  
+02. OK   Izvor ostao identičan  02_OSOVINA_DETALJ.stp  
+03. OK   Izvor ostao identičan  01_BLOKER.stp  
+04. OK   Ulazni modeli su po jedno validno telo  
+05. OK   Rotirani spoljašnji profil sa četiri luka  
+06. OK   Tri rekonstrukcije su validne  
+07. OK   Osovina • simetrična razlika zapremina manja od 0,001 mm³  0,000000 mm³
+08. OK   Bloker sa prikazom navoja kao u STEP-u • simetrična razlika zapremina manja od 0,001 mm³  0,000000 mm³
+09. OK   Nominalni STEP položaj bez zapreminskog preseka  
+10. OK   Zapremina probnog blokera sa prikazom rupe Ø3,30  4975,217253 mm³
+11. OK   Zapremina probnog detalja osovine  1410,038675 mm³
+12. OK   Preklapanje prikaza Ø4 i Ø3,30 samo u zoni navoja  Od 3,50 do 8,50 mm od čela B. 19,529711 mm³.
+13. OK   Izvan zone navojnog spoja nema preklapanja  
+14. OK   Nominalni prečnički zazor centriranja 0,02 mm  
+15. OK   Prostor za izlaz navoja 1,00 mm  
+16. OK   Rastojanje do kraja ciljne dubine punog navoja 0,50 mm  
+17. OK   Preostalo dno pri pretpostavljenih 118°  2,008580 mm
+18. OK   Probna promena dužine osovine za 1 mm čuva geometriju spoja  
+19. OK   Probna dubina centriranja 3,60 daje navoj 5,40 i bušenje 7,90 mm od stepenika  
+20. OK   U pravilu postoje pozivi za oba navoja i povezane oznake  
+21. OK   Tekst pravila nema naredbe za brisanje ili otvaranje izvornog dokumenta  
+
+Na probnoj instalaciji ostaju kompajliranje i izvršavanje iLogic pravila, provera lokalnih tabela, upisa IPT, povezanih oznaka i ponovnog otvaranja.
+Ovaj izveštaj nije odobrenje za izradu. Nisu modelovani bokovi navoja.

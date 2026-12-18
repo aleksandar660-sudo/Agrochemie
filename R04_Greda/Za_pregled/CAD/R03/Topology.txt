@@ -1,0 +1,28 @@
+R03\01_BLOKER.stp
+  PASS #1781 '01_BLOKER' V/E/F=82/164/84 genus=0 volume=4953.14364 mm3
+  PASS 1 solids, summed signed volume 4953.14364 mm3; references, loops, incidence, orientation and sampled edge geometry
+R03\02_OSOVINA_DETALJ.stp
+  PASS #660 '02_OSOVINA_DETALJ' V/E/F=30/60/32 genus=0 volume=1410.03867 mm3
+  PASS 1 solids, summed signed volume 1410.03867 mm3; references, loops, incidence, orientation and sampled edge geometry
+R03\03_SEDISTE.stp
+  PASS #951 '03_SEDISTE' V/E/F=44/88/44 genus=1 volume=9902.91789 mm3
+  PASS 1 solids, summed signed volume 9902.91789 mm3; references, loops, incidence, orientation and sampled edge geometry
+R03\04_VODJICA.stp
+  PASS #1208 '04_VODJICA' V/E/F=48/108/54 genus=4 volume=1348.61504 mm3
+  PASS 1 solids, summed signed volume 1348.61504 mm3; references, loops, incidence, orientation and sampled edge geometry
+R03\05_O_RING_2118.stp
+  PASS #372 '05_O_RING_2118' V/E/F=16/32/16 genus=1 volume=415.13146 mm3
+  PASS 1 solids, summed signed volume 415.13146 mm3; references, loops, incidence, orientation and sampled edge geometry
+R03\DC-001_Donji_sklop_R03.stp
+  PASS #1781 '01_BLOKER' V/E/F=82/164/84 genus=0 volume=4953.14364 mm3
+  PASS #2427 '02_OSOVINA_DETALJ' V/E/F=30/60/32 genus=0 volume=1410.03867 mm3
+  PASS #3364 '03_SEDISTE' V/E/F=44/88/44 genus=1 volume=9902.91789 mm3
+  PASS #4558 '04_VODJICA' V/E/F=48/108/54 genus=4 volume=1348.61504 mm3
+  PASS #4916 '05_O_RING_2118' V/E/F=16/32/16 genus=1 volume=415.13146 mm3
+  PASS 5 solids, summed signed volume 18029.84670 mm3; references, loops, incidence, orientation and sampled edge geometry
+R03\DC-001_Zatvoreno_bez_prstena_R03.stp
+  PASS #1781 '01_BLOKER' V/E/F=82/164/84 genus=0 volume=4953.14364 mm3
+  PASS #2427 '02_OSOVINA_DETALJ' V/E/F=30/60/32 genus=0 volume=1410.03867 mm3
+  PASS #3364 '03_SEDISTE' V/E/F=44/88/44 genus=1 volume=9902.91789 mm3
+  PASS #4558 '04_VODJICA' V/E/F=48/108/54 genus=4 volume=1348.61504 mm3
+  PASS 4 solids, summed signed volume 17614.71524 mm3; references, loops, incidence, orientation and sampled edge geometry

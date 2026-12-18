@@ -1,0 +1,90 @@
+OMNI PROJEKT   /   AGRO-CHEMIE   /   DC-001   /   R04   /   17.12.2026.
+GREDA SA ŠEST PODESIVIH DOZIRNIH CEVI
+Radni model za mašinski pregled. Pre izdavanja za izradu potrebna je verifikacija.
+
+KAKO POGLEDATI SKLOP
+1. Otvoriti DC001_Greda_Izvestaj_R04.pdf. Na listovima 3–4 su nosač,
+   rastavljanje i kote spojeva. List 5 prikazuje promenu formata, list 6
+   proračun, a listovi 7–8 otvorene provere i sastavnicu.
+2. DC001_Pregled_R04.html je nezavisan lokalni 3D prikaz. Otvoriti preuzetu
+   kopiju u pregledaču koji podržava WebGL 2. Prevlačenje rotira, točkić
+   uvećava, Shift sa prevlačenjem pomera. Klik na deo prikazuje njegovu oznaku.
+   Izabrati Nosač ili Rastavljeno, pa ukloniti oznaku Cev i glava da se vidi
+   šema vijaka. U prikazu cele grede izabrati DC01–DC06 i povući klizač X.
+   Izmene u pregledu su privremene. Prikaz je aproksimacija površina i ne
+   računa kolizije uživo. U slučaju problema koristiti PDF i Prikazi.
+3. DC001_Greda_6_R04.stp je osnovni AP214 sklop za uvoz u CAD, u milimetrima.
+   Sadrži 275 imenovanih instanci. Nazivi DC01_ do DC06_ grupišu po 36
+   delova jednog mesta. Dodatnih 59 delova pripada gredi. Svih šest mesta
+   deli iste definicije delova. Ponovljena geometrija uvozom može ostati
+   instancirana ili se pretvoriti u odvojena tela, zavisno od prevodioca.
+4. Sastavnica_R04.csv sadrži 33 pozicije. Putanje u poslednjoj koloni su
+   relativne prema direktorijumu CAD. Stavke U11 i U12 se nabavljaju zajedno.
+   Proračunska masa creva i proizvoda nije materijal za naručivanje.
+
+PROVERA U INVENTORU
+Sačuvati original i uvesti STEP kao sklop sa konverzijom modela u novom
+radnom direktorijumu. Proveriti izveštaj prevodioca, jedinice i broj solidnih
+tela. Ako se struktura ne prevede dobro, uvesti CAD/DC001_Greda_6_Flat_R04.stp.
+To je rezervna varijanta sa 275 tela već postavljenih u globalne koordinate.
+Proveriti L = 1.900, X = 200 / 500 / 800 / 1.100 / 1.400 / 1.700, sve Y = 54.
+Proveriti vrhove u otvorenom položaju Z = −515 i vrhove priključaka Z = 282.
+Za pregled jedne stanice koristiti CAD/DC001_Stanica_R04.stp.
+CAD/DC001_Stanica_Rastavljeno_R04.stp razdvaja vezu nosača u smeru Y.
+STEP prenosi geometriju i položaje. Nema Inventor istoriju operacija,
+zavisnosti, vezu sa konfiguratorom ni kinematička ograničenja. Za ručnu
+simulaciju po X tretirati 36 elemenata istog prefiksa kao grupu. Uvoz u
+Inventor nije izvršen u okruženju za generisanje.
+
+ŠTA JE ZADRŽANO I ŠTA JE PREDLOG
+R03 je predstavljao donji kraj, bez kompletne cevi i bez gornjeg pogona.
+Zadržani su bloker, sedište, vođica i prsten R03. Osovina je dobila produženi
+pravi deo Ø6 do spojnice. Nisu promenjeni rame i donji slepi spoj. Ventil
+je prikazan otvoren 10 mm. Mera 450 ide od donjeg lica obujmice do dna
+zatvorenog blokera. Cev Ø32 × 1,5 iz R03 je radna osnova obujmice.
+Pri dužini kanistera po visini 420 potvrditi svetli otvor Ø48 i oblik dna.
+
+Ploča spaja komercijalne elemente na međuosnom rastojanju 40, umesto 35 iz
+probnog sklopa dobavljačkih geometrija. To povećava razmak tela na 8,15 mm
+prema kataloškim merama. Ravni naleganja su nominalno jednake. Podesiti
+odstojnik samo ako merenje pokaže razliku. Za levi i desni kraj po jedna
+šinska grupa, bez prelaska preko razmaka 20. Zasebni graničnici deluju na
+ploču, srednji radi sa obe strane. Predlog gravure je u izveštaju.
+
+Cilindar, stezna čaura, pneumatski priključci, dinamička zaptivka i spoj
+dovoda su prostorni predlog. Stvarni pogon, pritisci i hemija otvoreni.
+Gornji spojevi traže razradu. Ostaje da se dokažu aksijalno zadržavanje
+vođice, zaštita od proklizavanja cevi i osovine, zaptivanje i pranje.
+Greda ima probni zid 2 mm, proračun obuhvata i 3 mm. Zadati dozvoljeni ugib.
+U ponudi 181e/26 osnovna su 4 mesta uz proširenje na 6. R04 prikazuje
+6 mehaničkih mesta. Broj istovremenih protoka potvrditi odvojeno.
+Uskladiti odstupanje CPC / Zimmer od INA ili SKF iz ponude pre porudžbine.
+
+SADRŽAJ
+Prikazi       PNG iz modela, uključujući trueiso, front, side, top, holder,
+              exploded i full_exploded. Pogledi i boje služe identifikaciji.
+Proracun      Masa, težišta, proračun po scenarijima, montaža kupljenih
+              elemenata, varijante rastera, provere položaja i kolizija.
+CAD/Parts     Pojedinačni STEP modeli u lokalnim koordinatama.
+CAD/Ulaz      Originalni dostavljeni katalozi, STEP modeli i uputstvo.
+CAD/R03       Nepromenjeni donji sklop prethodne revizije sa PDF presecima.
+CAD/Varijante Primeri rasporeda P200 i P310 sa istim hardverom. P200 je
+              samo za užu ambalažu. Alternativni profil zida 3 je zaseban
+              deo. U glavnom sklopu ugrađen je samo profil zida 2.
+CAD           Izvori i uputstvo OBNOVA.txt, raspored svake instance i
+              rezervni STEP sklopovi. Izvorni materijal nije komercijalna ponuda.
+
+ŠTA PROVERITI NA PRVOM UZORKU
+• Uskladiti tip šine, visinu i otvoreni položaj prave HK1200MW. Priložena
+  stega je zamenski model prema crtežu. Proveriti zajedničku bazu na gredi.
+• Proveriti 78 parova označenih VENDOR_REVIEW u Proracun/candidate_pairs.csv
+  za osnovni položaj. Nominalni preseci pregledani su po katalogu i STEP-u.
+  Uzorkovanje ne isključuje male prodore, grešku u tolerancijama ili sudar
+  usled kretanja. Proveriti ulaz i izlaz vijaka, alat i mazanje.
+• Izmeriti sile punih creva, težište i ugib pri ubrzavanju. Na realnom
+  materijalu proveriti obe stege, naročito trenje mokre cevi i osiguranja.
+• Pregledati promenljive položaje grla, ručke i vođenje na transporteru.
+  Na P300 i stvarnoj širini 300 nema razmaka između susednih kanistera.
+• Potvrditi izolaciju svih energija pri servisu, ponašanje pri gubitku
+  vazduha i zaštitu od pada pri zaustavljanju. Verifikovati probni sklop
+  na bezbednom testnom medijumu pre rada sa proizvodom.

@@ -1,0 +1,9 @@
+PASS Free seal vs groove, open: tangent to groove floor
+PASS Nominal metal profiles: 101 positions, 0 to 10 mm, centered rod. Seat contact at lift 0.
+PASS Free seal clears seat when open. First touch at axial distance 0.7354 mm from stop. No elastomer simulation.
+PASS Bottom wall 2.0086 mm. Extra tap depth 0.50 mm. Envelope only.
+PASS Guide to boss: 8.5 mm minimum nominal axial gap. Guide seats on lower shoulder. Upper fixation unresolved.
+Tube: 632.246 mm2 | 1.054 m/s at illustrative 40 L/min
+Guide windows: 360.792 mm2 | 1.848 m/s at illustrative 40 L/min
+Throat around plain rod: 351.858 mm2 | 1.895 m/s at illustrative 40 L/min
+These cross sections do not establish valve flow capacity. No production approval.

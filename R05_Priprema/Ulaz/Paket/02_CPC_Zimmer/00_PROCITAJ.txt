@@ -1,0 +1,44 @@
+OMNI PROJEKT  /  AGRO-CHEMIE  /  181e-26
+KOMPONENTE NOSAČA DOZIRNIH CEVI  |  sve mere u mm
+
+Otvori 01_Sklop/MR12WN_HK1200MW_REF_110mm.step za probni sklop.
+Tri zasebna tela su CPC šina od 110 mm, kolica MR12WN i zamenska stega HK1200MW.
+Za šest mesta koristiti po jedna kolica i jednu stegu na zajedničkoj ploči po mestu.
+Ploča i greda se modeluju odvojeno.
+
+02_Stega/HK1200MW_CPC_MR12W_REF.step
+Referentni model izrađen prema Zimmerovom crtežu i CAD konfiguratoru za CPC MR-WN 12.
+Fabrički STEP nije preuzet. Služi za raspored i kontrolu gabarita.
+Telo 19 duž šine × 40 poprečno × 10 visina. Montažna ravan na 14 od baze šine.
+Rupe 4 × M3, dubina 3,5. Modelovane su nominalnim prečnikom bez spirale navoja.
+Raster 13 uzdužno × 30 poprečno. Osa X prati šinu. Y je visina od baze, Z je širina.
+Samostalni model ima centar montažnog rastera na (0, 14, 0).
+Vijak izlazi ka +Z, 10 preko bočne strane. Prečnik glave je 10.
+Osa vijka u modelu je na Y = 11,65 prema H1 od dna kućišta. Predvideti prostor
+iznad ploče i bočno za rukovanje i odvrtanje. Pre izrade potvrditi hod i gabarit.
+Prorez za šinu je pojednostavljen na 24,30 širine sa gornjim zidom na Y = 9,30.
+Čeljusti i unutrašnji mehanizam nisu prikazani. Detalji vijka i ivica su približni.
+Provera sklopa u CAD-u potvrđuje položaj, ne opisuje stvarne zazore ili silu stezanja.
+
+03_CPC
+Pet neizmenjenih STEP datoteka iz prethodnog paketa. MR12WL je duža alternativa.
+Za MR12WN SU koristiti katalošku dužinu 44,7 za raspored. Stariji STEP ima 44,4.
+U probnom sklopu centri su na X = -50 (kolica) i -85 (stega). Razmak osa od 35
+je predlog koji daje 3,3 između tela u STEP-u, odnosno 3,15 prema katalogu.
+
+PREDLOG ZA PRENOS U MODEL GREDE
+Greda 1900. Šest polja od 300 sa po 50 na krajevima. Ose pri centralnom grlu
+X = 200, 500, 800, 1100, 1400, 1700 od levog kraja. Proveriti pomak grla.
+Dve odvojene MR12W po 880, X = 60–940 i 960–1840, po tri kolica.
+Dužina 110 u probnom sklopu služi samo za pregled. Za šinu 880 ponoviti rupe
+na koraku 40, po 20 od krajeva, 22 rupe po šini. Ne skalirati profil.
+CPC je predlog za modelovanje. Ponuda na strani 24 navodi INA ili SKF.
+
+04_Katalozi
+Zimmer, strana 2, tehnički crtež HK1200MW za CPC MR-WN 12
+https://www.zimmer-group.com/swk-datasheet/CPC-MR-WMRU-W-12-MR-WN-HK1200MW-EN.pdf
+CPC, strane PDF-a 16 i 22, dužine i montažne mere
+https://chieftek.com/wp-content/uploads/2025/12/MR_en.pdf
+Konfiguracija proizvođača
+https://www.zimmer-group.com/en/products/components/clamping-and-braking-technology/clamping-and-braking-elements/series-minihk/products/hk1200mw?tx_avzimmer_product%5Bvariant%5D=1359615&cHash=8985bdbd1da6fc11733fa57dec221eb78ba57462ffd8032a2aa685b10cc57b43
+https://zimmergroup-embedded.partcommunity.com?catalog=zimmergroup&part=HK1200MW-CPCMR-W%28MRU-W%29-MR-WN-12&varset=%7BARTIKEL%3DHK1200MW%7D%2C%7BADAPTERPLA%3D%7D%2C%7BSCHIENHERS%3DCPC%7D%2C%7BSCHIENTYP%3DMR-W%28MRU-W%29%7D%2C%7BGROESSE%3D12%7D%2C%7BWAGENTYP%3DMR-WN%7D&languageIso=en

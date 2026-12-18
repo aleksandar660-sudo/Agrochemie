@@ -1,0 +1,219 @@
+' DC-001 R07 | Pilot PG | Autodesk Inventor 2026
+' External iLogic rule. All input in mm. Numeric Inventor API lengths in cm.
+Class ThisRule
+    Private inv As Inventor.Application
+    Private tg As Inventor.TransientGeometry
+    Private folder As String
+    Private journal As String
+    Private pieceTemplate As String
+    Private asm As Inventor.AssemblyDocument
+    Private ac As Inventor.AssemblyComponentDefinition
+    Private Const job As String = "DC-001 R07 PG REF | KONCEPT - NIJE ZA IZRADU"
+    Private Const plateTop As Double = 1590
+    Private Const dropK As Double = 390
+    Private Const reachE As Double = 220
+    Private Const startD As Double = 500
+
+    Sub Main()
+        Try
+            inv = ThisApplication
+            tg = inv.TransientGeometry
+            Dim root As String = inv.DesignProjectManager.ActiveDesignProject.WorkspacePath
+            If String.IsNullOrWhiteSpace(root) OrElse Not System.IO.Directory.Exists(root) Then Throw New Exception("Izaberi lokalni Inventor projekat sa radnim folderom.")
+            folder = System.IO.Path.Combine(root,"PG_R07_" & Now.ToString("yyyyMMdd_HHmmss") & "_" & Guid.NewGuid().ToString("N").Substring(0,8))
+            If System.IO.Directory.Exists(folder) Then Throw New Exception("Zauzet izlaz.")
+            System.IO.Directory.CreateDirectory(folder)
+            journal = FileAt("PROVERA.txt")
+            Record(job)
+            Record(inv.SoftwareVersion.DisplayName & " | " & inv.SoftwareVersion.BuildIdentifier)
+            If inv.SoftwareVersion.Major <> 30 Then Throw New Exception("Ciljna verzija je Inventor 2026.")
+            If startD < -10 OrElse startD > 510 OrElse plateTop < 1542.5 OrElse reachE < 220 OrElse dropK < plateTop + 107 - 1327 Then Throw New Exception("Probne bazne kote izvan proverenog prostora.")
+            pieceTemplate = TemplateFor(Inventor.DocumentTypeEnum.kPartDocumentObject)
+            Dim asmTemplate As String = TemplateFor(Inventor.DocumentTypeEnum.kAssemblyDocumentObject)
+            Dim yoke0 As Double = plateTop - 20 - 852.5
+            Dim shaftH As Double = 1837 + dropK - yoke0 + 78
+            MakePart("R03P_REF",1610,340,20,56,205,280,1200)
+            MakePart("Z02_Blok_REF",90,86,80,16,45,43)
+            MakePart("Z02_Profil_REF",510,76,80)
+            MakePart("Z08_REF",90,86,80,50,45,43)
+            MakePart("Z01_REF",0,0,shaftH)
+            MakePart("Z03_Glava_REF",82,reachE-108,76,50,41,42)
+            MakePart("Z03_Krak_REF",98,15,dropK+108)
+            MakePart("Z03_Usna_REF",98,60,12)
+            MakePart("Z03_Papuca_REF",98,60,20)
+            Record("Sklapanje PG")
+            asm = CType(inv.Documents.Add(Inventor.DocumentTypeEnum.kAssemblyDocumentObject,asmTemplate,True),Inventor.AssemblyDocument)
+            asm.UnitsOfMeasure.LengthUnits = Inventor.UnitsTypeEnum.kMillimeterLengthUnits
+            ac = asm.ComponentDefinition
+            If ac.Occurrences.Count <> 0 Then Throw New Exception("Potreban je prazan IAM sablon.")
+            Dim pars As Inventor.UserParameters = ac.Parameters.UserParameters
+            Dim mm As Inventor.UnitsTypeEnum = Inventor.UnitsTypeEnum.kMillimeterLengthUnits
+            Dim drive As Inventor.UserParameter = pars.AddByValue("PG_spust",startD/10,mm)
+            pars.AddByValue("PG_ploca",plateTop/10,mm)
+            pars.AddByValue("PG_visina",dropK/10,mm)
+            pars.AddByValue("PG_doseg",reachE/10,mm)
+            pars.AddByExpression("PG_sina","1837 mm - PG_spust",mm)
+            pars.AddByExpression("PG_prihvat","PG_sina + PG_visina",mm)
+            pars.AddByExpression("PG_zadnji","PG_doseg - 135 mm",mm)
+            pars.AddByExpression("PG_jaram","PG_ploca - 20 mm - 8525 mm / 10 - PG_spust",mm)
+            Dim yokeZ As String = "PG_jaram - 40 mm"
+            Place("R03P_REF","01","145 mm","-280 mm","PG_ploca - 20 mm")
+            Dim middle As Inventor.ComponentOccurrence = Place("Z02_Blok_REF","01","905 mm","-43 mm",yokeZ)
+            For Each side As Integer In New Integer(){-1,1}
+                Dim x As Integer = 950 + side*600
+                Dim tag As String = If(side < 0,"L","D")
+                Place("Z02_Profil_REF",tag,If(side < 0,"395 mm","995 mm"),"-38 mm",yokeZ)
+                Place("Z08_REF",tag,(x-45).ToString() & " mm","-43 mm",yokeZ)
+                Place("Z01_REF",tag,x.ToString() & " mm","0 mm",yokeZ)
+                Place("Z03_Glava_REF",tag,(x-41).ToString() & " mm","-42 mm","PG_prihvat - 38 mm")
+                Place("Z03_Krak_REF",tag,(x-49).ToString() & " mm","PG_zadnji - 15 mm","PG_sina - 70 mm")
+                Place("Z03_Usna_REF",tag,(x-49).ToString() & " mm","PG_zadnji","PG_sina + 50 mm")
+                Place("Z03_Papuca_REF",tag,(x-49).ToString() & " mm","PG_zadnji","PG_sina - 70 mm")
+            Next
+            If ac.Occurrences.Count <> 16 OrElse ac.Constraints.Count <> 48 Then Throw New Exception("Proveri broj instanci i veza.")
+            For Each pos As Double In New Double(){-10,0,250,500,510,startD}
+                drive.Value = pos/10
+                If Not asm.Update2(False) Then Throw New Exception("Neuspesno resavanje IAM pri d=" & pos)
+                For Each rel As Inventor.AssemblyConstraint In ac.Constraints
+                    If rel.HealthStatus <> Inventor.HealthStatusEnum.kUpToDateHealth Then Throw New Exception("Veza " & rel.Name & " / " & rel.HealthStatus.ToString())
+                Next
+                Dim measured As Double = middle.Transformation.Translation.Z*10+40
+                If Math.Abs(measured-(yoke0-pos)) > 0.001 Then Throw New Exception("Z jarma odstupa pri d=" & pos)
+                Record("d=" & pos & " mm | osa jarma=" & measured & " mm | 48 veza OK")
+            Next
+            ac.BOM.StructuredViewEnabled = True
+            asm.SaveAs(FileAt("DC001_PG_R07_REF.iam"),False)
+            inv.ActiveView.Fit()
+            Record("IPT i IAM sacuvani. Otvoriti i proveriti posle zatvaranja.")
+            Try
+                DrawingPilot()
+            Catch drawingFailure As Exception
+                Record("Crtez nije zavrsen. " & drawingFailure.Message)
+            End Try
+            Record("Provereni su odabrani polozaji jarma. Kolizije, navoji, crtez i proizvodne mere su otvoreni.")
+        Catch failure As Exception
+            If Not String.IsNullOrEmpty(journal) Then Record("PREKINUTO | " & failure.ToString())
+            Throw
+        End Try
+    End Sub
+
+    Function FileAt(ByVal leaf As String) As String
+        Return System.IO.Path.Combine(folder,leaf)
+    End Function
+
+    Sub Record(ByVal value As String)
+        System.IO.File.AppendAllText(journal,value & vbCrLf,System.Text.Encoding.UTF8)
+    End Sub
+
+    Function TemplateFor(ByVal kind As Inventor.DocumentTypeEnum) As String
+        Dim result As String = inv.FileManager.GetTemplateFile(kind,Inventor.SystemOfMeasureEnum.kMetricSystemOfMeasure,Inventor.DraftingStandardEnum.kISO_DraftingStandard)
+        If Not System.IO.File.Exists(result) Then Throw New Exception("Nedostaje metricki sablon " & kind.ToString())
+        Record("Sablon " & result)
+        Return result
+    End Function
+
+    Function Pt(ByVal x As Double, ByVal y As Double) As Inventor.Point2d
+        Return tg.CreatePoint2d(x/10,y/10)
+    End Function
+
+    Sub Locate(ByVal sk As Inventor.PlanarSketch,ByVal anchor As Inventor.SketchPoint,ByVal mark As Inventor.SketchPoint,ByVal px As String,ByVal py As String,ByVal x As Double,ByVal y As Double)
+        Dim dx As Inventor.TwoPointDistanceDimConstraint = sk.DimensionConstraints.AddTwoPointDistance(anchor,mark,Inventor.DimensionOrientationEnum.kHorizontalDim,Pt(x/2,-12))
+        dx.Parameter.Name = px
+        Dim dy As Inventor.TwoPointDistanceDimConstraint = sk.DimensionConstraints.AddTwoPointDistance(anchor,mark,Inventor.DimensionOrientationEnum.kVerticalDim,Pt(-12,y/2))
+        dy.Parameter.Name = py
+    End Sub
+
+    Sub CircleAt(ByVal sk As Inventor.PlanarSketch,ByVal center As Inventor.SketchPoint,ByVal dia As Double,ByVal param As String)
+        Dim circ As Inventor.SketchCircle = sk.SketchCircles.AddByCenterRadius(center,dia/20)
+        Dim dimDia As Inventor.DiameterDimConstraint = sk.DimensionConstraints.AddDiameter(circ,tg.CreatePoint2d(center.Geometry.X+dia/10,center.Geometry.Y+dia/10))
+        dimDia.Parameter.Name = param
+    End Sub
+
+    Sub MakePart(ByVal key As String,ByVal sx As Double,ByVal sy As Double,ByVal sz As Double,Optional ByVal bore As Double=0,Optional ByVal cx As Double=0,Optional ByVal cy As Double=0,Optional ByVal pitch As Double=0)
+        Record("Deo " & key)
+        Dim doc As Inventor.PartDocument = CType(inv.Documents.Add(Inventor.DocumentTypeEnum.kPartDocumentObject,pieceTemplate,True),Inventor.PartDocument)
+        doc.UnitsOfMeasure.LengthUnits = Inventor.UnitsTypeEnum.kMillimeterLengthUnits
+        Dim pc As Inventor.PartComponentDefinition = doc.ComponentDefinition
+        If pc.SurfaceBodies.Count <> 0 Then Throw New Exception("Sablon IPT vec sadrzi geometriju.")
+        Dim sk As Inventor.PlanarSketch = pc.Sketches.Add(pc.WorkPlanes.Item(3),False)
+        sk.Name = "PG_osnova"
+        Dim origin As Inventor.SketchPoint = CType(sk.AddByProjectingEntity(pc.WorkPoints.Item(1)),Inventor.SketchPoint)
+        If key = "Z01_REF" Then
+            CircleAt(sk,origin,50,"PG_spolja")
+            CircleAt(sk,origin,29.7,"PG_iznutra")
+        Else
+            Dim a As Inventor.SketchLine = sk.SketchLines.AddByTwoPoints(origin,Pt(sx,0))
+            Dim b As Inventor.SketchLine = sk.SketchLines.AddByTwoPoints(a.EndSketchPoint,Pt(sx,sy))
+            Dim c As Inventor.SketchLine = sk.SketchLines.AddByTwoPoints(b.EndSketchPoint,Pt(0,sy))
+            Dim f As Inventor.SketchLine = sk.SketchLines.AddByTwoPoints(c.EndSketchPoint,origin)
+            sk.GeometricConstraints.AddHorizontal(a)
+            sk.GeometricConstraints.AddVertical(b)
+            sk.GeometricConstraints.AddHorizontal(c)
+            sk.GeometricConstraints.AddVertical(f)
+            Locate(sk,origin,b.EndSketchPoint,"PG_sirina","PG_dubina",sx,sy)
+            If bore > 0 Then
+                Dim h As Inventor.SketchPoint = sk.SketchPoints.Add(Pt(cx,cy),True)
+                Locate(sk,origin,h,"PG_x","PG_y",cx,cy)
+                CircleAt(sk,h,bore,"PG_otvor")
+                If pitch > 0 Then
+                    Dim other As Inventor.SketchPoint = sk.SketchPoints.Add(Pt(cx+pitch,cy),True)
+                    sk.GeometricConstraints.AddHorizontalAlign(h,other)
+                    Dim gap As Inventor.TwoPointDistanceDimConstraint = sk.DimensionConstraints.AddTwoPointDistance(h,other,Inventor.DimensionOrientationEnum.kHorizontalDim,Pt(cx+pitch/2,sy+20))
+                    gap.Parameter.Name = "PG_razmak"
+                    CircleAt(sk,other,bore,"PG_otvor_D")
+                    pc.Parameters.Item("PG_otvor_D").Expression = "PG_otvor"
+                    pc.Parameters.Item("PG_x").Expression = "(PG_sirina - PG_razmak) / 2"
+                Else
+                    pc.Parameters.Item("PG_x").Expression = "PG_sirina / 2"
+                    If key <> "Z03_Glava_REF" Then pc.Parameters.Item("PG_y").Expression = "PG_dubina / 2"
+                End If
+            End If
+        End If
+        If Not doc.Update2(False) Then Throw New Exception("Neuspesno azuriranje skice " & key)
+        If sk.ConstraintStatus <> Inventor.ConstraintStatusEnum.kFullyConstrainedConstraintStatus Then Throw New Exception("Proveriti definisanost skice " & key)
+        Dim up As Inventor.UserParameter = pc.Parameters.UserParameters.AddByValue("PG_visina_dela",sz/10,Inventor.UnitsTypeEnum.kMillimeterLengthUnits)
+        Dim exts As Inventor.ExtrudeFeatures = pc.Features.ExtrudeFeatures
+        Dim def As Inventor.ExtrudeDefinition = exts.CreateExtrudeDefinition(sk.Profiles.AddForSolid(),Inventor.PartFeatureOperationEnum.kJoinOperation)
+        def.SetDistanceExtent("PG_visina_dela",Inventor.PartFeatureExtentDirectionEnum.kPositiveExtentDirection)
+        Dim extr As Inventor.ExtrudeFeature = exts.Add(def)
+        extr.Name = "PG_" & key
+        If Not doc.Update2(False) OrElse pc.SurfaceBodies.Count <> 1 Then Throw New Exception("Neuspesno formiranje dela " & key)
+        If Not pc.SurfaceBodies.Item(1).IsSolid Then Throw New Exception("Otvorena povrsina " & key)
+        doc.PropertySets.Item("{32853F0F-3444-11D1-9E93-0060B03C1CA6}").ItemByPropId(5).Value = "DC001_PG_" & key & "_R07"
+        doc.SaveAs(FileAt(key & ".ipt"),False)
+        doc.Close(True)
+    End Sub
+
+    Function Place(ByVal key As String,ByVal tag As String,ByVal xpos As String,ByVal ypos As String,ByVal zpos As String) As Inventor.ComponentOccurrence
+        Dim occ As Inventor.ComponentOccurrence = ac.Occurrences.Add(FileAt(key & ".ipt"),tg.CreateMatrix())
+        occ.Name = key & "_" & tag
+        occ.Grounded = False
+        Dim coordinates() As String = {xpos,ypos,zpos}
+        Dim part As Inventor.PartComponentDefinition = CType(occ.Definition,Inventor.PartComponentDefinition)
+        For i As Integer = 1 To 3
+            Dim plane As Inventor.WorkPlane = ac.WorkPlanes.Item(i)
+            Dim w As Inventor.UnitVector = plane.Plane.Normal
+            Dim sign As Double = If(i=1,w.X,If(i=2,w.Y,w.Z))
+            If Math.Abs(sign) < 0.99999 Then Throw New Exception("Orijentacija radnih ravni je izmenjena.")
+            Dim proxy As Object = Nothing
+            occ.CreateGeometryProxy(part.WorkPlanes.Item(i),proxy)
+            Dim formula As String = coordinates(i-1)
+            If sign < 0 Then formula = "-(" & formula & ")"
+            Dim rel As Inventor.FlushConstraint = ac.Constraints.AddFlushConstraint(plane,proxy,formula)
+            rel.Name = occ.Name & "_baza_" & i.ToString()
+        Next
+        Return occ
+    End Function
+
+    Sub DrawingPilot()
+        Dim tpl As String = TemplateFor(Inventor.DocumentTypeEnum.kDrawingDocumentObject)
+        Dim doc As Inventor.DrawingDocument = CType(inv.Documents.Add(Inventor.DocumentTypeEnum.kDrawingDocumentObject,tpl,True),Inventor.DrawingDocument)
+        Dim sh As Inventor.Sheet = doc.ActiveSheet
+        Dim sc As Double = Math.Min(sh.Width*0.8/170,sh.Height*0.65/240)
+        Dim v As Inventor.DrawingView = sh.DrawingViews.AddBaseView(asm,tg.CreatePoint2d(sh.Width*0.5,sh.Height*0.54),sc,Inventor.ViewOrientationTypeEnum.kFrontViewOrientation,Inventor.DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle)
+        sh.DrawingNotes.GeneralNotes.AddFitted(tg.CreatePoint2d(sh.Width*0.1,sh.Height*0.94),job)
+        doc.Update()
+        doc.SaveAs(FileAt("DC001_PG_R07_REF" & System.IO.Path.GetExtension(tpl)),False)
+        Record("Povezani prednji pogled. Proveriti polozaj u lokalnom okviru.")
+    End Sub
+End Class

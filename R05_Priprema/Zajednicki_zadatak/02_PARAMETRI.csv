@@ -1,0 +1,195 @@
+﻿Grupa;Parametar;Vrednost;Jedinica;Vrsta;Status;Formula_ili_postupak;Zavisne_pozicije;Izvor;Opis_i_provera
+Greda i osa X;G_Duzina;1900;mm;Referentni;Potvrđeno;;G01 G03;R04 • Kontekst_DC01.json / R05 • A1 i D;Ukupna dužina postojeće grede. Globalna nula na levom kraju.
+Greda i osa X;G_Lsine;880;mm;Referentni;Potvrđeno;;G03 G05;R04 • Kontekst_DC01.json / R05 • A1 i D;Dužina svake od dve šine MR12W.
+Greda i osa X;G_Xsina1;60;mm;Referentni;Referenca;;G03 G05;R04 • Kontekst_DC01.json / R05 • A1 i D;Levi kraj prve šine u globalnom X.
+Greda i osa X;G_Xsina2;960;mm;Referentni;Referenca;;G03 G05;R04 • Kontekst_DC01.json / R05 • A1 i D;Levi kraj druge šine u globalnom X.
+Greda i osa X;G_Medjusina;20;mm;Izvedeni;Izračunato;G_Xsina2 − G_Xsina1 − G_Lsine;G03 G05 G04;R04 • Kontekst_DC01.json / R05 • A1 i D;Razmak šina. Ne prevoditi kolica preko prekida.
+Greda i osa X;G_Ysina;10;mm;Referentni;Referenca;;G03 G05 X01 X02;R04 • Kontekst_DC01.json / R05 • A1 i D;Od prednjeg lica grede do baze šine.
+Greda i osa X;G_Zsina;0;mm;Referentni;Referenca;;G05 X01 X02 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Visinska nula na osi šine, pozitivno nagore.
+Greda i osa X;G_XstopL;50;mm;Referentni;Referenca;;G04 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Globalni X ose levog graničnika. Proveriti kontakt sa novom pločom.
+Greda i osa X;G_XstopS;950;mm;Referentni;Referenca;;G04 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Globalni X ose srednjeg graničnika.
+Greda i osa X;G_XstopD;1850;mm;Referentni;Referenca;;G04 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Globalni X ose desnog graničnika.
+Greda i osa X;X_DC01;200;mm;Stanje;Referenca;;N01 X01 X02;R04 • Kontekst_DC01.json / R05 • A1 i D;Početni globalni X stanice. Dodaje se lokalnom X samo pri smeštanju na gredu. Kod zaključane stege je stalan.
+Greda i osa X;X_Korak;300;mm;Referentni;Referenca;;G01 N01 R02;R04 • Kontekst_DC01.json / R05 • A1 i D;Nominalni korak osa za proveru susednog prostora, ne fiksira položaj kolica.
+Greda i osa X;X_CPC_Pomak;50;mm;Referentni;Referenca;;X01;R04 • Kontekst_DC01.json / R05 • A1 i D;Translacija originalnog 12WN-SU-ZU-block.STEP duž X. Centar izvornog rastera je na X = −50 mm.
+Greda i osa X;X_CPC_Centar;0;mm;Referentni;Referenca;;X01 N01 V01;R04 • Kontekst_DC01.json / R05 • A1 i D;Lokalni X centra rastera kolica posle translacije. Ishodište stanice.
+Greda i osa X;X_Razmak;40;mm;Referentni;Referenca;;X01 X02 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Međuosno rastojanje kolica i stege u R04. Zanemariti 35 mm iz ranijeg probnog sklopa.
+Greda i osa X;X_HK_Centar;-40;mm;Izvedeni;Izračunato;X_CPC_Centar − X_Razmak;X02 N01 V02;R04 • Kontekst_DC01.json / R05 • A1 i D;Lokalni centar stege i translacija njenog STEP-a po X.
+Greda i osa X;X_Visina;14;mm;Referentni;Referenca;;X01 X02 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Od baze šine do montažne ravni u Y. Potvrditi koplanarnost na uzorcima.
+Greda i osa X;Y_ploce;24;mm;Izvedeni;Izračunato;G_Ysina + X_Visina;N01 X01 X02;R04 • Kontekst_DC01.json / R05 • A1 i D;Zadnje lice ploče. Oba STEP-a pomeriti po Y za G_Ysina i po Z za G_Zsina.
+Greda i osa X;X_CPC_Px;15;mm;Referentni;Referenca;;X01 V01 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Raster četiri M3 po X. Centri su na X_CPC_Centar ± pola rastera.
+Greda i osa X;X_CPC_Pz;28;mm;Referentni;Referenca;;X01 V01 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Raster četiri M3 po Z. Centri su na G_Zsina ± pola rastera.
+Greda i osa X;X_HK_Px;13;mm;Referentni;Referenca;;X02 V02 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Raster četiri M3 po X. Centri su na X_HK_Centar ± pola rastera.
+Greda i osa X;X_HK_Pz;30;mm;Referentni;Referenca;;X02 V02 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Raster četiri M3 po Z. Centri su na G_Zsina ± pola rastera.
+Greda i osa X;X_CPC_Lmodel;44,4;mm;Referentni;Referenca;;X01;R04 • 12WN-SU-ZU-block.STEP;Polazna dužina tela po STEP-u. Ne skalirati geometriju.
+Greda i osa X;X_CPC_Lkat;44,7;mm;Referentni;Referenca;;X01 X02 N01;CPC_MR.pdf • MR12WN SU;Koristiti veću katalošku dužinu u proveri prostora.
+Greda i osa X;X_HK_Lkat;19;mm;Referentni;Referenca;;X02 N01;Zimmer • HK1200MW • list 2;Dužina duž ose šine. Stega je REF. Obezbediti pristup odozgo.
+Greda i osa X;X_Medjutela;8,15;mm;Izvedeni;Izračunato;X_Razmak − (X_CPC_Lkat + X_HK_Lkat) / 2;X01 X02;R04 • Kontekst_DC01.json / R05 • A1 i D;Nominalni razmak tela po X, bez alata i tolerancija.
+Greda i osa X;Pl_Debljina;7;mm;Upravljački;Probno;;N01 N04 N05 V01 V02;R04 • Kontekst_DC01.json / R05 • A1 i D;Stara vrednost kao početni predlog. Ponovo proveriti krutost, navoje i kontakt sa G04.
+Greda i osa X;Y_Lice;31;mm;Izvedeni;Uslovni proračun;Y_ploce + Pl_Debljina;N01 N04;R04 • Kontekst_DC01.json / R05 • A1 i D;Prednja ravan pune ploče van obrade.
+Greda i osa X;Y_cev;54;mm;Upravljački;Probno;;N04 N05 N06 N08 U01 U02 U03 P01;R04 • Kontekst_DC01.json / R05 • A1 i D;Referenca R04. +Y ka cevi. Povećati koliko je potrebno za slobodnu montažu, vođenje i servis.
+Greda i osa X;Y_Prostor;7;mm;Izvedeni;Uslovni proračun;Y_cev − Cev_D / 2 − Y_Lice;N01 U01;R04 • Kontekst_DC01.json / R05 • A1 i D;Samo razmak između ravni ploče i oboda cevi, pre novog gnezda.
+Greda i osa X;V01_Navoj;M3;oznaka;Referentni;Referenca;;X01 V01 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Četiri vijka. Korak, klasu, stvarnu dubinu i moment usaglasiti sa CPC.
+Greda i osa X;V02_Navoj;M3;oznaka;Referentni;Referenca;;X02 V02 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Četiri vijka. Korak, klasu, stvarnu dubinu i moment usaglasiti sa Zimmer.
+Greda i osa X;V01_Dubina;3,5;mm;Referentni;Referenca;;X01 V01;CPC_MR.pdf • MR12WN SU;Nominalna dubina navoja na kolicima. Proveriti korisnu dubinu.
+Greda i osa X;V02_Dubina;3,5;mm;Referentni;Referenca;;X02 V02;Zimmer • HK1200MW • list 2;Nominalna dubina navoja stege. Proveriti korisnu dubinu.
+Greda i osa X;V01_Duzina;10;mm;Upravljački;Probno;;V01 X01 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Dužina ispod glave iz R04, za preispitivanje.
+Greda i osa X;V02_Duzina;10;mm;Upravljački;Probno;;V02 X02 N01;R04 • Kontekst_DC01.json / R05 • A1 i D;Dužina ispod glave iz R04, za preispitivanje.
+Greda i osa X;V01_Zahvat;3;mm;Izvedeni;Uslovni proračun;V01_Duzina − Pl_Debljina;V01 N01 X01;R04 • Kontekst_DC01.json / R05 • A1 i D;Samo za punu ploču bez upuštanja i podloške. Proveriti zazor do dna i korisne navoje.
+Greda i osa X;V02_Zahvat;3;mm;Izvedeni;Uslovni proračun;V02_Duzina − Pl_Debljina;V02 N01 X02;R04 • Kontekst_DC01.json / R05 • A1 i D;Samo za punu ploču bez upuštanja i podloške. Proveriti zazor do dna i korisne navoje.
+Greda i osa X;V03_Spoj;;oznaka;Upravljački;Zadatak za izbor;;V03 N04 N05 N06 U02 U07;R04 • Kontekst_DC01.json / R05 • A1 i D;Za svaki dodatni spoj definisati nezavisne navojne podatke i pristup. Nijedan vijak ne premošćava klizni spoj.
+Gnezdo i kretanje;Z_oslonac;;mm;Upravljački;Zadatak za izbor;;N01 N04 N05 N06 U02 N08;R05 • A1–A3 i E;Visina stacionarne ravni naleganja N05 u odnosu na G_Zsina. Projektovati. Staro lice obujmice nije baza R05.
+Gnezdo i kretanje;H_rad;450;mm;Upravljački;Probno;;U01 D02 D01 D03 D04 U02 N05 N06 R02;R05 • A2 i odluka za probu H_rad;Samo za probu. Od ravni N05 do dna zatvorenog blokera pri nalegloj glavi. Menja dužinu cevi i osovine, bez promene gornjih veza ili hoda podizača.
+Gnezdo i kretanje;z_glave;0;mm;Stanje;Potvrđeno;;N06 N08 U01 U02 U03 U04 U05 U06 U07 U08 U09 P01 P02 P03 D01 D02 D03 D04 D05;R05 • A1–A3 i E;Pomeraj izvlačive glave od oslonca po +Z. Nula je radno naleganje pod težinom. Slobodno vađenje iznad probnog pomeraja.
+Gnezdo i kretanje;h_blokera;0;mm;Stanje;Potvrđeno;;P01 U08 D02 D01 D05 U09;R05 • A1–A3 i E;Pomeraj unutrašnjeg pogona od zatvorenog položaja. Pozitivno nadole u odnosu na glavu. Ne pomera N08.
+Gnezdo i kretanje;Z_vrh;;mm;Izvedeni;Uslovni proračun;Z_oslonac − H_rad + z_glave − h_blokera;D01 R02;R05 • A1–A3 i E;Trenutna koordinata dna blokera u sistemu stanice. Za proveru sudara dodati poziciju cele grede u mašini.
+Gnezdo i kretanje;Z_signal;2;mm;Kontrolni;Cilj za proveru;;N08 N09;R05 • A1–A3 i E;Cilj pouzdane detekcije najkasnije pri ovom pomeraju, uz tolerancije i prečnik snopa.
+Gnezdo i kretanje;Z_vodjeno;50;mm;Kontrolni;Cilj za proveru;;N04 N06 N07 N08 N09;R05 • A1–A3 i E;Cilj slobodnog vođenog izdizanja od oslonca. Ne postavljati gornji graničnik.
+Gnezdo i kretanje;Z_posleSignala;48;mm;Izvedeni;Uslovni proračun;Z_vodjeno − Z_signal;N04 N06 N08 N09;R05 • A1–A3 i E;Preostali hod do ciljne provere pri signalu na 2 mm, pre odbijanja rezervi.
+Gnezdo i kretanje;LR_Ugao;;deg;Upravljački;Zadatak za izbor;;N04 N06 N07;R05 • A1–A3 i E;Ugao jednog boka prema osnovici u preseku XY. Isti osnovni ugao parnjaka, bez uzdužnog klina.
+Gnezdo i kretanje;LR_Sirina;;mm;Upravljački;Zadatak za izbor;;N04 N06 N07;R05 • A1–A3 i E;Širina muškog profila u definisanoj široj ravni. Ženski profil izvesti sa zazorom i umecima.
+Gnezdo i kretanje;LR_Dubina;;mm;Upravljački;Zadatak za izbor;;N04 N06 N07;R05 • A1–A3 i E;Dubina po Y u preseku, uz proveru pristupa alatu i slobodnog dna.
+Gnezdo i kretanje;LR_ZazorBok;;mm;Upravljački;Zadatak za izbor;;N04 N06 N07;R05 • A1–A3 i E;Normalni zazor po boku. Kotirati minimalno i maksimalno stanje sa tolerancijama i habanjem.
+Gnezdo i kretanje;LR_ZazorDno;;mm;Upravljački;Zadatak za izbor;;N04 N06 N07;R05 • A1–A3 i E;Prostor do dna profila po Y, nezavisno od naleganja na N05.
+Gnezdo i kretanje;LR_Umetak;;mm;Upravljački;Otvoreno;;N07 N04 N06;R05 • A1–A3 i E;Debljina zamenljivog umetka ako se odabere. Varijantu bez umetaka proveriti zasebno.
+Gnezdo i kretanje;LR_ZfDonji;;mm;Upravljački;Zadatak za izbor;;N04 N07;R05 • A1–A3 i E;Donji kraj aktivnih ženskih bokova u odnosu na N05, bez uvodnih obaranja.
+Gnezdo i kretanje;LR_Lf;;mm;Upravljački;Zadatak za izbor;;N04 N07;R05 • A1–A3 i E;Aktivna dužina ženskih bokova duž Z.
+Gnezdo i kretanje;LR_ZmDonji;;mm;Upravljački;Zadatak za izbor;;N06;R05 • A1–A3 i E;Donji kraj aktivnih muških bokova prema N05 pri z_glave = 0.
+Gnezdo i kretanje;LR_Lm;;mm;Upravljački;Zadatak za izbor;;N06;R05 • A1–A3 i E;Aktivna dužina muških bokova.
+Gnezdo i kretanje;LR_Zahvat;;mm;Izvedeni;Uslovni proračun;max(0 mm, min(LR_ZfDonji + LR_Lf, LR_ZmDonji + LR_Lm + z_glave) − max(LR_ZfDonji, LR_ZmDonji + z_glave));N04 N06 N07;R05 • A1–A3 i E;Aksijalno preklapanje punih neprekinutih bokova. Proveriti nosivost pri +50 mm. Kod segmentacije računati stvarne kontaktne zone.
+Gnezdo i kretanje;LR_Spoj;;izbor;Upravljački;Otvoreno;;N06 U02 V03;R05 • poslednja odluka o N06;Uporediti rastavljivu spoljnu papuču i integralni profil na telu. Predlog čeka odobrenje. Pri skidanju N06 ostaje sa glavom.
+Gnezdo i kretanje;Opt_D;;mm;Upravljački;Otvoreno;;N09 N08;R05 • A1–A3 i E;Stvarni prečnik snopa u zoni zastavice iz izabranog senzora.
+Gnezdo i kretanje;Opt_Visina;;mm;Upravljački;Zadatak za izbor;;N08 N09;R05 • A1–A3 i E;Aktivna visina zastavice. Održati prekid od detekcije do +50 mm uključujući tolerancije i prečnik snopa.
+Gnezdo i kretanje;Opt_Z;;mm;Upravljački;Zadatak za izbor;;N08 N09;R05 • A1–A3 i E;Osna visina snopa na pokretnoj gredi. Dokazati slobodan snop u radu za sve položaje po X i h_blokera.
+Gnezdo i kretanje;Opt_Y;;mm;Upravljački;Zadatak za izbor;;N08 N09 R01 P02;R05 • A1–A3 i E;Položaj snopa u odnosu na lice grede. Odvojiti od dovoda i vodova.
+Gnezdo i kretanje;Z_servis;;mm;Izvedeni;Uslovni proračun;Odrediti iz omotača putanje po +Z do potpunog razdvajanja;N04 N06 N08 U03 P01 P02 R01;R05 • A1–A3 i E;Najmanje vertikalno pomeranje do vađenja posle odvajanja potrebnih vodova. Posebno prikazati slobodan prostor iznad glave.
+Gnezdo i kretanje;Z_brzina;300;mm/s;Procesni;Probno;;N04 N06 N08 N09 R02;R05 • A1–A3 i E;Najviša razmatrana brzina podizača tokom ulaska. Ne vezivati za brzinu transportera.
+Gnezdo i kretanje;Z_odziv;;s;Procesni;Otvoreno;;N08 N09;R05 • A1–A3 i E;Vreme od pouzdane detekcije do početka kočenja, uključujući senzor, logiku i pogon.
+Gnezdo i kretanje;Z_kocenje;;mm;Procesni;Otvoreno;;N04 N06 N09;R05 • A1–A3 i E;Izmeriti od početka kočenja do mirovanja pod opterećenjem bez ponovnog dodavanja odziva.
+Gnezdo i kretanje;Z_rezerva;;mm;Kontrolni;Otvoreno;;N04 N06 N08 N09;R05 • A1–A3 i E;Potrebna rezerva tolerancija i promenljivog zaustavnog puta.
+Gnezdo i kretanje;Z_potrebno;;mm;Izvedeni;Uslovni proračun;Z_signal + Z_brzina × Z_odziv + Z_kocenje + Z_rezerva;N04 N06 N08 N09 R02;R05 • A1–A3 i E;Za konstantnu brzinu do kočenja. Uporediti sa dokazanim vođenim hodom i stvarnim signalom.
+Ventil R03;Cev_D;32;mm;Upravljački;Potvrđeno;;U01 U02 U03 D03 R02;R05 • B1 i R03 • list 1;Spoljni prečnik cevi i referentna mera za vezu sa sedištem.
+Ventil R03;Cev_Zid;1,5;mm;Upravljački;Potvrđeno;;U01 U02 D03;R05 • B1;Nominalni zid cevi.
+Ventil R03;Cev_Di;29;mm;Izvedeni;Izračunato;Cev_D − 2 × Cev_Zid;U01 U02 U03 D03 D04;R05 • B1;Proveriti stvarni slobodan prolaz posle varenja.
+Ventil R03;Sed_VrhOdDna;42;mm;Referentni;Geometrija R03;;D03 U01;R03 • 03_SEDISTE.stp i zatvoreni sklop;Od dna zatvorenog blokera do gornje ravni sedišta na spoju sa cevi.
+Ventil R03;Sed_Dgrla;22;mm;Upravljački;Geometrija R03;;D03 D02;R03 • list 1;Najmanji nazivni otvor sedišta bez osovine.
+Ventil R03;Sed_Ddzepa;28,10;mm;Upravljački;Geometrija R03;;D03 D04;R03 • list 1;Prečnik džepa donje vođice.
+Ventil R03;Sed_Dramena;25;mm;Upravljački;Geometrija R03;;D03 D04;R03 • list 1;Otvor stepenika na koji naleže D04.
+Ventil R03;Vod_D;28;mm;Upravljački;Geometrija R03;;D04 D03;R03 • list 1;Spoljni prečnik donje vođice. Potvrditi zadržavanje pri servisu.
+Ventil R03;Vod_Otvor;6,20;mm;Upravljački;Geometrija R03;;D04 D02;R03 • list 1;Otvor za osovinu, nezavisno od još neizabrane gornje vođice.
+Ventil R03;Vod_Visina;6;mm;Upravljački;Geometrija R03;;D04 D03;R03 • list 1;Visina donje vođice.
+Ventil R03;Vod_Zazor;0,20;mm;Izvedeni;Izračunato;Vod_Otvor − Os_D;D04 D02;R03 • list 1;Nominalni prečnički zazor, bez tolerancija.
+Ventil R03;Vod_ZazorSpolja;0,10;mm;Izvedeni;Izračunato;Sed_Ddzepa − Vod_D;D04 D03;R03 • list 1;Nominalni prečnički zazor u džepu.
+Ventil R03;Vod_Razmak;8,50;mm;Kontrolni;Geometrija R03;;D04 D01;R03 • list 1;Nominalni razmak pri zatvorenom blokeru. Proveriti geometrijom.
+Ventil R03;Bl_D;30;mm;Upravljački;Geometrija R03;;D01 R02;R03 • list 1;Spoljni prečnik blokera. Ne koristiti automatski kao efektivni prečnik za silu.
+Ventil R03;Bl_VisinaB;14,50;mm;Upravljački;Geometrija R03;;D01 D02;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Od spoljnog dna blokera do čela glavčine B na koje naleže rame Ø6.
+Ventil R03;Bl_DCentra;5,00;mm;Upravljački;Geometrija R03;;D01 D02;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Otvor za centriranje od B.
+Ventil R03;Bl_DubCentra;3,50;mm;Upravljački;Geometrija R03;;D01 D02;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Od čela B do ravnog dna centriranja. Ovo dno je početna ravan slepog navoja.
+Ventil R03;Bl_NavojDo;9,00;mm;Upravljački;Geometrija R03;;D01 D02;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Ciljna krajnja dubina punog profila od B, nezavisna od Bl_DubCentra.
+Ventil R03;Bl_BusenjeDo;11,50;mm;Upravljački;Geometrija R03;;D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Kraj cilindričnog predbušenja od B bez vrha burgije, nezavisno od Bl_DubCentra.
+Ventil R03;Bl_DPred;3,30;mm;Upravljački;Geometrija R03;;D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Prečnik predbušenja na početnom M4. Proveriti tabelu navoja i tehnologiju.
+Ventil R03;Bl_VrhUgao;118;deg;Upravljački;Pretpostavka;;D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Puni ugao vrha burgije.
+Ventil R03;Bl_LNavoja;5,50;mm;Izvedeni;Izračunato;Bl_NavojDo − Bl_DubCentra;D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Lokalna dubina navoja Tapped Hole od ravni stepenika.
+Ventil R03;Bl_LBusenja;8,00;mm;Izvedeni;Izračunato;Bl_BusenjeDo − Bl_DubCentra;D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Lokalna cilindrična dubina Tapped Hole od ravni stepenika.
+Ventil R03;Bl_VrhDo;12,49142;mm;Izvedeni;Uslovni proračun;Bl_BusenjeDo + Bl_DPred / (2 × tan(Bl_VrhUgao / 2));D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Dubina do tačke vrha od B, probni ugao.
+Ventil R03;Bl_Dno;2,00858;mm;Izvedeni;Uslovni proračun;Bl_VisinaB − Bl_VrhDo;D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Preostali materijal. Potvrditi potrebnu debljinu pre izrade.
+Ventil R03;Os_D;6,00;mm;Upravljački;Potvrđeno;;D02 D01 D04 U04 U05 U08;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Osnovni prečnik pune osovine. Ne vezivati za prečnik klipnjače.
+Ventil R03;Os_DCentra;4,98;mm;Upravljački;Geometrija R03;;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Prečnik centriranja osovine.
+Ventil R03;Os_LCentra;2,50;mm;Upravljački;Geometrija R03;;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Od ramena do početka nominalnog Ø4.
+Ventil R03;Os_OdRamena;8,50;mm;Upravljački;Geometrija R03;;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Dužina od ramena osovine do donjeg vrha.
+Ventil R03;Os_DNavoja;4;mm;Upravljački;Geometrija R03;;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Nazivni prečnik spoljnog i unutrašnjeg M4, zajednički izbor iz tabele.
+Ventil R03;Os_Korak;0,70;mm;Upravljački;Geometrija R03;;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Zajednički korak Thread i Tapped Hole. Uskladiti pri promeni navoja.
+Ventil R03;Os_Fazeta;0,30;mm;Upravljački;Probno;;D02;Pilot R03 • DC001_R03_Pilot.iLogicVb;Probno obaranje vrha, kontrolisati pun profil i izlaz alata.
+Ventil R03;Os_Smer;desni;smer;Referentni;Probno;;D01 D02;Pilot R03 • 00_PROCITAJ.txt;Samo probna postavka oba navoja.
+Ventil R03;Os_Klasa;6g;klasa;Referentni;Probno;;D02;Pilot R03 • 00_PROCITAJ.txt;Samo probna klasa spoljnog M4.
+Ventil R03;Bl_Klasa;6H;klasa;Referentni;Probno;;D01;Pilot R03 • 00_PROCITAJ.txt;Samo probna klasa unutrašnjeg M4.
+Ventil R03;Os_LZaNavoj;6;mm;Izvedeni;Izračunato;Os_OdRamena − Os_LCentra;D02;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Omotač spoljnog navoja od kraja centriranja do teorijskog vrha pre fazete.
+Ventil R03;Os_Zazor;0,02;mm;Izvedeni;Izračunato;Bl_DCentra − Os_DCentra;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Nominalni prečnički zazor bez tolerancija.
+Ventil R03;Os_Izlaz;1;mm;Izvedeni;Izračunato;Bl_DubCentra − Os_LCentra;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Prostor od kraja centriranja osovine do početka unutrašnjeg navoja.
+Ventil R03;Os_Zahvat;5;mm;Izvedeni;Izračunato;min(Bl_NavojDo, Os_OdRamena) − max(Bl_DubCentra, Os_LCentra);D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Nominalni zahvat od stepenika. Potvrditi efektivni zahvat i izlaz alata.
+Ventil R03;Os_Rezerva;0,50;mm;Izvedeni;Izračunato;Bl_NavojDo − Os_OdRamena;D02 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Razlika ciljne dubine punog navoja i vrha osovine.
+Ventil R03;Kon_Ugao;45;deg;Upravljački;Geometrija R03;;D01 D03;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Zajednički nagib nalegajućih konusa prema osi.
+Ventil R03;Or_Oznaka;O-ring 2-118;oznaka;Referentni;Potvrđeno;;D05 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Zadržati oznaku. Kompatibilnost materijala sa formulacijama i pranjem otvorena.
+Ventil R03;Or_Di;21,89;mm;Referentni;Geometrija R03;;D05 D01;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Unutrašnji prečnik slobodnog prstena.
+Ventil R03;Or_Presek;2,62;mm;Referentni;Geometrija R03;;D05 D01 D03;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Prečnik kružnog preseka slobodnog prstena.
+Ventil R03;Kan_D;25,63;mm;Upravljački;Geometrija R03;;D01 D05;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Prečnik sredine ulaza u kanal R03, nije potvrđen efektivni hidraulički prečnik.
+Ventil R03;Kan_Sirina;2,15;mm;Upravljački;Geometrija R03;;D01 D05;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Širina otvora između teorijskih uglova na konusu.
+Ventil R03;Kan_Dubina;2,10;mm;Upravljački;Geometrija R03;;D01 D05;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Dubina normalno na konus.
+Ventil R03;Kan_Bok;60;deg;Upravljački;Geometrija R03;;D01 D05;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Ugao boka prema dnu kanala.
+Ventil R03;Kan_Rulaz;0,20;mm;Upravljački;Geometrija R03;;D01 D05;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Ulazni radijus.
+Ventil R03;Kan_Rdno;0,40;mm;Upravljački;Geometrija R03;;D01 D05;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Radijus dna kanala.
+Ventil R03;Or_Sabijanje;19,85;%;Izvedeni;Uslovni proračun;100 × (Or_Presek − Kan_Dubina) / Or_Presek;D05 D01 D03;R03 • DC-001_Donji_sklop_R03.pdf • list 2;Nominalno pri metalnom graničniku. Proveriti tolerancije, istezanje i stvarno naleganje.
+Gornja glava;Gl_Resenje;;izbor;Upravljački;Otvoreno;;N06 U02 U03 U04 U05 U06 U07 U08 U09 P01;R05 • B1–B3 i odluka za probu H_rad;Najpre uporediti kompletne varijante. Nijedan predlog gornjeg sklopa još nije odobren.
+Gornja glava;Cev_GornjiOdmak;;mm;Upravljački;Zadatak za izbor;;U01 U02;R05 • B1–B3 i odluka za probu H_rad;Potpisana visina gornjeg kraja U01 iznad N05 pri naleganju. Utvrditi iz izabrane veze, držati pri izmeni H_rad.
+Gornja glava;Cev_Duzina;;mm;Izvedeni;Uslovni proračun;H_rad + Cev_GornjiOdmak − Sed_VrhOdDna;U01 D03 U02;R05 • B1–B3 i odluka za probu H_rad;Nominalno između krajnjih ravni cevi ako je spoj sa D03 na čelu. Obradne dodatke i pripremu zavara odrediti zasebno.
+Gornja glava;Os_GornjiOdmak;;mm;Upravljački;Zadatak za izbor;;D02 U08 U07 P01;R05 • B1–B3 i odluka za probu H_rad;Potpisana visina gornjeg kraja D02 iznad N05 pri zatvorenom ventilu i naleganju. Pri izmeni H_rad održati položaj spoja.
+Gornja glava;Os_Duzina;;mm;Izvedeni;Uslovni proračun;H_rad + Os_GornjiOdmak − Bl_VisinaB + Os_OdRamena;D02 D01 U08;R05 • B1–B3 i odluka za probu H_rad;Od donjeg do gornjeg kraja cele osovine. Menjati pravi deo Ø6, ne detalj M4.
+Gornja glava;Gl_UgaoDovoda;;deg;Upravljački;Zadatak za izbor;;U02 U03 R01 N04;R05 • B1–B3 i odluka za probu H_rad;Nagib od horizontale naviše, preferirani smer prema zadnjoj strani. Proveriti var i vađenje.
+Gornja glava;Gl_TC;DIN 32676 A DN40;oznaka;Referentni;Kandidat;;U03 R01;R05 • B1–B3 i odluka za probu H_rad;Kandidat. Potvrditi seriju oba nastavka, zaptivku i obujmicu. Sam obod nije dokaz DN.
+Gornja glava;Gl_TCObod;50,5;mm;Referentni;Kandidat;;U03 R01;R05 • B1–B3 i odluka za probu H_rad;Spoljni prečnik oboda kandidata. Uključiti i veći omotač ručice u proveru.
+Gornja glava;Gl_TCD;41;mm;Referentni;Kandidat;;U03 R01;R05 • B1–B3 i odluka za probu H_rad;Spoljni prečnik kandidata. Ako se usvoji, definisati prelaz ka cevi.
+Gornja glava;Gl_TCZid;1,5;mm;Referentni;Kandidat;;U03 R01;R05 • B1–B3 i odluka za probu H_rad;Zid kandidata nezavisno od zida radne cevi.
+Gornja glava;Gl_TCDi;38;mm;Izvedeni;Uslovni proračun;Gl_TCD − 2 × Gl_TCZid;U03 R01;R05 • B1–B3 i odluka za probu H_rad;Prolaz kroz kandidat priključka, bez potvrde stvarnog otvora creva.
+Gornja glava;Gl_Rcreva;;mm;Referentni;Otvoreno;;R01 U03 N08;R05 • B1–B3 i odluka za probu H_rad;Minimalni radijus po katalogu izabranog creva u radnim uslovima.
+Gornja glava;Gl_Vodjica;;mm;Upravljački;Otvoreno;;U04 D02;R05 • B1–B3 i odluka za probu H_rad;Prečnik otvora gornje vođice prema potrebnom zazoru. Ne kopirati donju vođicu.
+Gornja glava;Gl_Zaptivka;;izbor;Upravljački;Otvoreno;;U05 U06 D02;R05 • B1–B3 i odluka za probu H_rad;Odvojivi uložak je kandidat. Uporediti pristup, odvod, zadržavanje, hemiju i završnu obradu.
+Gornja glava;Gl_Spoj;;izbor;Upravljački;Otvoreno;;U08 D02 P01;R05 • B1–B3 i odluka za probu H_rad;M6 na strani klipnjače prema Ø6 je kandidat. Zadržati servisno izvlačenje D02 nadole po odvajanju spojnice.
+Gornja glava;Gl_HodStop;;mm;Upravljački;Otvoreno;;U09 U08 P01;R05 • B1–B3 i odluka za probu H_rad;Radni graničnik ventila prema proverenom hodu. Ne ograničava z_glave.
+Gornja glava;P_Model;ADVC-32-20-I-P-A 188207;oznaka;Referentni;Kandidat;;P01 U07;R05 • B1–B3 i odluka za probu H_rad;Festo, jedan cilindar. Oba REF modela predstavljaju različite položaje iste komponente.
+Gornja glava;P_Klip;32;mm;Referentni;Kandidat;;P01;R05 • B1–B3 i odluka za probu H_rad;Klip kandidata.
+Gornja glava;P_Klipnjaca;12;mm;Referentni;Kandidat;;P01 U08;R05 • B1–B3 i odluka za probu H_rad;Klipnjača kandidata.
+Gornja glava;P_Hod;20;mm;Referentni;Kandidat;;P01 U07 U08 U09;R05 • B1–B3 i odluka za probu H_rad;Ukupni hod kandidata. Nije radni hod ventila.
+Gornja glava;P_Navoj;M6;oznaka;Referentni;Kandidat;;P01 U08;R05 • B1–B3 i odluka za probu H_rad;Unutrašnji navoj kandidata. Potvrditi korak, dubinu, smer, klasu i zahvat.
+Gornja glava;P_Raster;32,5;mm;Referentni;Kandidat;;P01 U07 V03;R05 • B1–B3 i odluka za probu H_rad;Kvadratni raster montaže kandidata, mera u oba pravca. Proveriti otvore i alat.
+Gornja glava;P_Prikljucak;G1/8;oznaka;Referentni;Kandidat;;P01 P02;R05 • B1–B3 i odluka za probu H_rad;Dva priključka kandidata za vazduh.
+Gornja glava;P_Senzori;;izbor;Upravljački;Otvoreno;;P03 P01;R05 • B1–B3 i odluka za probu H_rad;Opcioni senzori pogona. Odvojeno od N09.
+Gornja glava;s_zatv;1;mm;Upravljački;Probno;;P01 U08 D02 U09;R05 • B1–B3 i odluka za probu H_rad;Probno izvlačenje od uvučenog klipa pri zatvaranju. Proveriti rezervu na tolerancijama.
+Gornja glava;h_probaA;10;mm;Kontrolni;Probno;;U09 D01 D02 P01;R05 • B1–B3 i odluka za probu H_rad;Prva proba otvaranja. Nije potvrđen radni hod.
+Gornja glava;h_probaB;12;mm;Kontrolni;Probno;;U09 D01 D02 P01;R05 • B1–B3 i odluka za probu H_rad;Druga proba otvaranja. Proveriti tacnu, dno i spojnicu.
+Gornja glava;s_klipa;1;mm;Izvedeni;Uslovni proračun;s_zatv + h_blokera;P01 U08 D02 D01;R05 • B1–B3 i odluka za probu H_rad;Za neposrednu vezu 1 prema 1, pri h_blokera = 0. Na probama očekivano 11 i 13 mm.
+Gornja glava;P_VazduhMin;6;bar;Procesni;Potvrđeno;;P01 P02;R05 • B1–B3 i odluka za probu H_rad;Garantovano na cilindru pri šest istovremenih glava.
+Gornja glava;P_VazduhMax;;bar;Procesni;Otvoreno;;P01 D02 U08;R05 • B1–B3 i odluka za probu H_rad;Utvrditi za proveru najveće sile otvaranja i izvijanja.
+Gornja glava;P_ProizvodMax;3;bar;Procesni;Potvrđeno;;D01 D02 D03 U02 U05 U03 R01;R05 • B1–B3 i odluka za probu H_rad;Najviše ispred blokera. Utvrditi stvarnu razliku pritisaka i pad posle isključenja pumpi.
+Gornja glava;P_Povlacenje;415;N;Referentni;Kandidat;;P01 U08 D02 D01;R05 • B1–B3 i odluka za probu H_rad;Teorijska sila zatvaranja kandidata pri 6 bar, pre gubitaka.
+Gornja glava;P_Potisak;483;N;Referentni;Kandidat;;P01 U08 D02 D01;R05 • B1–B3 i odluka za probu H_rad;Teorijska sila otvaranja kandidata pri 6 bar, nije gornja granica sile.
+Gornja glava;Os_RasponRef;602;mm;Referentni;Pretpostavka;;D02 D04 U04;R05 • B1–B3 i odluka za probu H_rad;Primer iz R04. Za R05 izmeriti stvarni razmak efektivnih oslonaca pri svakom H_rad.
+Gornja glava;Os_E;193;GPa;Referentni;Pretpostavka;;D02;R05 • B1–B3 i odluka za probu H_rad;Probni modul elastičnosti za AISI 316.
+Gornja glava;Os_SilaRef;335;N;Izvedeni;Uslovni proračun;π² × (1000 × Os_E) × (π × Os_D⁴ / 64) / Os_RasponRef² u N uz mm i GPa;D02 D04 U04;R05 • B1–B3 i odluka za probu H_rad;Ilustracija za zglobne krajeve i punu Ø6. Utvrditi oslonce i najveći potisak. Nije dozvoljena sila.
+Ambalaža i ciklus;Amb_Visina;420;mm;Referentni;Referenca;;R02 U01 N05;R05 • B1 i C, odluka o konstantnom protoku;Polazna visina. Potvrditi svaki format i položaj ručke.
+Ambalaža i ciklus;Amb_Sirina;300;mm;Referentni;Potvrđeno;;R02 N01;R05 • B1 i C, odluka o konstantnom protoku;Najveća projektna širina. Pri nominalnom koraku izostaje međurazmak.
+Ambalaža i ciklus;Amb_Grlo;48;mm;Referentni;Referenca;;R02 U01 D01 D03;R05 • B1 i C, odluka o konstantnom protoku;Potvrditi svetlu meru i ekscentricitet za sva tri formata.
+Ambalaža i ciklus;Amb_Rezerva;8;mm;Izvedeni;Uslovni proračun;(Amb_Grlo − Cev_D) / 2;R02 U01 D03;R05 • B1 i C, odluka o konstantnom protoku;Idealno centriranje i Ø32 bez dodatka zavara. Uračunati zazor, nagib, ugib i položaj ambalaže.
+Ambalaža i ciklus;Cik_N;6;kom;Procesni;Potvrđeno;;U01 U03 P01 R01 R02;R05 • B1 i C, odluka o konstantnom protoku;Paralelne aktivne glave za proračun. Fizički modelovati jedno mesto.
+Ambalaža i ciklus;Cik_V5;5;L;Procesni;Potvrđeno;;R02;R05 • B1 i C, odluka o konstantnom protoku;Mali format.
+Ambalaža i ciklus;Cik_V10;10;L;Procesni;Potvrđeno;;R02;R05 • B1 i C, odluka o konstantnom protoku;Referentni format za kapacitet.
+Ambalaža i ciklus;Cik_V20;20;L;Procesni;Potvrđeno;;R02;R05 • B1 i C, odluka o konstantnom protoku;Zadržati isti protok po glavi kao za 10 L.
+Ambalaža i ciklus;Cik_Cilj10;300;kom/h;Procesni;Potvrđeno;;R02 U01 R01;R05 • B1 i C, odluka o konstantnom protoku;Cilj za 10 L i šest glava.
+Ambalaža i ciklus;Cik_T10;72;s;Izvedeni;Izračunato;3600 × Cik_N / Cik_Cilj10;R02 U01 P01;R05 • B1 i C, odluka o konstantnom protoku;Raspoloživo vreme cele grupe za 10 L.
+Ambalaža i ciklus;Cik_Rezim;Konstantan protok ON/OFF;izbor;Procesni;Potvrđeno;;U03 P01 U09 R01;R05 • B1 i C, odluka o konstantnom protoku;Signal merača uz kompenzaciju zatvaranja. Progresivno izdizanje prati nivo i ne zahteva međupoložaj blokera.
+Ambalaža i ciklus;Cik_Sporo;0;%;Procesni;Potvrđeno;;P01 R01;R05 • B1 i C, odluka o konstantnom protoku;Nema spore faze. Ranije 90/10 nije radni režim.
+Ambalaža i ciklus;Cik_Vtransport;300;mm/s;Procesni;Ilustracija;;R02;R05 • B1 i C, odluka o konstantnom protoku;Primer transportera, nezavisno od Z_brzina.
+Ambalaža i ciklus;Cik_Atransport;600;mm/s²;Procesni;Ilustracija;;R02;R05 • B1 i C, odluka o konstantnom protoku;Primer simetričnog ubrzanja i kočenja transportera.
+Ambalaža i ciklus;Cik_Pomeraj;1800;mm;Izvedeni;Uslovni proračun;Cik_N × X_Korak;R02;R05 • B1 i C, odluka o konstantnom protoku;Jedna istovremena izmena šest pozicija.
+Ambalaža i ciklus;Cik_Tizmena;6,5;s;Izvedeni;Uslovni proračun;Cik_Pomeraj / Cik_Vtransport + Cik_Vtransport / Cik_Atransport;R02;R05 • B1 i C, odluka o konstantnom protoku;Trapezni profil za probne podatke. Izlaz i ulaz se preklapaju.
+Ambalaža i ciklus;Cik_Tostalo;5,5;s;Procesni;Pretpostavka;;R02 P01;R05 • B1 i C, odluka o konstantnom protoku;Nepreklopljene radnje izvan izmene i doziranja. Utvrditi na mašini.
+Ambalaža i ciklus;Cik_Tpom;12;s;Izvedeni;Uslovni proračun;Cik_Tizmena + Cik_Tostalo;R02 P01;R05 • B1 i C, odluka o konstantnom protoku;Probno isto za sve formate.
+Ambalaža i ciklus;Cik_Tpun10;60;s;Izvedeni;Uslovni proračun;Cik_T10 − Cik_Tpom;U01 U03 R02;R05 • B1 i C, odluka o konstantnom protoku;Vreme doziranja u primeru, uključuje istovremeno izdizanje.
+Ambalaža i ciklus;Cik_Qglava;10;L/min;Izvedeni;Uslovni proračun;60 × Cik_V10 / Cik_Tpun10;R01 U03 D01 U01;R05 • B1 i C, odluka o konstantnom protoku;Nominalni konstantni protok po glavi u scenariju od 60 s, potvrditi tranzijente.
+Ambalaža i ciklus;Cik_Qsve;60;L/min;Izvedeni;Uslovni proračun;Cik_N × Cik_Qglava;R01 U03;R05 • B1 i C, odluka o konstantnom protoku;Istovremeni protok šest glava tokom punjenja.
+Ambalaža i ciklus;Cik_Qprosek;50;L/min;Izvedeni;Uslovni proračun;Cik_Cilj10 × Cik_V10 / 60;R01;R05 • B1 i C, odluka o konstantnom protoku;Srednji protok preko celog ciklusa pri cilju za 10 L.
+Ambalaža i ciklus;Cik_Tpun20;120;s;Izvedeni;Uslovni proračun;60 × Cik_V20 / Cik_Qglava;R02 R01;R05 • B1 i C, odluka o konstantnom protoku;Punjenje 20 L istim protokom.
+Ambalaža i ciklus;Cik_T20;132;s;Izvedeni;Uslovni proračun;Cik_Tpun20 + Cik_Tpom;R02 R01;R05 • B1 i C, odluka o konstantnom protoku;Vreme grupe pri probnim pomoćnim radnjama.
+Ambalaža i ciklus;Cik_Kap20;163,6;kom/h;Izvedeni;Uslovni proračun;3600 × Cik_N / Cik_T20;R02 R01;R05 • B1 i C, odluka o konstantnom protoku;Procena za 20 L, ne garantovani kapacitet.
+Ambalaža i ciklus;Cik_T5;42;s;Izvedeni;Ilustracija;60 × Cik_V5 / Cik_Qglava + Cik_Tpom;R02 R01;R05 • B1 i C, odluka o konstantnom protoku;Primer pri istom protoku i istim pomoćnim vremenima.
+Ambalaža i ciklus;Cik_Kap5;514,3;kom/h;Izvedeni;Ilustracija;3600 × Cik_N / Cik_T5;R02 R01;R05 • B1 i C, odluka o konstantnom protoku;Ilustracija za 5 L.
+Ambalaža i ciklus;Cik_Dozadato;;L;Procesni;Otvoreno;;R02 R01;R05 • B1 i C, odluka o konstantnom protoku;Receptura odabranog formata za jednu granu. Izabrati jednu od tri zapremine.
+Ambalaža i ciklus;Cik_Doticanje;;L;Procesni;Otvoreno;;R01 U03 P01 D01;R05 • B1 i C, odluka o konstantnom protoku;Kalibrisati dodatni volumen od signala do kraja isticanja po grani i radnim uslovima. Uključiti odziv i proveriti kapanje.
+Ambalaža i ciklus;Cik_Signal;;L;Izvedeni;Uslovni proračun;Cik_Dozadato − Cik_Doticanje;R01 P01 D01;R05 • B1 i C, odluka o konstantnom protoku;Prag integrisane količine za komandu zatvaranja, potvrditi merenjem stvarne doze. U HTML-u je unos dotoka u mL. Za račun u L podeliti sa 1.000.
+Integracija PG;PG_Baza;;referenca;Ulaz;Čeka opis PG;;PG NC DC;R05 • tri sklopa;Odrediti nepokretne ravni i ose prema ramu.
+Integracija PG;PG_PrihvatNC;;referenca;Ulaz;Čeka opis PG;;PG NC DC;R05 • tri sklopa;Priključne površine, rasteri, vijci, pomaci do NC i način preuzimanja momenta.
+Integracija PG;PG_Hod;;mm;Ulaz;Čeka opis PG;;PG NC DC;R05 • tri sklopa;Zajednički hod. Odvojen od Z_vodjeno i P_Hod.
+Integracija PG;PG_ZnulaNC;;mm;Ulaz;Čeka opis PG;;PG NC DC;R05 • tri sklopa;Globalna visina lokalne nule NC u izabranom položaju pogona. Pozitivan smer nagore.
+Integracija PG;PG_Mpok;;kg;Ulaz;Čeka opis PG;;PG NC DC;R05 • tri sklopa;Masa pokretnih delova sa opterećenjem šest punih mesta.
+Integracija PG;PG_Ubrzanje;;mm/s²;Ulaz;Čeka opis PG;;PG NC DC;R05 • tri sklopa;Ubrzanje i kočenje uskladiti sa dostavljenim opisom pogona i opterećenjem.
+Integracija PG;PG_Zservis;;mm;Ulaz;Čeka opis PG;;PG NC DC;R05 • tri sklopa;Položaj PG pri izvlačenju DC. Ne predstavlja potreban slobodan prostor iznad glave.
+Integracija PG;PG_ZvrhGlobalno;;mm;Izvedeni;Uslovni proračun;PG_ZnulaNC + Z_vrh;PG NC DC D01;R05 • tri sklopa;Važi za usklađene pravce Z. Nula NC već sadrži pomeraj pogona.

@@ -1,0 +1,70 @@
+DC-001 / R04   |   Gornji sklop jedne dozirne cevi
+Koncept za prostornu proveru, 17.12.2026. Mere su u mm.
+
+Lokalna osa cevi je X=0, Y=0. Pri ugradnji dodati položaj stanice po X i
++54 po Y. Z=0 je osa šine. Pozitivan Y je ka dovodu proizvoda. Prikazan je
+otvoreni položaj sa probnim hodom od 10. Svaki element U01–U14 je posebno
+telo. Oznaka REF označava radni oblik, bez šifre za naručivanje.
+
+Poz.  Količina po mestu, opis                                              Masa
+U01   1  Cev Ø32 × 1,5, dužina 513, Z od −463 do 50, AISI 316             590 g
+U02   1  T-komad Ø32/29, Z 50–110, bočni krak do Y=33, AISI 316              85 g
+U03   1  Nastavak ulaza Ø32/29 sa krajem Ø50,5 do Y=68, AISI 316           104 g
+U04   1  Kućište zaptivanja, Ø36, Z 110–125, AISI 316                        95 g
+U05   1  Dinamička zaptivka Ø6/12 × 5, Z 115–120, materijal otvoren      oko 1 g
+U06   1  Čaura Ø6,2/12 × 5, Z 120–125, materijal otvoren                 oko 1 g
+U07   1  Nosač cilindra Ø48, Z 117–180, dva prozora, inox 316              242 g
+U08   1  Stezna čaura za Ø6, omotač bez proreza, inox za proveru              1 g
+U09   1  Navrtka za ključ 17, Z 130–141, inox za proveru                    11 g
+U10   1  Spojnica Ø18, Z 133–157, inox za proveru                            32 g
+U11   1  Klipnjača Ø12, Z 148–194, deo kupljenog cilindra                    REF
+U12   1  Cilindar sa grlom Ø30, telo Ø44, krajevi Ø46, Z 170–265             REF
+U13   1  Priključak vazduha Ø12, X=−9, Y=5, Z 265–282                         REF
+U14   1  Priključak vazduha Ø12, X=+9, Y=5, Z 265–282                         REF
+
+Mase do U10 su približne vrednosti iz zapremina, uz 8,00 g/cm³ za čelik.
+Za U05 i U06 korišćeno je orijentaciono 1,8 i 1,3 g/cm³. Zbir U02–U10 je
+0,572 kg, a sa cevi U01 iznosi 1,162 kg. Masa U11–U14 mora se preuzeti iz
+kataloga odabranog cilindra i priključaka. Ne računati puni volumen omotača
+cilindra kao metal. Proračunska rezerva za gornju glavu već obuhvata U02–U14.
+Ne dodavati ove mase ponovo.
+
+PROLAZ PROIZVODA I PRIKLJUČCI
+Bočni dovod je po Y, osa na Z=80. Otvor Ø29 je prohodan kroz nastavak, T-komad
+i cev. U02 sadrži dve cilindrične grane sa tačnim eliptičnim presecima. Radijusi
+izrade, obrada vara, pasivizacija i mogućnost ispiranja kod U04 zahtevaju proveru.
+U03 je samo predviđen gabarit za priključak. Standard prirubnice, protivkomad,
+obujmicu, zaptivanje, dimenzije creva i prostor za radijus savijanja tek potvrditi.
+Čelo ulaza je u sklopu na Y=122. U13 i U14 predstavljaju rezervisan prostor za
+priključke, bez unutrašnjih pneumatskih kanala. Potvrditi orijentaciju, izduv,
+pozicije senzora i creva nakon izbora pneumatike.
+
+KINEMATIKA I SERVIS
+Osovina Ø6 ulazi u U08 i U10 do Z=145 za otvoren ventil. Pri zatvaranju U08–U11
+i osovina pomeraju se za +10. Od spoja U10 do grla cilindra U12 na kraju hoda
+ostaje 3 mm. Otvoreni položaj ostavlja 3 mm do donjeg oslonca U07. Ništa od toga
+ne uključuje tolerancije. Prozor nosača je između Z=127 i 170, otvoren 130°
+napred i pozadi. Između unutrašnjih ivica bočnih rebara raspoloživo je 32,6 mm
+poprečno. Proveriti uži ključ SW17 i mogućnost kontriranja spojnice u prototipu.
+Posle bezbedne izolacije, rasterećenja pritiska i čišćenja predviđeno je otpuštanje
+čaure i izvlačenje osovine sa blokerom nadole. Od vrha osovine do donje površine
+sedišta potrebno je najmanje 647 mm relativnog izvlačenja u otvorenom položaju
+(657 mm zatvoreno). Ako to nije moguće iznad transportera, skinuti celu glavu
+sa dvodelne obujmice i servisirati je na stolu.
+
+OTVORENE ODLUKE
+Za pakovanje je pretpostavljena klasa cilindra sa klipom Ø32 i klipnjačom Ø12.
+Nisu izabrani proizvođač, stvarna sila, montažni navoj, pritisak rada ni ponašanje
+pri gubitku vazduha. Proveriti zatvaranje pri najvećoj razlici pritisaka, potrebnu
+silu zaptivanja, izvijanje, otpor na klizanje stezne čaure i sekundarno osiguranje.
+Geometrije u dodiru na Ø36, Ø30, Ø14 i Ø8 su omotači budućih priključaka. Pre
+izrade odrediti navoje i osiguranja, zaobljenja prozora, odvod curenja između
+proizvoda i pneumatike, zaptivku, materijal vođice i hemijsku kompatibilnost.
+U08 predstavlja prostor za steznu čauru. Potrebno je odabrati stvarni sklop
+i dokazati držanje uzdužne sile u oba smera u mokrom stanju i nakon ciklusa.
+
+PROVERA GEOMETRIJE
+Svih 14 STEP tela ima zatvorene, orijentisane i međusobno povezane površine.
+Poseban proveravač koristi eliptične ivice za U02. Zapremina T-komada dobijena
+iz STEP-a iznosi 10 573,692 mm³, a iz preseka jednakih cilindara 10 573,691 mm³.
+To nije potvrda uvoza u Inventor, radnog pritiska niti odobrenje za proizvodnju.

@@ -1,0 +1,65 @@
+R04   /   OBNOVA MODELA I PROVERA
+
+Kopirati ceo direktorijum CAD u prazan radni direktorijum. Komande pokretati
+iz kopije direktorijuma CAD. Odvojiti izlaze od prethodno odobrenih revizija.
+Skripte pišu rezultate u radni direktorijum i mogu zameniti postojeće izlaze.
+Izvorna geometrija u Ulaz i R03 se samo čita.
+
+1   STEP sa podrazumevanih šest osa, Python 3.10+ i standardna biblioteka
+    python build.py --flat
+    python varijante.py
+    python loads.py
+    python sastavnica.py
+
+    Prva komanda obnavlja Parts, placements.json i Pozicije.csv, samostalnu
+    stanicu, rastavljenu vezu i oba oblika sklopa. Druga komanda obnavlja
+    dodatne prikaze P200 i P310 i alternativni kutijasti profil zida 3.
+    loads.py računa imenovane scenarije, sastavnica.py pravi tabelu delova
+    i uporedne ugibe. Proračun opterećenja ima sopstvene ulaze.
+
+2   Primer promene formata po X
+    python build.py 175 485 795 1105 1415 1725 --flat
+
+    Položaje u mm unositi sleva nadesno, tačka je decimalni znak. Tri
+    centra su na jednoj šini. Prekoračenje opsega ili premali korak
+    zaustavljaju generisanje. Koristiti standardan Python bez optimizacije.
+    Za novi položaj ponoviti proračun sa tim koordinatama, npr.
+    python -c "from loads import scenario; print(scenario(X=[175,485,795,1105,1415,1725]))"
+
+3   Provera geometrije i gabarita uz dodatni paket NumPy
+    python check_parts.py Parts DC001_Greda_6_R04.stp --brief
+    python check_parts.py DC001_Greda_6_Flat_R04.stp --brief
+    python interference.py placements.json candidate_pairs.csv
+    python layout_check.py
+
+    Poslednja skripta je regresiona provera originalne R04. Koristi
+    nominalne polazne koordinate i unapred zadate primere. Za svoje X
+    koristiti interference.py i zasebnu proveru grla. Zatvorene putanje,
+    položaji i uzorkovanje dopunjuju pregled u CAD-u. Nema simulacije
+    elastičnih dodira i tolerancija.
+
+4   Slike, lokalni prikaz i izveštaj
+    Za slike i izveštaj koriste se NumPy, Pillow, ReportLab, Arial na
+    Windowsu i Node.js. Za R04 posle prvog koraka pokrenuti redom
+    python mesh.py
+    node views.cjs
+    python renders.py
+    python preview.py
+    python report.py
+
+    Pošto su izveštaj, pogledi, provere i 3D kontrola podešeni za nominalni
+    sklop R04, njihove mere i tekstove uskladiti pri promeni konstrukcije.
+    Izvođenje u kopiji ne menja PDF i HTML na vrhu isporučenog paketa.
+    Prikaz služi vizuelnom pregledu. Kod dobavljačkih površina koristi
+    aproksimacije. Geometriju meriti na STEP telima.
+
+5   Mapa izvora
+    build.py formira raspored i dodeljuje imena i položaje.
+    gcad.py sadrži geometriju profila, baze, ploča, obujmica i vijaka.
+    rail.py zadržava profil MR12W, pomera krajeve i ponavlja otvore.
+    model_dc.py i step_dc.py daju profile R03 i zapis geometrije.
+    upper.py modeluje glavu i sklop spojnice.
+    combine.py povezuje definicije i instance, izvozi AP214 i proverava veze.
+    loads.py računa vertikalno i bočno savijanje, torziju i lokalne sile.
+    Model je parametarski kroz kod. Pri promeni tipa šine, stege ili cevi
+    ručno uskladiti povezane mere, kinematiku, testove, sastavnicu i izveštaj.
