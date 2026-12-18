@@ -37,3 +37,7 @@ Za narednu primopredaju zabeležiti izmenu, dokaz provere, naziv izlaza i prepre
 ## R07.2 · Opterećenje i upravljanje
 
 [Izveštaj](R07_FINAL/IZVESTAJ.md) zamenjuje procene 105 i 129,98 kg. Radni REF 126,45 kg, sa faktorom 2609,73 N. Ø6 na 611 mm ne prolazi zastoj. Proveriti dodatno vođenje, h10, N08 +0,5, kosi udar i nezavisno hvatanje tereta.
+
+## R07.3 · Inventor i pregled
+
+[Generator](R07_FINAL/Inventor/SKLOP.md) ima proverene ulaze, bez izvršenja u Inventoru. Samostalni HTML prošao html_test.py u Edge 159.0.4402.55 van mreže. Provereni d −10/0/250/500/510, z 0/2/50/130/620, h 0/10/12, izbor X, E, granična upozorenja, rotacija i presek. Snimci u R07_FINAL/Slike. Slika koristi uprošćena tela.

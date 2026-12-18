@@ -1,0 +1,238 @@
+' DC-001 R07.3   External rule, Inventor 2026   REF
+Class ThisRule
+ Private app As Inventor.Application
+ Private root, dest, journal As String
+ Private tr As Inventor.TranslatorAddIn
+ Private files As New System.Collections.Generic.Dictionary(Of String,String)
+ Private data As String()
+ Private Sub Log(ByVal txt As String)
+  System.IO.File.AppendAllText(journal,txt & vbCrLf)
+ End Sub
+ Private Function Template(ByVal kind As Inventor.DocumentTypeEnum) As String
+  Return app.FileManager.GetTemplateFile(kind,Inventor.SystemOfMeasureEnum.kMetricSystemOfMeasure,Inventor.DraftingStandardEnum.kISO_DraftingStandard)
+ End Function
+ Private Function Num(ByVal txt As String) As Double
+  Return Double.Parse(txt,System.Globalization.CultureInfo.InvariantCulture)
+ End Function
+ Private Function Mm(ByVal v As Double) As String
+  Return v.ToString("0.#####",System.Globalization.CultureInfo.CurrentCulture) & " mm"
+ End Function
+ Sub Main()
+  app=ThisApplication
+  root=InputBox("Full path to R07_FINAL (folder containing STEP)","DC001 REF")
+  If root="" Then Return
+  root=System.IO.Path.GetFullPath(root)
+  data=System.IO.File.ReadAllLines(root & "\STEP\Pozicije_R07.csv")
+  dest=System.IO.Path.Combine(app.DesignProjectManager.ActiveDesignProject.WorkspacePath,"DC_REF_" & System.Guid.NewGuid().ToString("N").Substring(0,10)) & "\"
+  System.IO.Directory.CreateDirectory(dest)
+  journal=dest & "Provera.txt"
+  Try
+   Log("KONCEPT - NIJE ZA IZRADU. Inventor " & app.SoftwareVersion.DisplayVersion)
+   tr=CType(app.ApplicationAddIns.ItemById("{90AF7F40-0C01-11D5-8E83-0010B541CD80}"),Inventor.TranslatorAddIn)
+   If Not tr.Activated Then tr.Activate()
+   If data.Length<>353 Then Throw New Exception("Expected 352 occurrences")
+   Dim dc As Inventor.AssemblyDocument=Build("DC",25)
+   Dim nc As Inventor.AssemblyDocument=Build("NC",141)
+   Dim pg As Inventor.AssemblyDocument=Build("PG",61)
+   If files.Count<>70 Then Throw New Exception("Expected 70 parts")
+   Dim mainDoc As Inventor.AssemblyDocument=NewAsm()
+   Dim c As Inventor.AssemblyComponentDefinition=mainDoc.ComponentDefinition
+   AddLength(c,"spust",500)
+   Place(c,pg.FullFileName,"PG","0 mm","0 mm","0 mm")
+   Place(c,nc.FullFileName,"NC","0 mm","0 mm","500 mm - spust")
+   For i As Integer=1 To 6
+    Dim id As String=i.ToString("00")
+    AddLength(c,"lift_" & id,0)
+    Place(c,dc.FullFileName,"DC" & id,Mm(300*(i-1)),"0 mm","500 mm - spust + lift_" & id)
+   Next
+   c.BOM.PartsOnlyViewEnabled=True
+   c.BOM.StructuredViewEnabled=True
+   For Each d As Double In New Double(){500,250,0,500}
+    pg.ComponentDefinition.Parameters.UserParameters.Item("spust_PG").Value=d/10
+    c.Parameters.UserParameters.Item("spust").Value=d/10
+    If Not pg.Update2(False) OrElse Not mainDoc.Update2(False) Then Throw New Exception("Update d")
+    Dim checkZ As Double=10*pg.ComponentDefinition.Occurrences.ItemByName("PG_Z02_Centralni_blok").Transformation.Translation.Z
+    If Math.Abs(checkZ-(677.5-d))>0.01 Then Throw New Exception("PG datum")
+    Log("d=" & d & " block bottom " & checkZ)
+   Next
+   For Each z As Double In New Double(){2,50,130,620,0}
+    c.Parameters.UserParameters.Item("lift_01").Value=z/10
+    If Not mainDoc.Update2(False) Then Throw New Exception("DC update")
+    If Math.Abs(10*c.Occurrences.ItemByName("DC01").Transformation.Translation.Z-z)>0.01 Then Throw New Exception("DC datum")
+    Log("DC01 z=" & z)
+   Next
+   pg.Save()
+   mainDoc.SaveAs(dest & "DC001_R07.iam",False)
+   For Each doc As Inventor.AssemblyDocument In New Inventor.AssemblyDocument(){dc,nc,pg,mainDoc}
+    Try
+     SheetFor(doc)
+    Catch problem As Exception
+     Log("DRAWING FAILED " & doc.DisplayName & " " & problem.Message)
+    End Try
+   Next
+   Log("Assembly generated. Reopen and check BOM, interferences, views and origin planes.")
+  Catch problem As Exception
+   Log("FAIL " & problem.ToString())
+   Throw
+  End Try
+  MsgBox(journal)
+ End Sub
+ Private Function PartFile(ByVal name As String) As String
+  If files.ContainsKey(name) Then Return files(name)
+  If System.IO.Path.GetFileName(name)<>name Then Throw New Exception("Invalid path")
+  Dim src As String=root & "\STEP\Parts\" & name
+  If Not System.IO.File.Exists(src) Then src=root & "\..\R04_Greda\Parts\" & name
+  Select Case name
+   Case "U01_Cev_32x1p5_R07.stp"
+    Return Turned(name,32,29,408,True)
+   Case "PG_Z01_WH50.stp"
+    Return Turned(name,50,29.7,1587.5,False)
+   Case "PG_Z04_Kuciste.stp"
+    Return Turned(name,88,75,348,False)
+   Case "PG_Z05_KS50PP_REF.stp"
+    Return Turned(name,75,50.05,100,False)
+   Case "PG_Z06_Brisac_REF.stp"
+    Return Turned(name,80,50.3,9,False)
+   Case "PG_Z10_Klipnjaca.stp"
+    Return Turned(name,25,0,580,False)
+   Case "PG_Z10_Nos.stp"
+    Return Turned(name,40,25.3,28,False)
+   Case "PG_Z11_Spojnica_REF.stp"
+    Return Turned(name,38,16,20,False)
+   Case "PG_Z13_Osovina_REF.stp"
+    Return Turned(name,20,0,80,False)
+   Case "PG_Z13_Remenica_REF.stp"
+    Return Turned(name,60,20,22,False)
+  End Select
+  Log("Reading " & name)
+  Dim medium As Inventor.DataMedium=app.TransientObjects.CreateDataMedium()
+  medium.FileName=System.IO.Path.GetFullPath(src)
+  Dim ctx As Inventor.TranslationContext=app.TransientObjects.CreateTranslationContext()
+  ctx.Type=Inventor.IOMechanismEnum.kFileBrowseIOMechanism
+  Dim options As Inventor.NameValueMap=app.TransientObjects.CreateNameValueMap()
+  Dim source As Object=Nothing
+  tr.Open(medium,ctx,options,source)
+  Dim doc As Inventor.Document=CType(source,Inventor.Document)
+  Dim body As Inventor.SurfaceBody
+  If TypeOf source Is Inventor.PartDocument Then
+   Dim pc As Inventor.PartComponentDefinition=CType(source,Inventor.PartDocument).ComponentDefinition
+   If pc.SurfaceBodies.Count<>1 Then Throw New Exception(name & " bodies")
+   body=pc.SurfaceBodies.Item(1)
+  Else
+   Dim ac As Inventor.AssemblyComponentDefinition=CType(source,Inventor.AssemblyDocument).ComponentDefinition
+   If ac.Occurrences.AllLeafOccurrences.Count<>1 Then Throw New Exception("multi-part " & name)
+   Dim leaf As Inventor.ComponentOccurrence=ac.Occurrences.AllLeafOccurrences.Item(1)
+   If leaf.SurfaceBodies.Count<>1 Then Throw New Exception(name & " wrapper")
+   body=leaf.SurfaceBodies.Item(1)
+  End If
+  If Not body.IsSolid Then Throw New Exception("Open shell " & name)
+  Dim part As Inventor.PartDocument=CType(app.Documents.Add(Inventor.DocumentTypeEnum.kPartDocumentObject,Template(Inventor.DocumentTypeEnum.kPartDocumentObject),False),Inventor.PartDocument)
+  Dim fs As Inventor.NonParametricBaseFeatures=part.ComponentDefinition.Features.NonParametricBaseFeatures
+  Dim spec As Inventor.NonParametricBaseFeatureDefinition=fs.CreateDefinition()
+  Dim shapes As Inventor.ObjectCollection=app.TransientObjects.CreateObjectCollection()
+  shapes.Add(app.TransientBRep.Copy(body))
+  spec.BRepEntities=shapes
+  spec.OutputType=Inventor.BaseFeatureOutputTypeEnum.kSolidOutputType
+  fs.AddByDefinition(spec)
+  Dim file As String=dest & System.IO.Path.GetFileNameWithoutExtension(name) & ".ipt"
+  If Not part.Update2(False) OrElse part.ComponentDefinition.SurfaceBodies.Count<>1 Then Throw New Exception("IPT " & name)
+  part.SaveAs(file,False)
+  part.Close(True)
+  doc.Close(True)
+  files.Add(name,file)
+  Return file
+ End Function
+ Private Function Turned(ByVal name As String,ByVal od As Double,ByVal bore As Double,ByVal length As Double,ByVal reverse As Boolean) As String
+  Dim doc As Inventor.PartDocument=CType(app.Documents.Add(Inventor.DocumentTypeEnum.kPartDocumentObject,Template(Inventor.DocumentTypeEnum.kPartDocumentObject),False),Inventor.PartDocument)
+  Dim c As Inventor.PartComponentDefinition=doc.ComponentDefinition
+  Dim sk As Inventor.PlanarSketch=c.Sketches.Add(c.WorkPlanes.Item(3),False)
+  Dim origin As Inventor.SketchPoint=CType(sk.AddByProjectingEntity(c.WorkPoints.Item(1)),Inventor.SketchPoint)
+  For Each diameter As Double In New Double(){od,bore}
+   If diameter=0 Then Continue For
+   Dim circle As Inventor.SketchCircle=sk.SketchCircles.AddByCenterRadius(origin,diameter/20)
+   Dim dimD As Inventor.DiameterDimConstraint=sk.DimensionConstraints.AddDiameter(circle,app.TransientGeometry.CreatePoint2d(diameter/10,If(diameter=od,1.0,-1.0)))
+   dimD.Parameter.Name=If(diameter=od,"D_spolja","D_unutra")
+  Next
+  Dim up As Inventor.UserParameter=c.Parameters.UserParameters.AddByValue("L_ref",length/10,Inventor.UnitsTypeEnum.kMillimeterLengthUnits)
+  Dim ex As Inventor.ExtrudeFeatures=c.Features.ExtrudeFeatures
+  Dim def As Inventor.ExtrudeDefinition=ex.CreateExtrudeDefinition(sk.Profiles.AddForSolid(),Inventor.PartFeatureOperationEnum.kJoinOperation)
+  def.SetDistanceExtent("L_ref",If(reverse,Inventor.PartFeatureExtentDirectionEnum.kNegativeExtentDirection,Inventor.PartFeatureExtentDirectionEnum.kPositiveExtentDirection))
+  ex.Add(def)
+  For Each test As Double In New Double(){length,length+10,length}
+   up.Value=test/10
+   If Not doc.Update2(False) OrElse sk.ConstraintStatus<>Inventor.ConstraintStatusEnum.kFullyConstrainedConstraintStatus Then Throw New Exception("Sketch " & name)
+   Dim box As Inventor.Box=c.SurfaceBodies.Item(1).RangeBox
+   Dim actual As Double=10*(box.MaxPoint.Z-box.MinPoint.Z)
+   If Math.Abs(actual-test)>0.01 Then Throw New Exception("Length " & name)
+   Log(name & " mm " & actual)
+  Next
+  Dim file As String=dest & System.IO.Path.GetFileNameWithoutExtension(name) & ".ipt"
+  doc.SaveAs(file,False)
+  doc.Close(True)
+  files.Add(name,file)
+  Return file
+ End Function
+ Private Function NewAsm() As Inventor.AssemblyDocument
+  Return CType(app.Documents.Add(Inventor.DocumentTypeEnum.kAssemblyDocumentObject,Template(Inventor.DocumentTypeEnum.kAssemblyDocumentObject),True),Inventor.AssemblyDocument)
+ End Function
+ Private Sub AddLength(ByVal c As Inventor.AssemblyComponentDefinition,ByVal key As String,ByVal v As Double)
+  c.Parameters.UserParameters.AddByValue(key,v/10,Inventor.UnitsTypeEnum.kMillimeterLengthUnits)
+ End Sub
+ Private Sub Place(ByVal c As Inventor.AssemblyComponentDefinition,ByVal file As String,ByVal label As String,ByVal x As String,ByVal y As String,ByVal z As String)
+  Dim o As Inventor.ComponentOccurrence=c.Occurrences.Add(file,app.TransientGeometry.CreateMatrix())
+  o.Grounded=False
+  o.Name=label
+  Dim xyz As String()={x,y,z}
+  For i As Integer=1 To 3
+   Dim plane As Inventor.WorkPlane=c.WorkPlanes.Item(i)
+   Dim n As Inventor.UnitVector=plane.Plane.Normal
+   Dim sign As Double=If(i=1,n.X,If(i=2,n.Y,n.Z))
+   If Math.Abs(sign)<0.9999 Then Throw New Exception("Plane order")
+   Dim prox As Object=Nothing
+   Dim wp As Inventor.WorkPlane
+   If o.DefinitionDocumentType=Inventor.DocumentTypeEnum.kPartDocumentObject Then
+    wp=CType(o.Definition,Inventor.PartComponentDefinition).WorkPlanes.Item(i)
+   Else
+    wp=CType(o.Definition,Inventor.AssemblyComponentDefinition).WorkPlanes.Item(i)
+   End If
+   o.CreateGeometryProxy(wp,prox)
+   c.Constraints.AddFlushConstraint(plane,prox,If(sign<0,"-(" & xyz(i-1) & ")",xyz(i-1)))
+  Next
+ End Sub
+ Private Function Build(ByVal group As String,ByVal expected As Integer) As Inventor.AssemblyDocument
+  Dim doc As Inventor.AssemblyDocument=NewAsm()
+  Dim c As Inventor.AssemblyComponentDefinition=doc.ComponentDefinition
+  If group="PG" Then AddLength(c,"spust_PG",500)
+  If group="DC" Then AddLength(c,"otvor_REF",12)
+  For i As Integer=1 To data.Length-1
+   Dim a As String()=data(i).Split(";"c)
+   Dim key As String=a(1)
+   If a(0)<>group OrElse (group="DC" AndAlso Not key.StartsWith("DC01_")) Then Continue For
+   Dim z As String=Mm(Num(a(5)))
+   If System.Text.RegularExpressions.Regex.IsMatch(key,"^PG_Z(01|02|03|08|10_Klip|11|19)") Then z &= " + 500 mm - spust_PG"
+   If System.Text.RegularExpressions.Regex.IsMatch(key,"^DC01_(01_|02_|05_|U08_|P01B_)") Then z &= " + 12 mm - otvor_REF"
+   Place(c,PartFile(a(2)),key,Mm(Num(a(3))),Mm(Num(a(4))),z)
+  Next
+  If Not doc.Update2(False) OrElse c.Occurrences.Count<>expected Then Throw New Exception(group)
+  c.BOM.StructuredViewEnabled=True
+  doc.SaveAs(dest & "DC001_" & group & "_R07.iam",False)
+  Log(group & " " & expected)
+  Return doc
+ End Function
+ Private Sub SheetFor(ByVal model As Inventor.AssemblyDocument)
+  Dim tpl As String=Template(Inventor.DocumentTypeEnum.kDrawingDocumentObject)
+  Dim dr As Inventor.DrawingDocument=CType(app.Documents.Add(Inventor.DocumentTypeEnum.kDrawingDocumentObject,tpl,True),Inventor.DrawingDocument)
+  Dim sh As Inventor.Sheet=dr.ActiveSheet
+  Dim tg As Inventor.TransientGeometry=app.TransientGeometry
+  Dim style As Inventor.DrawingViewStyleEnum=Inventor.DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle
+  Dim scale As Double=Math.Min(sh.Width,sh.Height)*0.28/If(model.FullFileName.EndsWith("_DC_R07.iam"),80.0,245.0)
+  Dim v As Inventor.DrawingView=sh.DrawingViews.AddBaseView(model,tg.CreatePoint2d(sh.Width*0.25,sh.Height*0.35),scale,Inventor.ViewOrientationTypeEnum.kFrontViewOrientation,style)
+  sh.DrawingViews.AddProjectedView(v,tg.CreatePoint2d(sh.Width*0.65,sh.Height*0.35),style)
+  sh.DrawingViews.AddProjectedView(v,tg.CreatePoint2d(sh.Width*0.25,sh.Height*0.74),style)
+  sh.DrawingViews.AddBaseView(model,tg.CreatePoint2d(sh.Width*0.65,sh.Height*0.74),scale*0.7,Inventor.ViewOrientationTypeEnum.kIsoTopRightViewOrientation,style)
+  sh.DrawingNotes.GeneralNotes.AddFitted(tg.CreatePoint2d(sh.Width*0.1,sh.Height*0.94),"DC-001 R07 REF | KONCEPT - NIJE ZA IZRADU")
+  dr.Update()
+  dr.SaveAs(System.IO.Path.ChangeExtension(model.FullFileName,System.IO.Path.GetExtension(tpl)),False)
+  Log("Views " & model.DisplayName)
+ End Sub
+End Class

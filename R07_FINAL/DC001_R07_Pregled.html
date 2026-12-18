@@ -9,10 +9,10 @@
 <div class="tools" id="tools"><button data-v="iso">3D</button><button data-v="f">Spreda</button><button data-v="s">Bok</button><button data-v="b">Pozadi</button><button data-v="t">Odozgo</button><button id="fit" title="Vrati pogled">↺</button><button id="full" title="Ceo ekran">⛶</button></div>
 <div class="hint"><span>Prevuci za rotaciju · Točkić za zum · Shift + prevuci za pomeranje</span></div></div>
 <div class="legend"><span><i style="background:#1c8991"></i>DC · 6 glava</span><span><i style="background:#316399"></i>NC · nosač</span><span><i style="background:#db8727"></i>PG · podizač</span><span><i style="background:#8397a6"></i>Nepokretni delovi</span></div></div>
-<aside><div class="section"><div class="flex"><span class="eyebrow">Zajednički hod</span><button id="play" class="primary">▶ Pokreni</button></div><label>Spuštanje od vrha <b id="lift">500 mm</b></label><input id="d" aria-label="Spuštanje od vrha" type="range" min="-10" max="510" value="500"><div class="pills" id="ds"><button data-d="-10">−10</button><button data-d="0">Gore</button><button data-d="250">250</button><button data-d="500">Dole</button><button data-d="510">+10</button></div><div class="note">Krajnjih ±10 mm služi samo za proveru prostora.</div></div>
+<aside><div class="section"><div class="flex"><span class="eyebrow">Zajednički hod</span><button id="play" class="primary">▶ Pokreni</button></div><label>Spuštanje od vrha <b id="lift">500 mm</b></label><input id="d" aria-label="Spuštanje od vrha" type="range" min="-10" max="510" value="500"><div class="pills" id="ds"><button data-d="-10">−10</button><button data-d="0">Gore</button><button data-d="250">250</button><button data-d="500">Dole</button><button data-d="510">+10</button></div><div class="note">Krajnjih ±10 mm samo za proveru. Crveno na nosaču označava rizik po X. Širina ambalaže služi računu razmaka, slika je shematska.</div></div>
 <div class="section"><div class="flex"><h3>Jedna glava</h3><select id="head" aria-label="Izaberi dozirno mesto"><option>DC01</option><option>DC02</option><option selected>DC03</option><option>DC04</option><option>DC05</option><option>DC06</option></select></div>
-<div class="pills tight" id="zs"><button data-z="0">Leži</button><button data-z="2">+2</button><button data-z="50">+50</button><button data-z="130">Vađenje</button></div><div class="pills tight" id="valve"><button data-h="0">Zatvoren</button><button data-h="10">10 mm</button><button data-h="12">12 mm</button></div>
-<div class="status" id="opt"></div></div>
+<div class="pills tight" id="zs"><button data-z="0">Leži</button><button data-z="2">+2</button><button data-z="50">+50</button><button data-z="130">+130</button><button data-z="620">Izvadi</button></div><div class="pills tight" id="valve"><button data-h="0">Zatvoren</button><button data-h="10">10 mm</button><button data-h="12">12 mm</button></div>
+<label>Osa izabrane glave <b id="xo"></b></label><input type="range" min="90" max="1830" id="pos" aria-label="Položaj X"><label><span>Širina ambalaže REF</span><select id="width"><option>300</option><option>240</option><option>180</option></select></label><div id="risk" class="note" role="status"></div><div class="status" id="opt"></div></div>
 <div class="section"><label>Raspored osa <select id="pitch"><option>300</option><option>240</option><option>200</option></select> mm</label><label class="tight">Izbačaj do cevi <b id="eo">220 mm</b></label><input id="e" aria-label="Izbačaj do cevi" type="range" min="200" max="260" value="220" step="1">
 <div class="toggles" id="tog"><label><input id="can" type="checkbox" checked>Kanisteri</label><label><input id="beam" type="checkbox" checked>Snop</label><label><input id="tags" type="checkbox" checked>Kote</label></div></div>
 <div class="section"><div class="flex"><div class="eyebrow">Kote od poda · mm</div><button id="reset" class="mini">Početno</button></div><div class="vals" id="vals"></div><div class="note" id="baseInfo"></div></div></aside></div>
@@ -28,10 +28,17 @@ for(const [k,v] of Object.entries(JSON.parse($('raw').textContent)))mesh[k.split
 let mode=0,az=-.38,alt=.22,zoom=1,ox=0,oy=0,lift=0,h=0,playing=false,view='iso',timer=0,renderID=0,quick=false;
 const c={blue:0x356b9d,navy:0x244663,sl:0x95acbc,lt:0xd6e1e8,dark:0x4d697d,steel:0xb3c5d2,teal:0x168a8f,mint:0x50b6b1,orange:0xdc8424,gold:0xf4ae45,brown:0x9e5527,red:0xcd4025,green:0x1e9b55};
 const media={matches:false};
-const get=()=>{let d=+$('d').value,f=$('head').selectedIndex,e=+$('e').value,p=+$('pitch').value,x=950+(f-2.5)*p,rail=1837-d,j=717.5-d,tip=1332-d+lift-h;return {d,f,e,p,x,rail,j,tip,y:e-75,n:rail-55+lift}};
+let offsets=Array(6).fill(0);
+function xpos(i,p){return 950+(i-2.5)*p+offsets[i]}
+function risk(i,p){let x=xpos(i,p),r=[];
+ if(x<(i<3?115:1015)||x>(i<3?908:1808))r.push("kraj šine");
+ if(Math.min(Math.abs(x-350),Math.abs(x-1550))<92)r.push("alat R40 × 80 uz Z03");
+ if(i>0){let gap=x-xpos(i-1,p);if(gap<100)r.push("nosači");if($('can').checked&&gap<=+$('width').value)r.push("ambalaža "+(gap-+$('width').value)+" mm")}
+ return r.length?"DC0"+(i+1)+" · "+r.join(", "):""}
+const get=()=>{let d=+$('d').value,f=$('head').selectedIndex,e=+$('e').value,p=+$('pitch').value,x=xpos(f,p),rail=1837-d,j=717.5-d,tip=1332-d+lift-h;return {d,f,e,p,x,rail,j,tip,y:e-75,n:rail-55+lift}};
 function frame(a){
  const {x,y,e,p,rail:r,j,tip,n}=a;
- return [[[950,35,1160],2190,2370,-.46,.29],[[950,0,1160],1850,2450,.50,.19],[[350,50,r+165],660,675,-1.2,.19],[[x-10,e-42,r+99+lift*.4],415,510,-1.01,.39],[[950,0,1560],1890,1550,2.50,.36],[[x,e,tip+22],96,110,-.27,.05]][mode]
+ return [[[950,35,1160+lift*.45],2190,2370+lift*.95,-.46,.29],[[950,0,1160],1850,2450,.50,.19],[[350,50,r+165],660,675,-1.2,.19],[[x-10,e-42,r+99+lift*.4],415+lift*.55,510+lift*1.55,-1.01,.39],[[950,0,1560],1890,1550,2.50,.36],[[x,e,tip+22],96,110,-.27,.05]][mode]
 }
 let W,H,sc,pix,img,Z,ids,idx,ct,rx,ry,ux,uy,uz,nx,ny,nz,fac,detail,tags=[],lines=[];
 const X=(x,y,z)=>ct[0]+x*rx+y*ry,Y=(x,y,z)=>ct[1]+x*ux+y*uy+z*uz,V=(x,y,z)=>x*nx+y*ny+z*nz;
@@ -93,8 +100,8 @@ function scene(a){
      cyl(t,0,b-38,b+38,42,orange);box(t,(y-75)/2,b,82,y-75,74,orange);
      box(t,y-67.5,r+230.5,98,15,393,blue);
      for(let dx of [-32,32])bar([t+dx,y-60,b],[t+dx,y-55,b],6,navy,6);
-     box(t,y-67.5,r-8,98,15,84,blue);
-     for(let s of [-1,1]){box(t,y-30,r+s*56,98,60,12,blue);for(let dx of [-31,31])cyl(t+dx,y-52,r+s*62,r+s*68,6,navy,6)}
+     box(t,y-67.5,r-18,98,15,104,blue);
+     for(let s of [-1,1]){box(t,y-30,r+(s<0?-60:56),98,60,s<0?20:12,blue);for(let dx of [-31,31])cyl(t+dx,y-52,r+s*62,r+s*68,6,navy,6)}
      for(let s of [-1,1])bar([t+s*22,-34,b],[t+s*22,-44,b],7,navy,6)
    }
  }
@@ -114,10 +121,10 @@ function scene(a){
  if(mode===1||mode===2)return;
  for(let i=0;i<6;i++){
    if((mode===3||mode===5)&&i!==f)continue;
-   let x=950+(i-2.5)*p, z=(i===f?lift:0),u=i===f?h:0,ns=r-55+z,b=ns-450;
+   let x=xpos(i,p), z=(i===f?lift:0),u=i===f?h:0,ns=r-55+z,b=ns-450;
    let fc=i===f?c.teal:(media.matches?0x87c6cd:0x388894);
    if(whole&&$('can').checked){
-     if(p>=300){
+     if(+$('width').value>=300){
        for(let l of [-1,1]){
         for(let s of [-1,1]){line([x+l*146,e+s*146,800],[x+l*146,e+s*146,1120],'#89a3b9',1.15);line([x+l*146,e+s*146,1120],[x+l*35,e+s*35,1198],'#89a3b9',1.1)}
         for(let q of [800,1120]){line([x-146,e+l*146,q],[x+146,e+l*146,q]);line([x+l*146,e-146,q],[x+l*146,e+146,q])}
@@ -128,7 +135,7 @@ function scene(a){
    if(mode!==5){
      if(detail&&(mode===3||zoom>1.9)){cad('12WN-SU-ZU-block',x+50,y+10,r,navy);cad('HK1200MW',x-40,y+10,r,gold)}
      else{box(x,y+17,r,44,14,40,navy);box(x-40,y+17,r,19,14,40,gold);cyl(x-40,y+21.7,r+20,r+30,5,brown)}
-     box(x-11.5,y+27.5,r-17,85,7,76,blue);
+     box(x-11.5,y+27.5,r-17,85,7,76,risk(i,p)?red:blue);
      for(let [o,dx,dz] of [[0,7.5,14],[-40,6.5,15]]) for(let l of [-1,1])for(let t of [-1,1])bar([x+o+dx*l,y+31,r+dz*t],[x+o+dx*l,y+34,r+dz*t],2.75,navy,6)
      // Papuča ulazi odozgo. Probni aktivni preklop 95 pri z=0.
      box(x,y+37.5,r-7.5,56,7,95,blue);
@@ -139,11 +146,11 @@ function scene(a){
      cyl(x,e,b+42,ns,16,steel);cyl(x,e,ns,ns+177,22,fc);
      for(let k of [4,114,166])cyl(x,e,ns+k,ns+k+8,23.5,dark);
      // Zavaren zadnji kosi dovod i priključna ravan bez creva.
-     const tc=v=>[x,e-v,ns+140+v*Math.sqrt(3)];
+     const tc=v=>[x,e-v,ns+90+v*171.244/70];
      bar(tc(0),tc(67),20.5,steel);bar(tc(64),tc(70),25.25,dark);
      bar(tc(70),tc(70.15),19,navy);
      cyl(x,e,ns+177,ns+193,16,dark);cyl(x,e,ns+193,ns+246,4,steel);
-     cyl(x,e,ns+203-u,ns+222-u,9,gold,8);
+     cyl(x,e,ns+206-u,ns+222-u,9,gold,8);
      for(let t of [-1,1])cyl(x+27*t,e,ns+170,ns+244,4.5,dark);
      box(x,e,ns+245,68,56,8,sl);box(x,e,ns+277,50,50,56,navy);
      for(let t of [-1,1])box(x,e,ns+277+t*24,51,51,8,lt);
@@ -163,7 +170,7 @@ function callouts(a){
  if(mode===1){tag(950,-160,1410,'Servo iza IMT',80,-42);tag(950,0,1150,'IMT 050',68,40);tag(350,0,1260,'4 × KS50-PP',-65,-35);tag(1550,0,j,'Z   '+fmt(j),45,30);tag(950,0,1590,'1.590',-63,-35);tag(350,0,r+390,'Z01',-68,-23)}
  if(mode===2){tag(350,78,r+207,'Z03  ·  K = 390',55,12);tag(350,0,r+390,'Prihvat',-45,-31);tag(350,44,1590,'Ploča',-42,26);tag(270,y-30,r,'G01',44,45)}
  if(mode===3){tag(x,e,n+96,'DC0'+(f+1)+'   /   +'+lift,66,-28);tag(x-40,y+20,r+27,'Zimmer',-55,-36);tag(x,e-70,n+261,'Tri-Clamp',-47,-32);tag(x,y+45,r-55,'N05   /   oslonac',-48,53);if($('beam').checked)tag(x,e+38,n+112,'N08',47,26)}
- if(mode===4){tag(950,50,1590,'Ravna ploča',60,-40);tag(950,0,1120,'IMT 050',-60,32);tag(950,y-60,r,'G01',-61,31);tag(950-p/2,e-70,r+206,'Ulaz DC03',-45,-55)}
+ if(mode===4){tag(950,50,1590,'Ravna ploča',60,-40);tag(950,0,1120,'IMT 050',-60,32);tag(950,y-60,r,'G01',-61,31);tag(xpos(2,p),e-70,r+206,'Ulaz DC03',-45,-55)}
  if(mode===5){tag(x+14,e,tip+h+33,'D03   /   sedište',45,-35);tag(x,e,tip+5,'D01   /   h = '+h,-56,35);tag(x,e,tip+h+27,'D04   /   vođica',-45,-37)}
 }
 
@@ -191,18 +198,25 @@ function draw(){
 const list=x=>Array.from($(x).children);
 function info(){
  let a=get(),{d,e,p,f,x,rail:r,n,j,tip,y}=a;
+ $('pos').value=x;$('xo').textContent=mm(x);
+ let issues=offsets.map((_,i)=>risk(i,p)).filter(Boolean);
+ if(e<220)issues.push('Y ispod rezerve 10 mm');
+ if(h===12)issues.push('U08 do mosta samo 1 mm');
+ if(lift===620)issues.push('Servis · vrh cilindra '+mm(n+305));
+ $('risk').style.color=issues.length?'#a53316':'#07665d';
+ $('risk').textContent=issues.join(' / ')||'REF · bez upozorenja za izabrane granice';
  $('lift').textContent=mm(d);$('eo').textContent=mm(e);
  function active(id,check){list(id).forEach((b,i)=>{let yes=check(b,i);b.classList.toggle('active',yes);if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',yes)})}
  active('tabs',(b,i)=>i===mode);active('tools',b=>b.dataset.v===view);active('valve',b=>+b.dataset.h===h);active('ds',b=>+b.dataset.d===d);active('zs',b=>+b.dataset.z===lift);
 
  $('play').textContent=playing?'Ⅱ Pauza':'▶ Pokreni';
- $('opt').textContent=lift===130?'Papuča je izašla iz gnezda. Proveriti prisustvo pre starta.':lift?'Prekid snopa · zahtev za stop PG. '+(lift===50?'Preostali probni zahvat 45 mm.':'Detekcija na +2 mm je cilj.'):h?'Otvoren samo izabrani ventil. Zastavica ostaje na telu.':'Glava na osloncu · snop slobodan.';
+ $('opt').textContent=lift>=130?'Papuča je izašla iz gnezda. Proveriti prisustvo pre starta.':lift?'Prekid snopa · zahtev za stop PG. '+(lift===50?'Preostali probni zahvat 45 mm.':'Detekcija na +2 mm je cilj.'):h?'Otvoren samo izabrani ventil. Zastavica ostaje na telu.':'Glava na osloncu · snop slobodan.';
  $('opt').className='status '+(lift?'err':h?'warn':'');
  $('vals').innerHTML=[['Osa jarma',j],['Osa šine',r],['Oslonac N05',r-55],['Vrh DC0'+(f+1),tip]].map(([l,t])=>'<div><small>'+l+'</small><b>'+fmt(t)+'</b></div>').join('');
  $('baseInfo').textContent='Vrh od trake '+mm(tip-800)+' · X '+mm(x)+'. '+(d<0||d>500?'Provera rezerve.':lift?'PG miruje u prikazanom položaju.':'');
  $('which').textContent=['Tri nezavisna kretanja','Podizanje uvlačenjem','Dva zadnja sedla','Slobodno izdizanje','Jedna ravna ploča','Sedište i bloker'][mode];
  $('explain').textContent=['Obe osovine, jaram i greda prelaze isti put. Papuča može zasebno da izađe nagore. Bloker se otvara nadole.','Telo IMT i servo ostaju fiksni. Klipnjača je okrenuta nadole i vezana je za sredinu jarma.','Sa osovina na X 350 i 1.550 sedla se spuštaju ispred ploče do zadnjeg zida G01. Šine ostaju slobodne. Vijci i rebra su ilustrativni.','N04 vodi N06. Na osloncu N05 glava leži pod sopstvenom težinom. Proba +130 prikazuje izlazak iz 95 mm probnog zahvata.','Prihvat je probno 390 mm iznad ose šine. Sedla se spuštaju ispred ploče. Proveriti prelaz kod prednje ivice, stvarne mehove i spojeve.','Otvoreni prikaz prednje polovine ventila R03. Na zatvorenom ventilu izostavljen je slobodan O-ring. M4 je označen nominalnim omotačem.'][mode];
- let tests=[['Ispod jarma do dna',j-120],['Jaram do donje čaure',1170-j],['Zadnji zid G01 do ploče po Y',y-120],['Krak do ivice ploče po Y',y-135],['Kućište do ambalaže po Y',e-150-60],['Rezerva uz meh od 60 mm',r+390-38-1599-60],['Vrh od trake',tip-800]];
+ let tests=[['Zahvat N06',Math.max(0,95-lift)],['U08 do mosta',13-h],['Osa X',x],['Ispod jarma do dna',j-120],['Jaram do donje čaure',1170-j],['Zadnji zid G01 do ploče po Y',y-120],['Krak do ivice ploče po Y',y-135],['Kućište do ambalaže po Y',e-150-60],['Rezerva uz meh od 60 mm',r+390-38-1599-60],['Vrh od trake',tip-800]];
  $('clear').innerHTML=tests.map(([n,v])=>'<tr><td>'+n+'</td><td style="color:'+(v<=0?'#bb3216':'#07665d')+'">'+mm(v)+'</td></tr>').join('');
  $('condition').textContent=(e<=210?'Projekcija kanistera doseže kućište. ':'')+(e<=210?'Moguć sudar na ivici ploče. ':'')+'Razmaci su projekcije probnih oblika. Unutrašnje dno kanistera još nije izmereno.';
 }
@@ -212,11 +226,13 @@ function fit(v='iso'){view=v;let q=frame(get());[az,alt]=({iso:[q[3],q[4]],f:[0,
 list('tabs').forEach((b,i)=>b.onclick=()=>{mode=i;fit()});list('tools').forEach(b=>{if(b.dataset.v)b.onclick=()=>fit(b.dataset.v)});
 $('fit').onclick=()=>fit();$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen()}catch{fit()}};
 list('ds').forEach(b=>b.onclick=()=>{stop();$('d').value=b.dataset.d;update()});
-list('zs').forEach(b=>b.onclick=()=>{stop();lift=+b.dataset.z;h=0;update()});
-list('valve').forEach(b=>b.onclick=()=>{stop();h=+b.dataset.h;lift=0;update()});
-for(let id of ['pitch','head','can','beam','tags'])$(id).onchange=()=>{stop();update()};
+list('zs').forEach(b=>b.onclick=()=>{stop();lift=+b.dataset.z;update()});
+list('valve').forEach(b=>b.onclick=()=>{stop();h=+b.dataset.h;update()});
+$('pos').oninput=()=>{stop();let {f,p}=get();offsets[f]=+$('pos').value-950-(f-2.5)*p;update(true)};
+$('pitch').onchange=()=>{stop();offsets.fill(0);update()};
+for(let id of ['head','can','beam','tags','width'])$(id).onchange=()=>{stop();update()};
 for(let id of ['e','d'])$(id).oninput=()=>{stop();update(true)};
-$('reset').onclick=()=>{stop();$('d').value=500;$('e').value=220;$('pitch').value=300;$('head').selectedIndex=2;for(let k of ['tags','can','beam'])$(k).checked=true;h=lift=mode=0;fit()};
+$('reset').onclick=()=>{stop();offsets.fill(0);$('width').value=300;$('d').value=500;$('e').value=220;$('pitch').value=300;$('head').selectedIndex=2;for(let k of ['tags','can','beam'])$(k).checked=true;h=lift=mode=0;fit()};
 let last=0,sign=1;
 function animate(t){if(!playing)return;let a=get(),s=a.d+sign*Math.round(Math.min(120,t-last)*.16);
  if(Math.abs(t-last)<33){requestAnimationFrame(animate);return}
