@@ -1,0 +1,25 @@
+# Agrochemie DC-001 · Primopredaja R07
+
+**18.12.2026. · Koncept za proveru u mašinskom birou**
+
+## Prvo otvaranje
+
+Pokreni START.cmd iz korena projekta ili otvori [pregled R07](R07_FINAL/DC001_R07_Pregled.html) lokalno u Chrome-u ili Edge-u. Probaj „Dole“, zatim „Veza grede“ i „Bok“. Na „Gnezdo“ pogledaj +2, +50 i vađenje. Na „Ventil“ proveri 12 mm pri donjem radnom položaju. Pokretač ne pokreće mašinu. Iz ZIP-a radi bez mreže. Za osvežavanje koristi klon grane main.
+
+Za nastavak u Codexu otvori ovaj korenski folder i predaj [START_CODEX.md](START_CODEX.md). Kompletan tehnički zadatak je [01_ZADATAK_R07.md](R07_FINAL/01_ZADATAK_R07.md). Sve putanje su relativne.
+
+## Stanje pri predaji
+
+- **R07** sadrži interaktivni prikaz, probni proračun i zadatak. Provereno je 4.689 kombinacija položaja i tri namerno neuspešna primera. Rezultati su u [PROVERE.md](R07_FINAL/PROVERE.md). Geometrijski prikaz koristi prethodne CAD elemente i pojednostavljene omotače novih delova. Otvoreni zadaci su potvrda celine u Inventoru, provere stvarnih delova i prototip.
+- **PG** ima jednu ravnu ploču iznad kompletnog pogona. Grba ranije označena A1 je odbačena. Transporter ostaje na 800. P = 1.590, K = 390 i E = 220 su vrednosti za probu. Greda ide ispred ploče. Dva nova zadnja sedla povezuju je sa osovinama preko ivice. Ostaje nominalno 10 mm po dubini između kraka i ivice, 20 mm vertikalne rezerve iznad sabijenog meha. Proveriti vijke, ukrućenja, položaj kućišta i odstupanja.
+- **NC** zadržava G01 i dva CPC segmenta. Šest nezavisnih X položaja zaključava se pomoću Zimmer stega. Otvoren lastin rep vodi glavu po Z. Nema gornjeg osigurača. Pri udaru cilj je prekid snopa do +2 i vođenje do +50. Za trenutno stanje bez glave potrebno je zasebno potvrditi prisustvo.
+- **DC** zadržava R03, šipku Ø6, O-ring 2-118 i konus. Proveriti stvarnu visinu dna, slobodan presek grla, sile i zaptivanje. Minimum je 6 bar vazduha, proizvod do 3 bar. Za 10 L cilj je 300 kom/h sa šest mesta. Aktuelna granica sklopa je kosi Tri-Clamp priključak. Creva, nosač merača i konačni ram slede kasnije.
+
+## Izvori i otvoreni poslovi
+
+1. [R05](R05_Priprema/Zajednicki_zadatak/01_ZADATAK_ZA_CODEX.md) definiše DC, NC i pravila Inventora. Pogon je dopunjen kroz P04. Staru uvodnu napomenu o čekanju PG zanemari.
+2. [R06](R06_Integracija/Zadatak/) sadrži registre 02–05, izvorne komponente i [P04](R06_Integracija/Zadatak/IZVORI/06_PG_P04/). Plan ima 60 testova. Osvežiti kriterijume vezane za A1 prema R07. Status svakog testa mora imati dokaz.
+3. [R04](R04_Greda/Za_pregled/) sadrži raniji STEP nosača, crteže i dokumentaciju. [R03](R03/) čuva donji sklop. Pregledi i arhive starijih revizija opisuju tadašnje stanje.
+4. Uporediti konstrukcije gornje glave, spoja N06 i spuštenog sedla, premeriti stvarne komponente i izračunati novu masu. Izraditi izvorni probni model i komplet isporuka iz R07. Na ovom računaru standardna instalacija Inventora 2026 nije pronađena. Izbor za proizvodnju i potpisivanje ostaju za mašinski biro.
+
+Za narednu primopredaju zabeležiti izmenu, dokaz provere, naziv izlaza i prepreke. Poslednja objavljena izmena vidi se u Git istoriji main.

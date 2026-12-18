@@ -1,0 +1,13 @@
+# Kontrolne sume ulaznih fajlova ostaju iste na Windowsu i Linuxu.
+* -text
+*.stp binary
+*.STEP binary
+*.step binary
+*.iam binary
+*.ipt binary
+*.idw binary
+*.dwg binary
+*.png binary
+*.zip binary
+*.pdf binary
+*.bin binary

@@ -1,0 +1,35 @@
+# Lokalna komercijalna dokumentacija
+/Ulazni_podaci/
+**/181e-26*
+**/181e_26*
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.token
+*.kdbx
+*.credentials
+# Radne skripte ostaju u repozitorijumu, privremene raster slike i provere ostaju lokalno
+/R04_Greda/kontrola_iz_zipa/
+/R04_Greda/compile_tmp/
+/R04_Greda/catalog_tmp/
+/R04_Greda/validate_tmp/
+*.ppm
+*.raw
+*.log
+*.pyc
+__pycache__/
+node_modules/
+.venv/
+.vscode/
+**/OldVersions/
+**/Design Data/Cache/
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store
+edge_launch.txt
+scan.out
+~$*
